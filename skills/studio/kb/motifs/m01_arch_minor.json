@@ -1,0 +1,11 @@
+{
+  "id": "m01_arch_minor",
+  "ad": "Kemer Minör Çekirdek",
+  "ritim_iskeleti": [1.0, 0.5, 0.5, 1.0, 1.0],
+  "aralik_profili": [2, 1, 4, -5],
+  "kontur": "yükselen-düşen",
+  "onerilen_mod": "aeolian",
+  "operatorler_uygulanmis": [],
+  "not": "Yanaşık yükseliş + 3'lü/4'lü zirve + ters yönlü sıçrama telafisi (Huron gap-fill).",
+  "guvenilirlik": "teorik"
+}

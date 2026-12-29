@@ -1,0 +1,70 @@
+# Kural kartı — Faz 2.13 (araştırıldı, reçete + atak kümesi ölçümü + görsel kanıt doğrulandı)
+id: 35
+ad: "Geçici Atak Şekillendirme Kontrastı (150-400 ms kabaran pad vs. 0-5 ms keskin atak)"
+faz: 2
+cilt: 3
+kategori: ses_tasarimi
+etiketler: [atak, zarf, kontrast]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: yavas_atak, deger: "150-400 ms (Hilbert 10-90% ölçüldü: 176.28 ms, 180 ms erken tetiklemeli)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_35_seed1_report.json + VPO3 Violin Sec Sustain 127.96 ms"}
+  - {ad: keskin_atak, deger: "0-5 ms (Hilbert 10-90% ölçüldü: 2.42 ms)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_35_seed1_report.json + SSO Grand Piano 1.45 ms / Marimba 1.46 ms"}
+onkosul:
+  - "Cilt 6 atak gecikmesi tablosu (lab/velocity_table.json)"
+celisir: []
+yanlis_olur_ne_zaman:
+  - "Yavaş atak (150-400 ms) ritmik grid'i geciktiriyorsa (MIDI notası ~150-200 ms önceden tetiklenmeli)"
+  - "Tüm katmanlar yavaş atakla çalınıyorsa miks sürükleyici değil 'çamurlu' ve belirsiz olur"
+  - "Tüm katmanlar 0-2 ms keskin atakla aynı vuruşa yığılırsa True Peak şişer ve sertleşir"
+kabul_testi:
+  - {arac: measure, kriter: "Ölçülen zarf atak süreleri iki ayrı küme"}
+loop_modu: uygun   # Zarf atak kontrastı her ölçü/döngüde kendini tekrarlar; erken tetiklenen ilk pad notası loop sonuna sarıldığında dikişsiz döner.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut_recete: "python kb/recipes/rule_35.py --seed 1"
+  komut_lint: "python kb/tools/lint_midi.py kb/recipes/out/rule_35_seed1.mid --key 'C minor'"
+  olculen: {pad_slow_median_ms: 176.28, pluck_sharp_median_ms: 2.42, before_muddy_mel_ms: 141.59, crest_before_db: 9.61, crest_after_db: 11.06, true_peak_dbtp: -5.3}
+  lint_sonucu: "0 hata, 2 uyarı (pad erken tetikleme notu + sabit pad vel — 28 nota, 3 iz)"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Geçici atak şekillendirme kontrastı, aynı armoni ve hatta komşu frekans bölgelerinde çalan iki
+    katmanın birbirini maskelemeden üç boyutlu bir netlikle ayrılmasını sağlar. 150–400 ms boyunca
+    yumuşakça kabaran bir pad veya yaylı yatağı dinleyiciyi saran sıcak bir atmosfer yaratırken,
+    üzerinde 0–5 ms içinde patlayan keskin marimba, piyano veya analog pluck darbeleri jilet gibi
+    bir ritmik odak ve dokunsal hareket sunar. Yalnızca EQ kesmek yerine zaman zarfıyla ayrıştırma
+    yapıldığı için miks hem kalın ve dolgun hem de son derece şeffaf duyulur.
+  b_teori: |
+    İşitsel sahne analizinde atak süresi (log attack time) tını ve akış ayrımının temel zamansal
+    eksenidir (teorik). 0–5 ms keskin geçici darbe (transient) geniş bantlı kısa enerji darbesi
+    üreterek öne çıkarken, 150–400 ms raised-cosine veya eksponansiyel kabaran zarf ilk 50 ms'de
+    neredeyse sıfır enerji bırakır ve keskin darbeye zamansal maskeleme yapmaz (teorik). Faz 0 lab
+    verisi bu iki doğal kümeyi doğrular (`ölçüldü`): SSO Grand Piano `1.45 ms`, SSO Marimba `1.46 ms`,
+    VSCO Violin Pizz `2.04 ms` vs. VPO3 Violin Sec Sustain `127.96 ms`. `recipes/rule_35.py` Hilbert
+    10%→90% zarf ölçümünde pad kümesi `176.28 ms` (`[150, 400] ms`), keskin küme `2.42 ms` (`[0, 5] ms`)
+    olarak iki ayrık kümede doğrulanmış ve crest faktörü `9.61 → 11.06 dB` netleşmiştir (`ölçüldü`).
+  c_reaper_recete: |
+    REAPER 7.86 kurulumu (`templates/base_project.RPP`):
+      1. Yavaş küme (`Synth/Pad` → `TAL-U-No-62`): `AMPATTACK` (indeks 20) `0.38–0.58` (~150–400 ms),
+         `AMPSUSTAIN=0.80`, `AMPRELEASE=0.50`; MIDI akorları ritmik vuruştan `150–180 ms` erken (veya
+         REAPER Track Playback Time Offset `-160 ms`) tetiklenir.
+      2. Keskin küme (`Strings/Orch` → `Marimba`/`Piano` veya `TAL-U-No-62` pluck): `AMPATTACK=0.00–0.02`
+         (0–5 ms), kısa `AMPDECAY=0.25`, tam grid üzerinde.
+      3. Referans DSP + Hilbert 10%→90% atak ölçüm kodu: `recipes/rule_35.py --seed 1`.
+  d_yasak: |
+    - 300 ms atak süresine sahip pad'i tam vuruşta başlatıp hiçbir erken tetikleme yapmamak: armoni
+      değişimi 1/8–1/4 nota geç kalır ve parça ağır/sürüklenen bir his verir.
+    - Hem eşliği hem melodiyi 200+ ms yavaş atakla yazmak (ÖNCE örneği): netlik kaybolur, miks
+      çamurlaşır.
+    - Doğrusal (linear) 200 ms rampa yerine organik S-eğrisi/eksponansiyel kullanmamak (mekanik ses).
+  e_kaynaklar: |
+    - https://www.masteringbox.com/learn/what-are-transients-in-audio · Geçici atak süresi, doğrusal vs eksponansiyel ADSR zarfları ve tını algısı · erişim: 2026-11-25 · teorik
+    - https://www.electronicproduction.co.uk/post/transient-designers-in-music-production-the-secret-to-punchy-and-dynamic-mixes · Pluck/pad geçici şekillendirme ve zarf kontrastı ile miks ayrıştırma · erişim: 2026-11-25 · teorik
+    - https://audioservices.studio/production/transient-shaping · Geçici atak kontrolü ve sustain/attack dengesi · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar:
+      - `renders/phase2/rule_35/rule_35_seed1_after_view.png`, `renders/phase2/rule_35/rule_35_seed1_before_view.png`
+      - `renders/phase2/rule_35/rule_35_seed1_midi_view.txt` ve `recipes/out/rule_35_seed1_report.json`
+    Gözlem: `after_view.png` Mel-spektrogramında 200–512 Hz bandında yuvarlatılmış, yavaş kabaran
+    pad blokları (`176.28 ms`) görünürken, bunların üzerinde her 1 saniyede 2500 Hz'e kadar uzanan
+    iğne gibi keskin dikey transient darbeleri (`2.42 ms`) net iki küme olarak ayrışmaktadır (PASS).

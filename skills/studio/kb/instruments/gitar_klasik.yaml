@@ -1,0 +1,44 @@
+# Enstrüman kartı — v4 Part 1 (diskten tarandı + REAPER 7.86 lab ölçümleri doğrulandı)
+id: gitar_klasik
+ad: "Klasik Naylon Telli Gitar (Spanish Classical Guitar)"
+aile: "tel çalgı"
+faz: 4
+anahtar_kelimeler: ["classical guitar", "nylon guitar", "klasik gitar", "naylon gitar", "spanish guitar"]
+durum: test_edildi
+aralik_pratik: [40, 84]
+aralik_guvenilirlik: ölçüldü
+arastirma_odagi: "naylon tel sıcaklığı, parmakla arpej (fingerpicking), 6 tel pozisyon kısıtı ve yumuşak atak"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    6 naylon telli (E2–A2–D3–G3–B3–E4, standart akort) akustik gitar; yazılı notadan bir oktav
+    pes tınlar, MIDI'de konser perdesi E2 (40) ile C6 (84) arası pratik çalım alanıdır (teorik).
+    `SpanishClassicalGuitar-20190618.sfz` genişletilmiş aralık: [29, 88] (ölçüldü).
+    En fazla 6 eşzamanlı nota çalınabilir; sol el perde açıklığı ~4–5 perde ile sınırlıdır (teorik).
+  b_register_renkleri: |
+    - Alt teller (E2–G3, MIDI 40–55): Sıcak, yuvarlak, hafif ahşap gövdeli bas eşlik bölgesi (teorik).
+    - Orta teller (G3–E5, MIDI 55–76): En lirik, şarkı söyleyen arpej ve solo melodi bölgesi (teorik).
+    - Tiz perde (E5–C6, MIDI 76–84): Kısa sönümlü, kırılgan ve narin çan benzeri tını (teorik).
+  c_artikulasyon_ve_nefes: |
+    Parmakla çekme (tirando/apoyando), yumuşak akor taraması (strum: 15–35 ms mikro gecikmeli notalar)
+    ve doğal arpej tınlaması ana çalım biçimleridir (teorik). SFZ tek velocity katmanlıdır ve CC1/CC11
+    tepkisizdir (0.00 dB, ölçüldü); nüans velocity eğrisi ve hacim zarfıyla verilir.
+  d_aranjedeki_roller: |
+    - Pluck_Keys otobüsünde organik akustik arpej, sıcak solo melodi ve piyanosuz samimi açılış (FM#1 kırıcı).
+  e_banka_ve_lab: |
+    - **Birincil SFZ:** `C:\SoundBanks\Spanish_Classical_Guitar\SpanishClassicalGuitar-20190618.sfz`
+      (48 bölge, tuş [29, 88], 1 velocity katmanı, 0 eksik örnek, ölçüldü).
+    - Lab ölçümü (`lab/velocity_table_v4.json`, C4): dinamik aralık **35.98 dB**, monoton `True`,
+      medyan onset **21.66 ms** (Kural 30 telafi ~-20 ms, ölçüldü).
+    - CC tepkisi (`lab/cc_response_v4.json`): CC1 `0.00 dB`, CC11 `0.00 dB` (ölçüldü).
+  f_yazim_hatalari: |
+    - 6'dan fazla eşzamanlı nota veya piyano gibi kapalı 4 sesli blok akorlar yazmak (fiziksel gitar
+      pozisyonuna aykırı, teorik).
+    - Tüm akor notalarını tam aynı tick'e (0 ms) yapıştırarak yapay org tınısı üretmek (strum 15–35 ms
+      gecikme gerekir, teorik).
+    - 21.66 ms doğal parmak atağını ritmik pasajlarda telafi etmemek (ölçüldü).
+  g_kaynaklar: |
+    - kb/lab\sfz_v4_new.json · Diskten SFZ taraması · 2026-11-28 · ölçüldü
+    - kb/lab\velocity_table_v4.json · REAPER 7.86 + Sforzando ölçümü · 2026-11-28 · ölçüldü
+    - kb/lab\cc_response_v4.json · CC1/CC11 yanıt ölçümü · 2026-11-28 · ölçüldü
+  h_gorsel_kanit: |
+    v4 Part 1 lab ölçümü tamamlandı (0 eksik örnek, f0=263.0 Hz C4 doğrulandı).

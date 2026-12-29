@@ -1,0 +1,63 @@
+# Kural kartı — Faz 1.19 (araştırıldı + reçete yazıldı + kabul testi doğrulandı)
+id: 8
+ad: "Yarı Hız Kırılması (Half-Time Beat Switch / Tempo Çöküşü)"
+faz: 1
+cilt: 2
+kategori: ritim
+etiketler: [ritim, form, half_time]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: backbeat_kaymasi, deger: "2. ve 4. vuruş → yalnızca 3. vuruş", guvenilirlik: ölçüldü, kaynak: "recipes/rule_08.py --seed 1 (snare_only_beat3=True)"}
+  - {ad: onset_yogunlugu, deger: "önceki bölümün %40-%60'ı (demo: %50.0)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_08.py (28/56 = 0.50)"}
+onkosul: []
+celisir:
+  - {kural: 31, tip: soft, not: "Aynı bölümde tempo haritası eğrisiyle birleşirse 'algılanan' ve 'gerçek' tempo karışır"}
+yanlis_olur_ne_zaman:
+  - "Zaten yavaş (< 80 BPM) parçada algılanan tempo < 40 BPM'e düşüp nabız kopar"
+  - "Tempo haritasıyla (Kural 31) aynı bölümde karıştırılırsa"
+kabul_testi:
+  - {arac: midi_analiz, kriter: "Kırılma bölümünde onset yoğunluğu önceki bölümün %40-60'ı"}
+  - {arac: midi_analiz, kriter: "Backbeat vurgusu 3. vuruşa taşınmış"}
+loop_modu: uygun   # Gerçek BPM ve ölçü uzunluğu değişmediği için oyun döngülerinde yoğunluk/ağırlaşma varyasyonu (A -> B half-time -> A) olarak kusursuz çalışır.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut: "python recipes/rule_08.py --seed 1 && python tools/lint_midi.py recipes/out/rule_08_seed1.mid --key 'C minor'"
+  deger: "BPM=132 sabit, normal=56 onset, halftime=28 onset (ratio=0.50 in [0.40,0.60]), snare_only_beat3=True, lint=0 hata / 0 uyarı"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Parçanın gerçek temposu (BPM) tek bir birim bile değişmeden trampet vuruşunu 2. ve 4. vuruşlardan
+    yalnızca 3. vuruşa çekmek, müziğe anında devasa bir ağırlık, yerçekimi ve ağır çekim (slow-motion)
+    görkem hissi verir. Dinleyicinin bedeni yarı hızda sallanmaya başlarken üst katmanlar hâlâ orijinal
+    ızgaraya bağlı olduğu için enerji sönmez; aksine darbe başına düşen ağırlık ve boşluk iki katına
+    çıkarak sinematik bir genişleme oluşturur.
+  b_teori: |
+    Standart 4/4 hissedişinde (normal feel) algılanan nabız (*tactus*, genellikle 80–160 BPM) kick'in
+    1–3, trampet backbeat'inin 2–4. vuruşları bölmesiyle tanımlanır (`teorik` — Open Music Theory
+    *Drumbeats*). Yarı hızda (half-time) metronom BPM sabit kalırken (ör. 132 BPM) trampet yalnızca
+    **3. vuruşa** (ölçü içi `beat 2.0`, `960 tick`) alınır; böylece ardışık backbeat arası mesafe tam
+    2 katına çıkar (`0.91 sn → 1.82 sn`, `teorik` — EDM Ghost Production; Wikipedia *Half-time*).
+    Ritim ve bas olay yoğunluğu önceki bölümün **%40–%60**'ına iner (`recipes/rule_08.py`: `56 → 28`
+    onset = `%50.0`, `ölçüldü`).
+  c_reaper_recete: |
+    REAPER 7.86 + `base_project.RPP` yönlendirmesi:
+      - Tempo sabit (`132.0 BPM`, tempo haritası değişmez!).
+      - `Drums/Perc -> Drums`: Ölçü 1–4 Kick (36) @ 1 & 3, Snare (38) @ 2 & 4, Hat (42) 1/8;
+        Ölçü 5–8 Kick (36) @ 1 (vel 114), Snare (38) **yalnızca 3. vuruş** (vel 118 + uzun reverb send),
+        Hat (42) 1/4 vuruş.
+      - `Bass -> Sub Bass`: Ölçü 1–4 yarım nota (2 vuruş), Ölçü 5–8 tüm ölçü sustain (ağırlık artışı).
+      - Python reçetesi: `recipes/rule_08.py --seed 1`.
+  d_yasak: |
+    - 70 BPM'lik zaten yavaş bir parçada yarı-hız uygulamak: algılanan nabız 35 BPM'e düşer ve ritim
+      sürüklenip dağılır (ideal temel tempo ≥ 110–150 BPM, `teorik`).
+    - Kural 31 (gerçek tempo haritası yavaşlaması) ile aynı bölümde birleştirmek (`soft` çakışma:
+      dinleyici gerçek tempo mu değişti yoksa his mi değişti ayıramaz).
+  e_kaynaklar: |
+    - https://viva.pressbooks.pub/openmusictheory/chapter/drumbeats · Tactus (80–160 BPM), normal backbeat (2 ve 4) ile half-time (3. vuruş) uyumsuzluğu · erişim: 2026-11-25 · teorik
+    - https://edm-ghost-production.com/dj-knowledge-base/half-time-and-double-time-explained · Sabit BPM ızgarasında snare'in 3. vuruşa taşınmasıyla yarı hız algısı · erişim: 2026-11-25 · teorik
+    - https://en.wikipedia.org/wiki/Half-time_(music) · Yarı hızda metrik bölünmenin yarıya indirilmesi ve 2 ölçülük genişleme · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar: `recipes/out/rule_08_seed1.mid` · `recipes/out/rule_08_seed1_midi_view.txt`
+    Gözlem: `midi_view.py` sabit `132.0 BPM` ızgarada 1–4. ölçülerde 56 ritim+bas başlangıcı varken
+    5–8. ölçülerde tam yarısına (`28`, `%50.0`) düştüğünü ve tüm kırılma ölçülerinde trampetin yalnızca
+    3. vuruşta çaldığını göstermiştir (`lint_midi`: 0 hata, 0 uyarı).

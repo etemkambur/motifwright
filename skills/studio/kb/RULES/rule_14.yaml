@@ -1,0 +1,72 @@
+# Kural kartı — Faz 1.23 (araştırıldı + reçete yazıldı + çevrimdışı WAV/MIDI doğrulandı)
+id: 14
+ad: "Çok Perdeli Dramatik Ark (Sahte Doruk / Sahte Final → Mod Değişerek Yeniden Doğuş)"
+faz: 1
+cilt: 2
+kategori: form
+etiketler: [form, aldatma, modulasyon]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: aldatma_butcesi, deger: "14 + 15 parça başına toplam ≤ 2 (director.py BUDGET)", guvenilirlik: ölçüldü, kaynak: "tools/director.py + RULES/CONFLICTS.md"}
+  - {ad: mod_degisimi, deger: "paralel majör/minör veya medyant (demo: C minor → C major, 1 mod değişimi)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_14.py --seed 1"}
+  - {ad: ara_cukur_derinligi, deger: "iki tepe arası ≥ 6 dB çukur (demo: 19.1 dB; peak1=-11.7, trough=-30.8, peak2=-9.5 dB)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_14.py --seed 1"}
+onkosul:
+  - "Birinci doruk (sahte doruk) gerçekten tam kadro doruk gibi kurulmalı; aksi hâlde çöküş etkisiz kalır"
+celisir:
+  - {kural: 15, tip: budget, not: "14 + 15 aynı 'beklenti aldatma' bütçesinden yer: parça başına toplam ≤ 2"}
+yanlis_olur_ne_zaman:
+  - "Parça 2 dk'dan kısaysa (iki ayrı doruk + çöküş için yeterli soluk kalmaz)"
+  - "Aynı parçada 14 + 15 toplamı 2'yi aşarsa (director.py ERROR)"
+  - "İkinci doruk aynı ton/modda ve aynı dinamikte kalırsa ('tekrar' gibi duyulur, 'yeniden doğuş' olmaz)"
+kabul_testi:
+  - {arac: midi_analiz, kriter: "Tonik ya da mod ≥ 1 kez değişir"}
+  - {arac: measure, kriter: "İki ayrı enerji tepesi, aralarında ≥ 6 dB çukur"}
+loop_modu: dikkat   # Uzun lineer parçalar (> 2 dk) için idealdir; oyun loop'unda kullanılacaksa final perdesi dikişte başlangıç moduna yumuşakça dönmelidir.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut: "python recipes/rule_14.py --seed 1 && python tools/lint_midi.py recipes/out/rule_14_seed1.mid --key 'C minor'"
+  deger: "modes=['C minor','C major'], mode_changes=1, peak1=-11.7 dB, trough=-30.8 dB, peak2=-9.5 dB, trough_depth=19.1 dB (>= 6.0), lint=0 hata / 1 beklenen uyarı (OUT_OF_KEY %17.1: paralel C major modülasyonu)"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Dinleyiciye ilk büyük zirvede parçanın doruğuna ulaştığı ve bittiği izlenimi verildikten sonra
+    derin bir çöküş/sessizlik çukuruna (sahte final) inilir; ardından aynı motif yeni bir modda
+    (ör. paralel majör veya kromatik medyant) ve daha büyük bir gürlükle geri dönerek katartik bir
+    "yeniden doğuş" duygusu yaratır. Kulak paketinde `t11` (225 sn, LRA 13.82 LU, `ölçüldü`)
+    1:05–1:45 ilk doruk → 1:45–2:03 40 dB çöküş → 2:09–2:49 ikinci devasa doruk yapısıyla bu kuralın
+    canlı portföy kanıtıdır.
+  b_teori: |
+    Beş perdeli dramatik anlatıda (sergileme → yükseliş → 3. perde dönüm/sahte zirve → 4. perde
+    karanlık çöküş → 5. perde gerçek doruk ve çözülme) gerilim doğrusal değil çift dalgalı ilerler
+    (`teorik` — NumberAnalytics; Scribophile; MasterClass). Paralel majör modülasyonu (örn. `C minor`
+    → `C major`: E♭→E♮ ve A♭→A♮) kök sesi koruyarak anlık duygusal aydınlanma üretir (Cilt 1).
+    `recipes/rule_14.py` 12 ölçülük çevrimdışı ölçümünde 1. doruk (`-11.7 dBFS`, Ölçü 3–4, `C minor`)
+    → çöküş çukuru (`-30.8 dBFS`, Ölçü 5–7, yalnız G pedalı) → 2. doruk (`-9.5 dBFS`, Ölçü 8–12,
+    `C major`) üretilmiş; çukur derinliği **19.1 dB** (`≥ 6.0 dB`) ve mod değişimi **1** (`≥ 1`) olarak
+    doğrulanmıştır (`ölçüldü`).
+  c_reaper_recete: |
+    REAPER 7.86 + `base_project.RPP` yönlendirmesi (4 perde):
+      - Perde 1 (Sergileme, `C minor`, gerilim 3–4): `Piano` + orta `Violin` + `Sub Bass`.
+      - Perde 2 (Sahte Doruk, `C minor`, gerilim 8): tam kadro, yüksek CC1 (110), `Cm → Ab` ekseninde.
+      - Perde 3 (Çöküş / Sahte Final, gerilim 1–2): tüm üst melodi ve bas çekilir; yalnızca kırılgan
+        G pedalı (Piano vel 40–45) ile **≥ 6 dB** (hedef 12–20 dB) çukur açılır.
+      - Perde 4 (Yeniden Doğuş, `C major`, gerilim 10): E♮ ve A♮ ile paralel majöre geçilir (`C → F/A`),
+        2. doruk 1. doruktan **+2–3 dB** daha yüksek enerjiye taşınır (`peak2 = -9.5 dB > peak1 = -11.7 dB`, `ölçüldü`).
+      - Bütçe: `intents/*.json` içinde `14 + 15 ≤ 2` (`director.py` denetler, `ölçüldü`).
+      - Python reçetesi: `recipes/rule_14.py --seed 1`.
+  d_yasak: |
+    - 2 dakikadan kısa parçalarda iki ayrı doruk + çöküş sıkıştırmak (bölümler nefes alamadan kopar).
+    - Aynı parçada hem Kural 14 hem Kural 15 kullanıp ortak aldatma bütçesini (`14 + 15 ≤ 2`) aşmak
+      (`director.py` HATA verir, `ölçüldü`).
+    - İkinci doruğu birinci doruktan daha sönük veya tamamen aynı armonide bırakmak.
+  e_kaynaklar: |
+    - https://www.numberanalytics.com/blog/storytelling-in-music-northwestern · Müzikte dramatik ark, sergileme-doruk-çözülme perdeleri ve dinamik/armonik gerilim yönetimi · erişim: 2026-11-25 · teorik
+    - https://www.scribophile.com/academy/what-is-the-five-act-structure · Beş perdeli dramatik yapıda 3. perde sahte zirve, 4. perde çöküş ve final yükselişi · erişim: 2026-11-25 · teorik
+    - https://www.masterclass.com/articles/five-act-structure · Çok perdeli anlatıda düşüş (falling action) sonrası ikinci gerilim tırmanışı · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar: `recipes/out/rule_14_seed1.mid` · `recipes/out/rule_14_seed1.wav` · `recipes/out/rule_14_seed1_midi_view.txt`
+    Gözlem: `midi_view.py` Ölçü 1–4'te `Cm/Fm7` (8 nota/ölçü), Ölçü 5–7'de yalnızca `G` çöküşünü
+    (1–2 nota/ölçü) ve Ölçü 8–12'de `C major / Dm7` yeniden doğuşunu (8 nota/ölçü) açıkça göstermiş;
+    WAV ölçümü `peak1=-11.7 dB`, `trough=-30.8 dB`, `peak2=-9.5 dB` (çukur **19.1 dB**) ile geçmiştir.
+    `lint_midi` 0 hata vermiş, 1 beklenen `OUT_OF_KEY` (%17.1) uyarısı bilinçli `C major` modülasyonundan
+    kaynaklanmıştır.

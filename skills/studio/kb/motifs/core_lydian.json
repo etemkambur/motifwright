@@ -1,0 +1,98 @@
+{
+  "id": "core_lydian",
+  "ad": "Çekirdek Motif (4 Notalık Lidyen Çekirdek)",
+  "ritim_iskeleti": [
+    1.5,
+    1.0,
+    0.5,
+    2.0
+  ],
+  "aralik_profili": [
+    7,
+    -1,
+    -4
+  ],
+  "kontur": "yükselen-düşen",
+  "onerilen_mod": "lydian",
+  "operatorler_uygulanmis": [],
+  "not": "Kök -> tam 5'li (+7) -> Lidyen #11 parıltısı (-1) -> askıda 9'lu (-4) dengeli kemer hareketi. Sadece 4 nota, tam 5'li açıklığında, sade ve mırıldanılabilir; son nota 9'luda asılı kalarak merak/şefkat üretir veya 1 tam ses aşağı (kök) / yukarı (3'lü) zahmetsizce çözülür.",
+  "guvenilirlik": "teorik",
+  "donum_noktasi_plani": {
+    "t01": {
+      "parca": "t01",
+      "mod": "Eb Lydian",
+      "baslangic_midi": 63,
+      "ornek_notalar": [
+        "Eb4",
+        "Bb4",
+        "A4",
+        "F4"
+      ],
+      "operator": "augmentation(2x) + fragmentation(0:4)",
+      "enstruman": "VPO3 celesta / ds_felt_and_fog",
+      "rol": "Eksik, cevapsız kozmik soru — çok yavaş, F4 (9'lu) üzerinde asılı kalıp çözülmez."
+    },
+    "t04": {
+      "parca": "t04",
+      "mod": "E Major",
+      "baslangic_midi": 64,
+      "ornek_notalar": [
+        "E4",
+        "B4",
+        "A4",
+        "F#4"
+      ],
+      "operator": "diatonik uyarlama (E Major) + kırılgan arpej kırılımı",
+      "enstruman": "Mikor_Piano_Felt.sfz <-> SSO Concert Harp",
+      "rol": "Kırılgan su damlası kırılımı — piyano ilk 2 notayı (E-B) damlatır, arp üst iki notayı (A-F#) gümüş gibi yansıtır."
+    },
+    "t08": {
+      "parca": "t08",
+      "mod": "F Lydian",
+      "baslangic_midi": 65,
+      "ornek_notalar": [
+        "F4",
+        "C5",
+        "B4",
+        "G4"
+      ],
+      "operator": "augmentation(1.5x) + oktav katlama",
+      "enstruman": "VPO3 french-horn <-> VPO3 1st/2nd-violin-SEC",
+      "rol": "Geniş, olgun orman mabedi açılımı — B4 (#11) güneş hüzmesi gibi parlar, G4'ten F4/A4'e sıcak çözülür."
+    },
+    "t10": {
+      "parca": "t10",
+      "mod": "G Dorian -> Bb Major",
+      "baslangic_midi": 55,
+      "ornek_notalar_yarali": [
+        "G3",
+        "D4",
+        "C4",
+        "A3"
+      ],
+      "ornek_notalar_sifali": [
+        "Bb4",
+        "F5",
+        "Eb5",
+        "C5"
+      ],
+      "operator": "modal dönüşüm (G Dorian yaralı -> Bb Major şifa)",
+      "enstruman": "1. yarı: solo VPO3 cello | 2. yarı: Ocarina_SFZ & SSO Concert Harp",
+      "rol": "Yaralı başlangıçta çıplak çello ile içe dönük Dorian hali; 2. yarıda göreceli majör açılımda şifalı yükseliş."
+    },
+    "t12": {
+      "parca": "t12",
+      "mod": "Db Lydian",
+      "baslangic_midi": 61,
+      "ornek_notalar": [
+        "Db4",
+        "Ab4",
+        "G4",
+        "Eb4"
+      ],
+      "operator": "tam sentez (oda orkestrası + korno + arp) -> K22 soyulma -> tek akor veda",
+      "enstruman": "VPO3 oda orkestrası + french-horn + SSO Harp + Mikor_Piano_Felt.sfz",
+      "rol": "Tam zafer ve minnet sentezi; sonda K22 ile soyulup Eb4 (ortak ses) üzerinden Db maj9 çözülmesiyle t01 (Eb Lydian) açılışına dairesel bağ kurar."
+    }
+  }
+}

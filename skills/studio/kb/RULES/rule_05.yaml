@@ -1,0 +1,80 @@
+# Kural kartı — Faz 2.5 (araştırıldı, reçete + ölçüm + görsel kanıt doğrulandı)
+id: 5
+ad: "Rezonanslı Low-Pass Filtre Süpürmeleri (16-32 ölçü + Q hareketi + kazanç telafisi)"
+faz: 2
+cilt: 3
+kategori: ses_tasarimi
+etiketler: [filtre, otomasyon, gerilim]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: sure, deger: "16-32 ölçü eksponansiyel (280 Hz -> 4800 Hz; demo: 12 ölçü / 24 s)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_05_seed1_report.json"}
+  - {ad: Q_hareketi, deger: "1.0 -> 3.2 (u=0.78) -> 1.1 dorukta geri çekme", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_05_seed1_report.json"}
+  - {ad: kazanc_telafisi, deger: "eşzamanlı dinamik telafi (TP yayılımı 3.19 -> 0.58 dB, short LUFS 1.59 -> 0.98 LU)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_05_seed1_report.json"}
+onkosul:
+  - "Kazanç telafi otomasyonu Q hareketiyle aynı anda yazılmalı (RULES/CONFLICTS.md Sıra Kuralı #2)"
+  - "Sub-bas (<120 Hz) filtreden hariç tutulmalı"
+celisir:
+  - {kural: 33, tip: soft, not: "Paralel doygunluk rezonansı daha da şişirir; süpürme sırasında send seviyesini -6 dB düşür"}
+yanlis_olur_ne_zaman:
+  - "Sub içeriği (<100 Hz) rezonanslı filtreden geçiyorsa (tepe +4..+8 dB şişer)"
+  - "Süpürme oyun loop'unun dikişinden tek yönlü geçiyorsa (dikişte spektrum atlar)"
+  - "Q arttığı halde kazanç telafisi yazılmazsa (kısa-dönem LUFS ve True Peak kontrolsüz fırlar)"
+kabul_testi:
+  - {arac: measure, kriter: "Süpürme boyunca true peak değişimi ≤ 1.5 dB"}
+  - {arac: measure, kriter: "Kısa-dönem LUFS değişimi telafi yüzünden ≤ 3 LU"}
+loop_modu: dikkat   # Tek yönlü 16-32 ölçülük açılma loop dikişinde sert geri sıçrama yaratır; oyun loop'unda yalnızca başlangıç kesimine dönen kapalı kemer (aç->kapa) olarak uygulanır.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut_recete: "python kb/recipes/rule_05.py --seed 1"
+  komut_lint: "python kb/tools/lint_midi.py kb/recipes/out/rule_05_seed1.mid --key 'C minor'"
+  olculen_telafisiz: {tp_range_db: 3.19, short_lufs_range_lu: 1.59}
+  olculen_telafili: {tp_range_db: 0.58, short_lufs_range_lu: 0.98, true_peak_dbtp: -5.39}
+  lint_sonucu: "0 hata, 1 uyarı (FLAT_VELOCITY sabit pad bloğu — 20 nota, 2 iz)"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Rezonanslı alçak geçiren filtre süpürmesi, 16–32 ölçü boyunca karanlık ve boğuk bir armonik
+    yatağı adım adım gün ışığına çıkararak kesintisiz bir gerilim ve yükseliş yayı kurar. Kesim
+    frekansı eksponansiyel biçimde yukarı tırmanırken Q rezonansının orta noktada yükselmesi,
+    süpürmenin tam kenarında kulak tarafından mıknatıs gibi izlenen parlak bir "odak ucu" yaratır.
+    Doruk anında Q'nun hafifçe geri çekilmesi ise keskin bir ıslık yerine geniş, dolgun ve
+    rahatlatıcı bir spektral açılım bırakır. Eşzamanlı kazanç telafisi sayesinde bu dramatik parlama,
+    parçanın dinamik dengesini veya limiter'ı bozmadan gerçekleşir.
+  b_teori: |
+    İnsan işitmesi frekansı oktav/logaritmik ölçekte algıladığı için kesim frekansı eksponansiyel
+    olarak tırmandırılır (teorik):
+      f_c(u) = f_start · (f_end / f_start)^u,   u ∈ [0, 1].
+    2. derece (veya 24 dB/okt kaskad) rezonanslı alçak geçiren filtrede Q > 0.707 iken kesim
+    frekansında yaklaşık ΔL_peak ≈ 20·log₁₀(Q) dB rezonans tepesi oluşur (ör. Q=3.2 → ~+10 dB dar
+    bant kazanç, teorik). Bu tepe kontrolsüz bırakıldığında True Peak ve short-term LUFS sıçrar;
+    kazanç telafisi ve 120 Hz HPF ile sub izolasyonu eşzamanlı uygulanır. `recipes/rule_05.py`
+    ölçümünde 3 saniyelik bloklar arasında telafisiz TP yayılımı 3.19 dB (FAIL) iken, telafili
+    süpürmede TP yayılımı 0.58 dB (≤ 1.5 dB PASS) ve kısa-dönem LUFS yayılımı 0.98 LU (≤ 3.0 LU PASS)
+    ölçülmüştür (`ölçüldü`).
+  c_reaper_recete: |
+    REAPER 7.86 + `TAL-U-No-62` (`Synth/Pad` izi, `lab/vst3_params.json`, `ölçüldü`):
+      1. `HPCUTOFF` (indeks 11) ≥ 0.30 (sub <120 Hz dışlanır), `SAW=1.0`, `SUBOSC=0.0`.
+      2. 16–32 ölçü boyunca 3 eşzamanlı otomasyon zarfı (Sıra Kuralı #2):
+         - `CUTOFF` (indeks 12): `0.14 → 0.78` (eksponansiyel / yavaş başlangıç eğrisi)
+         - `RESONANCE` (indeks 13): `0.18 → 0.58` (%78 noktası) → `0.22` (dorukta geri çekme)
+         - İz `Volume` (veya `VOLUME` indeks 1): `0.0 dB → -3.5 dB` (%78) → `-1.5 dB` (kazanç telafisi)
+      3. Kural 33 `Parallel Tape` send'i devredeyse süpürme boyunca `-6 dB` kısılır.
+      4. Referans DSP + 3s blok stability ölçüm kodu: `recipes/rule_05.py --seed 1`.
+  d_yasak: |
+    - Sub-bası (<100 Hz) rezonanslı LPF'den geçirmek: rezonans tepesi 60–90 Hz'ten geçerken True Peak
+      patlar ve alt uç kontrolsüz şişer.
+    - Doğrusal (linear) Hz süpürmesi yazmak: ilk 2 ölçüde tüm düşük-orta bant bitip kalan 14 ölçüde
+      neredeyse hiç hareket duyulmaz.
+    - Kazanç telafisi yazmadan Q'yu öz-osilasyon sınırına (>0.75) itmek: kulak tırmalayan ıslık ve
+      `TP_range > 1.5 dB` hatası verir.
+  e_kaynaklar: |
+    - https://www.soundonsound.com/techniques/responses-resonance · Rezonanslı alçak geçiren filtre Q tepesi, alt bant zayıflaması ve öz-osilasyon mekaniği · erişim: 2026-11-25 · teorik
+    - https://www.reasonstudios.com/news/post/thor-demystified-15-filters-pt-3-resonance · Q parametresinin tepe genişliği ve kazanç yüksekliği ilişkisi · erişim: 2026-11-25 · teorik
+    - https://www.fabfilter.com/learn/synthesis-and-sound-design/basics-filters · Sentezde filtre süpürmesi ve rezonans renklendirme davranışı · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar:
+      - `renders/phase2/rule_05/rule_05_seed1_after_view.png`, `renders/phase2/rule_05/rule_05_seed1_before_view.png`
+      - `renders/phase2/rule_05/rule_05_seed1_midi_view.txt` ve `recipes/out/rule_05_seed1_report.json`
+    Gözlem: `after_view.png` Mel-spektrogramında 0→24 s boyunca 300 Hz'ten 5000 Hz'e diyagonal
+    eksponansiyel bir parlama yayı açıkça tırmanırken, enerji eğrisi eşzamanlı kazanç telafisi
+    sayesinde `-19…-21 dBFS` dar şeridinde kalmıştır (`TP_range=0.58 dB`, `short_LUFS_range=0.98 LU`, PASS).

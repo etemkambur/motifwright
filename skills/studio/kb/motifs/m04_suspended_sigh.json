@@ -1,0 +1,11 @@
+{
+  "id": "m04_suspended_sigh",
+  "ad": "Asılı İç Çekiş (sus4 -> 3 / sus2)",
+  "ritim_iskeleti": [1.5, 0.5, 1.0, 1.0],
+  "aralik_profili": [5, -1, -2],
+  "kontur": "yükselen-düşen",
+  "onerilen_mod": "aeolian",
+  "operatorler_uygulanmis": [],
+  "not": "Tam 4'lü sıçrama ardından yarım ve tam ses inişle askıda kapanış; Kural 25 ve Kural 40 çekirdeği.",
+  "guvenilirlik": "teorik"
+}

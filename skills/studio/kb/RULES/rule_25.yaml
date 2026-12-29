@@ -1,0 +1,68 @@
+# Kural kartı — Faz 1.9 (araştırıldı + reçete yazıldı + kabul testi doğrulandı)
+id: 25
+ad: "Asılı Kalan Çözülmemiş Armoni (sus2, sus4, add9, maj7#11)"
+faz: 1
+cilt: 1
+kategori: armoni
+etiketler: [armoni, gerilim, kapanis]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: akor_sinifi, deger: "sus2 | sus4 | add9/madd9 | maj7#11", guvenilirlik: teorik, kaynak: "Cilt 1 + recipes/rule_25.py"}
+  - {ad: sonuc, deger: "tonik 3'lü çözülmesi ertelenir", guvenilirlik: ölçüldü, kaynak: "recipes/rule_25.py --seed 1 (detected_final_class=sus2)"}
+onkosul: []
+celisir:
+  - {kural: 40, tip: soft, not: "40 ile birlikte kapanış çok 'havada' kalabilir; ikisinde de çözüm ipucu bırak"}
+yanlis_olur_ne_zaman:
+  - "Oyunda loop dikişi: asılı akor başa bağlanmıyorsa çirkin kopar"
+  - "Parça içinde hiç çözülme gerilimi kurulmamışsa (sürekli sus akoru yön kaybı yaratır)"
+kabul_testi:
+  - {arac: midi_analiz, kriter: "Hedef bölümün son akoru belirtilen sınıflardan"}
+loop_modu: uygun   # Loop dikişinde kesin V->I noktası koymadan 1. ölçü toniğine pürüzsüz bağlanan en ideal kapanış kuralıdır (özellikle sus2 ve madd9).
+test_sonucu:
+  tarih: "2026-11-25"
+  komut: "python recipes/rule_25.py --seed 1 && python tools/lint_midi.py recipes/out/rule_25_seed1.mid --key 'C minor'"
+  deger: "detected_final_class=sus2, final_pitches_pc=[0,2,7], lint=0 hata / 0 uyarı"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Bölüm veya parça sonunda klasik tam otantik kadansla (V→I) kesin nokta koymak yerine üçlüsü
+    ertelenmiş (`sus2`, `sus4`) ya da rengiyle askıda bırakılmış (`add9`, `maj7#11`) bir akorda
+    durmak, dinleyicide açık uçlu merak, nostalji ve "hikâye henüz bitmedi" hissi bırakır.
+    `FAILURE_MODES #3` ("her kadans fazla çözülmüş") tuzağını doğrudan kırar. Oyun müziği döngülerinde
+    (loop) bitiş akorunun 3'lüsünü eksiltmek (`Csus2` → başlangıç `Cm`), dikiş noktasının fark
+    edilmeden yeniden akmasını sağlar. Lineer kapanışlarda ise dinleyicinin belleğinde yankılanan
+    sakin ve düşündürücü bir boşluk bırakır.
+  b_teori: |
+    Bir üçlü akorda 3. derecenin çıkarılıp yerine tam 4'lü (`sus4 = {0, 5, 7}`) veya büyük 2'li
+    (`sus2 = {0, 2, 7}`) konulması, akorun majör/minör cinsiyetini ortadan kaldırarak nötr/açık bir
+    armonik durum üretir (`teorik` — Puget Sound *Simple Sus Chords*). `sus4` içindeki 4. ve 5.
+    dereceler arasındaki 2 yarım seslik sürtünme aşağı doğru `4 → 3` çözülme beklentisi doğururken,
+    `sus2` iki adet üst üste tam 5'li (`0–7–14 mod 12`) simetrisiyle daha dingin bir açıklık sunar
+    (`teorik` — Interactive Chord Finder). `maj7#11` (`{0, 4, 6, 7, 11}`) ise Lidyen `♯4` rengiyle
+    çözülme yerine havada süzülme etkisi yaratır (`teorik`).
+  c_reaper_recete: |
+    REAPER 7.86 + `base_project.RPP` yönlendirmesi:
+      - `Piano Bus -> Piano` (`SSO Grand Piano.sfz`): 4. ölçü kapanış akoru `Csus2` (`[60, 62, 67]`),
+        CC64 sustain pedalı açık bırakılarak (127) rezonanslı çözülmemiş kuyruk oluşturulur.
+      - `Strings/Orch -> Flute` (`VPO3 flute-SOLO-PERF.sfz`): Son nota 2. derecede (`D5=74`) asılı kalır,
+        CC1 `82 → 62` yumuşak decrescendo.
+      - `Bass -> Sub Bass`: C2 (36) kök üzerinde kararlı temel; loop dikişinde 1. ölçü `Cm` akoruna
+        tek yarım-ses/tam-ses hareketle (`D→E♭`) pürüzsüz geçer.
+      - Python reçetesi: `recipes/rule_25.py --seed 1 --type sus2|sus4|madd9|maj7#11`.
+  d_yasak: |
+    - Parçanın tüm ölçülerini (32+ ölçü boyunca) hiç 3'lü duyurmadan yalnızca `sus2`/`sus4` ile
+      yazmak: tonal eksen (majör/minör kimlik) erir ve belirsizlik monotonluğa döner (`sezgisel`).
+    - Loop dikişinde son asılı akorun 1. ölçü akoruyla keskin kromatik çarpışma (ör. `Csus4` → `F♯m`)
+      yapması: döngü dikişi çirkin kopar.
+    - Kural 40 ile birlikte kullanıldığında (soft çakışma) hem motif hem armoni tamamen havada
+      bırakılırsa kapanış tatminsiz kalır; ikisinden birinde tonik eksen ipucu tutulmalıdır.
+  e_kaynaklar: |
+    - https://musictheory.pugetsound.edu/mt21c/SimpleSusChords.html · sus2 ve sus4 akor yapıları, 3'lü ikamesi ve gerilim ilkeleri · erişim: 2026-11-25 · teorik
+    - https://interactivechordfinder.com/articles/2026032001-suspended-chords-sus2-sus4-tension · sus4 (4→3 gerilim) vs sus2 (açık belirsizlik) karşılaştırması · erişim: 2026-11-25 · teorik
+    - https://viva.pressbooks.pub/openmusictheory/chapter/intro-to-harmony · Kadanslarda melodi-armoni uzlaşması ve ertelenen/altüst edilen kadans kapanışları · erişim: 2026-11-25 · teorik
+    - https://musictheory.pugetsound.edu/mt21c/cadences.html · Aldatıcı (deceptive) ve yarım kadans ile çözülmenin ertelenmesi · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar: `recipes/out/rule_25_seed1.mid` · `recipes/out/rule_25_seed1_midi_view.txt`
+    Gözlem: `midi_view.py` 1–3. ölçülerde `Cm → A♭ → Fm` kurulumunu, 4. ölçüde ise `[0, 2, 7]`
+    (`Csus2`, 3'lü `E♭` yok; Piano `C4-D4-G4`, Flute `D5` üzerinde asılı) kapanışını net olarak
+    göstermiştir (`lint_midi`: 0 hata, 0 uyarı).

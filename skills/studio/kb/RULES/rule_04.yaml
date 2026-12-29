@@ -1,0 +1,83 @@
+# Kural kartı — Faz 2.4 (araştırıldı, reçete + pyin ölçümü + görsel kanıt doğrulandı)
+id: 4
+ad: "Bant Kirliliği & Organik Perde Dalgalanması (Wow/Flutter & Mikro Detune)"
+faz: 2
+cilt: 3
+kategori: ses_tasarimi
+etiketler: [analog, perde, bant]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: detune_aralik_cent, deger: "±7.5 cent hedef (pyin ölçüldü: maks ±7.98 cent <= ±10 cent)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_04_seed1_report.json"}
+  - {ad: wow_hz, deger: "0.4-1.2 Hz (demo: 0.72 Hz)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_04_seed1_report.json + CHOWTapeModel wow_rate"}
+  - {ad: flutter_hz, deger: "6-14 Hz (demo: 8.4 Hz)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_04_seed1_report.json + CHOWTapeModel rate"}
+  - {ad: kapsam, deger: "110 Hz üstü; sub-bas (<100 Hz) HARİÇ (low140 S/M = -56.27 dB)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_04_seed1_report.json"}
+onkosul:
+  - "CHOWTapeModel parametre haritası (Cilt 6, lab/vst3_params.json — drywet [0..100]% ölçeği)"
+celisir:
+  - {kural: 19, tip: scope, not: "Sub katmanında ±cent detune yasak (faz vurması)"}
+  - {kural: 27, tip: soft, not: "Detune'lu katmanlarda kanonik netlik bozulur"}
+yanlis_olur_ne_zaman:
+  - "Sub-bass (<100 Hz) katmanına uygulanırsa (faz vurması ve alt-uç zayıflaması)"
+  - "Solo piyano + lead aynı anda farklı wow/flutter ile detune'luysa (armonik çatışma)"
+  - "Tonal netlik gereken kanonik/stretto bölümlerinde (Kural 27)"
+kabul_testi:
+  - {arac: analiz, kriter: "Perde sapması ±10 cent içinde (izole stem'de pyin ile)"}
+  - {arac: manuel, kriter: "Dinleme: 'bozuk' değil 'sıcak' mı?"}
+loop_modu: uygun   # Sabit durumlu hafif bant sıcaklığı/wow (<±10 cent) loop dikişinde 3 ms çapraz geçişle sorunsuz döner; aşırı derin rastgele wow (>15 cent) dikişte perde atlaması yapabilir.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut_recete: "python kb/recipes/rule_04.py --seed 1"
+  komut_lint: "python kb/tools/lint_midi.py kb/recipes/out/rule_04_seed1.mid --key 'C minor'"
+  olculen: {pyin_before_max_cents: 1.98, pyin_after_max_cents: 7.98, low140_side_to_mid_db: -56.27, true_peak_dbtp: -2.09}
+  lint_sonucu: "0 hata, 0 uyarı (16 nota, 3 iz)"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Bant kirliliği ve organik perde dalgalanması, dijital örnek bankalarının ve DCO tabanlı
+    sentezleyicilerin kusursuz ama "steril" perde sabitliğini kırarak sese yaşayan, nostaljik ve
+    sıcak bir analog kimlik kazandırır. Yavaş wow salınımı (~0.7 Hz) uzun tutulan akorlara hafif
+    bir nefes ve duygusal kırılganlık verirken, çok hafif flutter (~8 Hz) ve manyetik histerezis
+    doygunluğu sert üst geçicileri yuvarlar. Perde sapması ±10 cent eşiğinin altında tutulduğu
+    sürece dinleyici bunu "akortsuz" değil, "sıcak, eski ve samimi" olarak algılar. Sub-bas
+    katmanının tamamen temiz bırakılması sayesinde nostaljik üst yüzey, modern ve kaya gibi
+    sağlam bir alt temel üzerinde yükselir.
+  b_teori: |
+    Manyetik bant hızındaki göreceli sapma Δv(t)/v₀, gecikme hattı türevi üzerinden anlık perde
+    sapması üretir (teorik, DAFx-19):
+      Δf_cent(t) = 1200 · log₂(1 + Δv(t)/v₀) ≈ 1731.23 · (Δv(t)/v₀).
+    Psikoakustikte karmaşık orta-frekanslı tonlar için perde fark eşiği (JND) ~5–6 cent, NHK
+    sürekli ton wow algı eşiği %0.14 RMS (~±2.4–3.5 cent) düzeyindedir (teorik); ±7..±9 cent
+    aralığı duyulabilir sıcaklık verirken ±10 cent "akort bozukluğu" sınırının altında kalır.
+    Manyetik doygunluk CHOWTapeModel içinde Jiles-Atherton diferansiyel histerezis denklemiyle
+    modellenir (teorik). `recipes/rule_04.py` testinde 110 Hz üstü bantta `librosa.pyin`
+    (resolution=0.01) ile maks perde sapması ÖNCE 1.98 cent → SONRA 7.98 cent (≤ 10 cent PASS),
+    sub bandında `low140_side_to_mid_db = -56.27 dB` (PASS) ölçülmüştür (`ölçüldü`).
+  c_reaper_recete: |
+    REAPER 7.86 + `VST3: CHOWTapeModel (chowdsp)` v2.11.4 (`lab/vst3_params.json`, `ölçüldü`):
+      1. Uygulama izi: `Synth/Pad`, `Piano Bus` veya `Strings/Orch` (ASLA `Sub Bass` veya `Bass` değil).
+      2. `CHOWTapeModel` parametreleri (`ölçüldü` indeks/XML kimlikleri):
+         - `Dry/Wet` (indeks 2, `drywet`): `35.0–60.0` (DİKKAT Backlog B4: 0–100% ölçeğindedir, `0.35` YANLIŞ!)
+         - `Tape On/Off` (`hyst_onoff`=1), `Tape Drive` (`drive`=0.35), `Tape Saturation` (`sat`=0.30), `Tape Bias` (`width`=0.50), `Oversampling Factor` (`os_factor`=2x/4x)
+         - `Wow/Flutter On/Off` (`flutter_onoff`=1): `Wow Rate` (`wow_rate` ≈ 0.7 Hz), `Wow Depth` (`wow_depth` = 0.08–0.15), `Flutter Rate` (`rate` ≈ 8 Hz), `Flutter Depth` (`depth` = 0.04–0.08)
+         - `Input Low Cut` (`ifilt_low`) ≥ 100 Hz (veya paralel 110 Hz HPF ayrımı)
+      3. Referans DSP + `pyin` doğrulama kodu: `recipes/rule_04.py --seed 1`.
+  d_yasak: |
+    - `<100 Hz` sub-bas katmanına wow/flutter veya ±cent detune uygulamak (Kural 19 scope ihlali;
+      faz vurmasıyla bas gücü çöker).
+    - `Wow Depth` değerini perde sapması >±15 cent olacak kadar açmak: piyano ve yaylılar "sıcak"
+      değil "bozuk akortlu/deniz tutması" hissi verir.
+    - `CHOWTapeModel` XML `drywet` değerini `0.35` yazıp %35 sanmak (%0.35 olur ve eklenti etkisiz kalır).
+    - Kural 27 (kanon) pasajlarında iki ayrı sese bağımsız wow uygulamak (polifonik entonasyon dağılır).
+  e_kaynaklar: |
+    - https://chowdsp.com/manuals/ChowTapeManual.pdf · CHOWTapeModel Jiles-Atherton histerezis, Drive/Saturation/Bias ve oversampling kılavuzu · erişim: 2026-11-25 · teorik
+    - https://www.dafx.de/paper-archive/2019/DAFx2019_paper_3.pdf · DAFx-19: Analog bant makinelerinin gerçek zamanlı fiziksel modellemesi ve modüle gecikme hattı ile wow/flutter · erişim: 2026-11-25 · teorik
+    - https://pspatialaudio.com/wow.htm · Wow/flutter algı eşikleri (DLF, FMDL, NHK %0.14 RMS eşiği) · erişim: 2026-11-25 · teorik
+    - https://www.voicescience.org/lexicon/pitch · Perde fark eşiği (karmaşık tonlarda 5–6 cent JND ve logaritmik cent ölçeği) · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar:
+      - `renders/phase2/rule_04/rule_04_seed1_after_view.png`, `renders/phase2/rule_04/rule_04_seed1_before_view.png`
+      - `renders/phase2/rule_04/rule_04_seed1_midi_view.txt` ve `recipes/out/rule_04_seed1_report.json`
+    Gözlem: `after_view.png` Mel-spektrogramında 65 Hz sub şeridi tamamen sabit ve saf kalırken,
+    330 Hz üzeri bant doygunluğuyla 989/1318/1648 Hz sıcak üst harmonikler belirmiş ve enerji eğrisi
+    `-8.6 dBFS`'te faz vurması olmadan korunmuştur. İzole üst stem'de `pyin` maks perde sapması
+    `1.98 -> 7.98 cent` (≤ 10 cent PASS) ve `low140_side_to_mid_db = -56.27 dB` (PASS) ölçülmüştür.

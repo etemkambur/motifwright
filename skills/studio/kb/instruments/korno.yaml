@@ -1,0 +1,64 @@
+# Enstrüman kartı — Faz 3.2 (araştırıldı + Faz 0 lab/SFZ verisi + demo MIDI doğrulandı)
+id: korno
+ad: "Korno"
+aile: "bakır nefesli"
+faz: 3
+anahtar_kelimeler: ["horn", "korno"]   # MIDI iz adında geçecek sözcükler (lint_midi eşlemesi)
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+aralik_pratik: [35, 77]   # B1 (35) - F5 (77) güvenli orkestral aralık (VPO3 SFZ [35, 77], VSCO-2-CE [33, 77] ölçüldü)
+aralik_guvenilirlik: ölçüldü
+arastirma_odagi: "kapalı/açık tını, yumuşak atak, armonik dolgu"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    F'de transpoze eden (yazılanın tam 5'li altı tınlayan; MIDI daima tınlayan/concert perdeyle
+    yazılır), konik borulu ve geriye bakan kalaklı dudak-kamış (lip reed) bakır çalgısıdır (`teorik` —
+    UNSW Brass Acoustics; Timbre & Orchestration Resource). Güvenli pratik aralığı **B1–F5
+    (MIDI 35–77)** (`teorik` — Asgarzade Music School; VPO3 SFZ `[35, 77]`, VSCO-2-CE `[33, 77]`
+    `ölçüldü`). Diğer bakırlardan farklı olarak 4.–16. doğuşkanlar arasında çalışır; bu nedenle
+    üst perdeler yakınlaşır ve atlamalı zor pasajlarda entonasyon/çatlama riski artar (`teorik`).
+  b_register_renkleri: |
+    - **Alt kayıt (B1–F3, MIDI 35–53):** Koyu, gizemli ve projeksiyonu düşük; forte trombon kadar
+      keskin itmez ama sıcak, gizli alt pedal kurar (`teorik` — Asgarzade Music School).
+    - **Orta kayıt (F3–C5, MIDI 53–72):** Altın, yuvarlak, soylu ve en esnek bölge; tahta
+      üflemelilerle yaylılar arasında eşsiz akustik yapıştırıcı görevi görür (`teorik` — Jools Scott).
+    - **Üst kayıt (C5–F5, MIDI 72–77):** Kahramanlık, parlaklık ve yüksek gerilim; `ff` dinamikte
+      delici bakır tınısına (cuivré) yaklaşır (`teorik`).
+  c_artikulasyon_ve_nefes: |
+    - **Açık (open) vs. El-kapalı (hand-stopped / gestopft):** Kalaktaki el boru ucunu tıkadığında
+      rezonanslar kayar, 2. harmonik zayıflar ve tını metalik/vızıltılı/uzak hale gelir; gerçek
+      çalgıda perde ~1 yarım ses kayar ve çalgıcı transpoze ederek telafi eder (`teorik` — UNSW;
+      UIUC Physics 406).
+    - **Sordino (straight mute):** Daha ince, kamışımsı ve yoğun bir renk üretir (`teorik`).
+    - **Nefes & Atak:** Uzun notalarda 4–6 ölçüde bir nefes boşluğu bırakılır; kornonun yumuşak
+      atağı nedeniyle `CC1` nefes eğrileri kademeli açılmalıdır (`sezgisel`).
+  d_aranjedeki_roller: |
+    - Sıcak armonik pedal (Kural 20), kromatik medyant geçişlerinde görkemli köprü (Kural 24),
+      dinamik uçurum yükselişinde gövde (Kural 7), korale armonisi (2–4 korno blokları) ve
+      soru-cevap kahramanlık çağrısı (Kural 9). Denge: `2 korno ≈ 1 trompet ≈ 1 trombon` (`teorik`).
+  e_banka_ve_lab: |
+    - **VPO3 SFZ taraması (`ölçüldü`):**
+      - Topluluk (önerilen): `C:\SoundBanks\VPO3\Brass\french-horn-SEC-PERF.sfz` (52 bölge,
+        aralık `[35, 77]`, `CC1` dinamik) ve `french-horn-SEC-PERF-KS-C6.sfz` (78 bölge).
+      - Solo: `Brass\french-horn-SOLO-PERF.sfz` (78 bölge, `[35, 77]`), `french-horn-SOLO-PERF-KS-C6.sfz` (117 bölge).
+      - Düz sustain/staccato: `french-horn-SEC-sustain.sfz` (`ampeg_attack: 0.40 s` → Kural 30
+        ön telafi `−70..−100 ms` `sezgisel`), `french-horn-SEC-staccato.sfz` (`atk 0.03 s`).
+    - **VSCO-2-CE (`ölçüldü`):** `FHornSus.sfz` (29 bölge, `[33, 77]`,
+      **8 velocity katmanı** — yüksek dinamik çözünürlük), `FHornStac.sfz` (55 bölge, 6 katman),
+      `FHornMute.sfz` (17 bölge, `[46, 77]`, 6 katman — sordino rengi için doğrudan hazır).
+  f_yazim_hatalari: |
+    - F5 (MIDI 77) üstüne uzun yorucu pasaj veya B1 (MIDI 35) altına pedal yazmak (`lint_midi.py`
+      RANGE ERROR, `ölçüldü`).
+    - 10+ ölçü nefes boşluğu bırakmadan aralıksız akor tutmak (gerçekçilik kopar).
+    - Hızlı 1/16 trompet tarzı keskin staccato pasajları yavaş atak (`0.40 s`) sustain korno
+      yamasına yazmak; hızlı ritim için `FHornStac.sfz` veya `french-horn-SEC-staccato.sfz` seç.
+  g_kaynaklar: |
+    - https://asgarzademusicschool.com/blog/french-horn-in-orchestration · Korno güvenli pratik aralığı (B1–F5), register gücü ve dinamik profilleri · erişim: 2026-11-25 · teorik
+    - https://www.phys.unsw.edu.au/jw/brassacoustics.html · Dudak-kamış (lip reed) fiziği, kalak yüksek frekans ışıması ve el-kapama (hand stopping) perde/tını etkisi · erişim: 2026-11-25 · teorik
+    - https://courses.physics.illinois.edu/phys406/sp2017/NSF_REU_Reports/2009_reu/Adam_Watts/adamwatts_thesis.pdf · El-kapalı kornonun empedans eğrisi ve 2. harmoniğin zayıflaması · erişim: 2026-11-25 · teorik
+    - https://timbreandorchestration.org/isfee/extreme-orchestration/brass/horn-family · Korno F transpozisyonu, yüksek doğuşkan çalışması ve straight mute tınısı · erişim: 2026-11-25 · teorik
+  h_gorsel_kanit: |
+    Demo MIDI: `recipes/out/instruments/korno_demo.mid` · Görünüm: `recipes/out/instruments/korno_demo_midi_view.txt`
+    Lint (`--key "C minor"`): 0 hata, 0 uyarı (`ölçüldü`, 2026-11-25).
+    `midi_view.py` gözlemi: `[1] French Horn · nota=8 · aralık C3-D#4 · vel μ=84 σ=13.4 · maks.eşzamanlı=1` —
+    C3–G3–B♭3–C4–E♭4 altın orta kayıtta açılan soylu çağrı hattı ve `CC1 (48→112→46)` yumuşak nefes
+    eğrisi doğrulanmıştır.

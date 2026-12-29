@@ -1,0 +1,75 @@
+# Kural kartı — Faz 2.15 (araştırıldı, reçete + RPP kontrolü + ses ölçümü + görsel kanıt doğrulandı)
+id: 37
+ad: "Pre-Delay ile Derinlik Sahnelemesi (solo 45-75 ms vs. arka plan pad 0-10 ms)"
+faz: 2
+cilt: 4
+kategori: miks
+etiketler: [miks, reverb, derinlik]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: solo_predelay, deger: "45-75 ms (RPP & ses demo ölçüldü: 60.0 ms, ilk 45 ms yankı -20.7 -> -240.0 dBFS)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_37_seed1_report.json + rule_37_seed1.RPP"}
+  - {ad: pad_predelay, deger: "0-10 ms (RPP & ses demo ölçüldü: 5.0 ms)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_37_seed1_report.json + rule_37_seed1.RPP"}
+onkosul:
+  - "Cilt 6: ReaVerbate pre-delay parametresi (indeks 5 = Delay, lab/vst3_params.json)"
+celisir:
+  - {kural: 39, tip: soft, not: "Ducking ile birlikte kullanılırsa pre-delay'i sabit tut"}
+yanlis_olur_ne_zaman:
+  - "Tempo-senkron seçilen pre-delay ritmik bir alt-bölüme (1/16) denk gelip belirgin yankı (slapback) üretiyorsa"
+  - "Çok hızlı/kısa staccato ritmik materyalde 75+ ms pre-delay ikinci darbe gibi duyuluyorsa"
+  - "Tüm enstrümanlar aynı tek pre-delay'li reverb'e gönderilip ön-arka derinlik düzleşiyorsa"
+kabul_testi:
+  - {arac: rpp_kontrol, kriter: "RPP'de solo send pre-delay ≥ 45 ms, pad send ≤ 10 ms"}
+loop_modu: uygun   # Sabit pre-delay + reverb kuyruğu `tools/make_loop.py` overlap-add sarmalamasıyla dikişsiz döner.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut_recete: "python kb/recipes/rule_37.py --seed 1"
+  komut_lint: "python kb/tools/lint_midi.py kb/recipes/out/rule_37_seed1.mid --key 'A minor'"
+  olculen: {rpp_solo_predelay_ms: 60.0, rpp_pad_predelay_ms: 5.0, rpp_pass: true, solo_0_45ms_wet_before_dbfs: -20.7, solo_0_45ms_wet_after_dbfs: -240.0, true_peak_dbtp: -3.26}
+  lint_sonucu: "0 hata, 0 uyarı (8 nota, 3 iz)"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Pre-delay ile derinlik sahnelemesi, fader'lara hiç dokunmadan bir miksi iki boyutlu düz bir
+    duvardan üç boyutlu bir konser salonuna dönüştürür. Ön plan solo melodiye 45–75 ms pre-delay
+    verildiğinde kulağa önce tamamen kuru, yakın ve kristal netlikteki nota atağı ulaşır; büyük
+    yankı bulutu ancak bir an sonra onun arkasından açılarak soloyu öne çeker. Buna karşılık arka
+    plan pad veya koro yatağına 0–10 ms pre-delay verildiğinde yankı doğrudan sesle anında kaynaşır
+    ve bu katmanı sahnenin derinliğine iterek ön planı tamamen serbest bırakır.
+  b_teori: |
+    Psikoakustikte **öncelik etkisi (precedence / Haas effect)** gereği doğrudan ses ile ilk
+    yansımalar arasındaki gecikme `1–40 ms` içindeyken beyin iki olayı tek bir kaynaşmış ses olarak
+    birleştirir; bu da kısa pre-delay'de (`0–10 ms`) kaynağın yankıya gömülüp uzak/arka planda
+    algılanmasına yol açar (teorik). Gecikme `45–75 ms` bandına (yankı ayrışma eşiği ~40–50 ms
+    üzerine) çıkarıldığında ise doğrudan atağın ilk 45 ms'i zamansal maskelemeden tamamen kurtulur,
+    doğrudan ses yakın/önde algılanırken yankı mekanın büyüklüğünü onun arkasında kurar (teorik).
+    `recipes/rule_37.py` testinde hem RPP doğrulaması (`solo=60.0 ms`, `pad=5.0 ms`, PASS) hem de
+    ses ölçümünde solo ilk 45 ms atak penceresindeki yankı sızıntısının `-20.7 dBFS`'ten `-240.0 dBFS`'e
+    tamamen temizlendiği ölçülmüştür (`ölçüldü`).
+  c_reaper_recete: |
+    REAPER 7.86 sabit şablon yolu (`templates/base_project.RPP` + `lab/vst3_params.json`, `ölçüldü`):
+      1. Ön plan return (`Return: Reverb B (Long Pre-Delay)`): `ReaEQ` (250 Hz HPF) → `ReaVerbate`
+         (`Wet=1.0`, `Dry=0.0`, indeks 5 `Delay` = `45–75 ms` [demo: `60 ms`], `Room size=0.65`, `Dampening=0.55`).
+         `Melody Bus` bu return'e gönderilir.
+      2. Arka plan return (`Return: Reverb A (Short)` veya ikinci pad return): `ReaEQ` (220 Hz HPF) →
+         `ReaVerbate` (indeks 5 `Delay` = `0–10 ms` [demo: `5 ms`]). `Synth/Pad` bu return'e gönderilir.
+      3. Kural 39 (reverb ducking) eklenirse `Delay` değeri sabit tutulur (`RULES/CONFLICTS.md`).
+      4. Referans RPP + ses doğrulama kodu: `recipes/rule_37.py --seed 1` (`recipes/out/rule_37_seed1.RPP`).
+  d_yasak: |
+    - Hem solo melodiyi hem arka plan pad'i aynı 0 ms pre-delay'li tek reverb'e göndermek (tüm sahne
+      aynı derinliğe yapışır ve solo çamurlaşır).
+    - 100+ ms pre-delay kullanıp özellikle ritmik parçalarda belirgin slapback yankı (çift vuruş)
+      oluşturmak.
+    - Reverb return'de 220–250 Hz HPF bırakmamak (Backlog B3 mono toplama ve alt-orta çamuru).
+  e_kaynaklar: |
+    - https://www.izotope.com/community/blog/reverb-pre-delay · Her enstrümana farklı pre-delay ile ön-arka derinlik sahnelemesi ve çamurlaşmayı önleme · erişim: 2026-11-25 · teorik
+    - https://soundbridge.io/en/reverb-and-delay-tips-for-cleaner-deeper-mixes · 10–50+ ms pre-delay aralıkları, Haas/öncelik etkisi ve çoklu reverb derinliği · erişim: 2026-11-25 · teorik
+    - https://www.sageaudio.com/articles/how-to-create-depth-and-width-with-reverb-and-delay · 50 ms pre-delay'in doğrudan sesi önde tutup mekanı arkada bırakma fiziği · erişim: 2026-11-25 · teorik
+    - https://slatedigital.com/mixing-reverb · Enstrüman rolüne göre (40–100 ms solo vs. kısa arka plan) pre-delay seçimi · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar:
+      - `renders/phase2/rule_37/rule_37_seed1_after_view.png`, `renders/phase2/rule_37/rule_37_seed1_before_view.png`
+      - `recipes/out/rule_37_seed1.RPP`, `renders/phase2/rule_37/rule_37_seed1_midi_view.txt`, `recipes/out/rule_37_seed1_report.json`
+    Gözlem: `after_view.png` Mel-spektrogramında 0.5, 1.9, 3.3, 4.7 ve 6.1 s anlarındaki keskin
+    solo darbelerinin hemen ardında 60 ms'lik temiz bir ayrım aralığı ve ardından açılan mor yankı
+    kuyruğu görünürken, 220–330 Hz arka plan pad'i 5 ms pre-delay ile doğrudan yankıya gömülmüştür
+    (`RPP solo=60.0 ms, pad=5.0 ms`; `solo_0-45ms_wet: -20.7 -> -240.0 dBFS`, PASS).

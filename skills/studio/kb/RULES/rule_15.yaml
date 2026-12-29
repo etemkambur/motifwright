@@ -1,0 +1,68 @@
+# Kural kartı — Faz 1.24 (araştırıldı + reçete yazıldı + çevrimdışı WAV/MIDI doğrulandı)
+id: 15
+ad: "Sahte Giriş & Kontrast Açılış (Bait-and-Switch)"
+faz: 1
+cilt: 2
+kategori: form
+etiketler: [form, aldatma, acilis]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: giris_kadrosu, deger: "tek dar-bant lo-fi enstrüman, 8–16 ölçü (demo: 8 ölçü solo Piano, 1 aktif bant)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_15.py --seed 1"}
+  - {ad: gecis, deger: "1–2 ölçüde tam spektruma açılım (demo: 9. ölçüde 1 bant → 5 aktif bant ≥ %2 enerji)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_15.py --seed 1"}
+  - {ad: aldatma_butcesi, deger: "14 + 15 parça başına toplam ≤ 2 (director.py BUDGET)", guvenilirlik: ölçüldü, kaynak: "tools/director.py + RULES/CONFLICTS.md"}
+onkosul: []
+celisir:
+  - {kural: 14, tip: budget, not: "Beklenti aldatma bütçesi: 14 + 15 parça başına toplam ≤ 2"}
+yanlis_olur_ne_zaman:
+  - "Oyun içi loop'ta sahte giriş bölümü loop gövdesine dahil edilirse (her döngüde yeniden aldatma bozar; kapsam: lineer olmalı)"
+  - "14 + 15 toplamı parçada 2'yi aşarsa (director.py ERROR)"
+  - "Sahte giriş çok uzun sürerse (>16 ölçü, dinleyici asıl parçanın ölçeğini beklemeden kopar)"
+kabul_testi:
+  - {arac: measure, kriter: "İlk 8–16 ölçüde ≥ %2 enerji taşıyan bant sayısı ≤ 2; sonrası ≥ 5 bant dolu"}
+loop_modu: dikkat   # Oyun modunda YALNIZCA tek seferlik giriş (`kapsam: lineer`) olarak kullanılır; asla tekrarlayan loop gövdesine sokulmaz.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut: "python recipes/rule_15.py --seed 1 && python tools/lint_midi.py recipes/out/rule_15_seed1.mid --key 'C minor'"
+  deger: "intro_active_bands_ge2pct=1 (lowmid_250-1k=%99.999 <= 2), full_active_bands_ge2pct=5 (sub=%23.94, low=%27.75, lowmid=%22.12, mid=%17.13, high=%9.06 >= 5), lint=0 hata / 0 uyarı"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Parçayı dar bantlı, küçük ve samimi bir solo enstrümanla (radyo/kaset filtresiyle daraltılmış
+    tek piyano veya arp, 8–16 ölçü) başlatıp hemen ardından 1–2 ölçü içinde Sub Bass'tan 4–10 kHz
+    parlaklığına kadar tüm frekans spektrumunu patlatarak açmak, dinleyicide "küçük bir odadan
+    devasa bir sinema salonuna çıkma" şoku yaratır. Kulak paketinde `t04` (0:00–0:18 dar açılış →
+    0:18 tam ansambl patlaması, `ölçüldü`) bu kontrast açılışının canlı portföy örneğidir.
+  b_teori: |
+    Lo-fi estetik, bant genişliğini (ör. 300–1200 Hz band-pass) ve dinamik ölçeği bilinçli daraltarak
+    yakınlık/kırılganlık üretir; bu darlık hemen ardından gelen tam spektrumla kontrast kurduğunda
+    algılanan boyut ve genişlik katlanır (`teorik` — TheGhostProduction; Soundtrap; Sound & Design;
+    Ableton *Making Music*). `recipes/rule_15.py` çevrimdışı ölçümünde Ölçü 1–8 giriş segmentinde
+    yalnızca **1** aktif bant (`lowmid_250-1k = %99.999`, `≤ 2`), Ölçü 9–12 tam ansambl bölümünde
+    ise **5** aktif bant (`sub %23.94`, `low %27.75`, `lowmid %22.12`, `mid %17.13`, `high %9.06`,
+    `≥ 5`) ölçülmüştür (`ölçüldü`).
+  c_reaper_recete: |
+    REAPER 7.86 + `base_project.RPP` yönlendirmesi:
+      - Giriş (Ölçü 1–8, `kapsam: lineer`): Yalnızca `Piano` izinde `ReaEQ` (HPF 300 Hz + LPF 1.2 kHz
+        band-pass, opsiyonel `CHOWTapeModel` hafif doygunluk) ve mono daraltma; `Sub Bass` ve `Violin`
+        tamamen kapalı.
+      - Açılış eşiği (Ölçü 9.1): `ReaEQ` band-pass bypass otomasyonu + aynı anda `Sub Bass` (C2–G#2,
+        vel 110–115), tam bant `Piano` (vel 100–108) ve üst `Violin` (C5–C6, CC1 = 118) girişi.
+      - Oyun modunda entegrasyon: Giriş (Ölçü 1–8) ayrı `intro.ogg` (tek sefer) olarak ihraç edilir,
+        loop gövdesi Ölçü 9'dan başlar (`kapsam: lineer`, `intents/_TEMPLATE.json` ile uyumlu).
+      - Python reçetesi: `recipes/rule_15.py --seed 1`.
+  d_yasak: |
+    - Sahte girişte bile Sub Bass veya geniş parlak reverb bırakmak (spektral kontrastı öldürür, aktif
+      bant sayısı `≤ 2` şartını bozar).
+    - Oyun loop'unda sahte girişi tekrarlayan döngünün içine koymak (her turda şarkı sıfırlanır).
+    - Aynı parçada Kural 14 ile birlikte aldatma bütçesini (`14 + 15 ≤ 2`) aşmak (`director.py` HATA).
+  e_kaynaklar: |
+    - https://theghostproduction.com/lo-fi-meaning-sound-relaxing-worn · Lo-fi bant daraltma estetiğinin yakın/samimi algısı ve tam spektrumla kontrast gücü · erişim: 2026-11-25 · teorik
+    - https://blog.soundtrap.com/lofi-music-production · HPF/LPF radyo filtresi ve doygunlukla dar açılış sonrası tam banta geçiş tekniği · erişim: 2026-11-25 · teorik
+    - https://soundand.design/contrast-as-a-compositional-principle-in-sound-design-bef79704d03e · Ses tasarımında frekans ve ölçek kontrastının temel bestecilik ilkesi olarak kullanımı · erişim: 2026-11-25 · teorik
+    - https://makingmusic.ableton.com/arranging-as-a-subtractive-process · Girişte bilinçli eksiltme yoluyla açılım bölümüne spektral ve enerjik etki kazandırma · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar: `recipes/out/rule_15_seed1.mid` · `recipes/out/rule_15_seed1.wav` · `recipes/out/rule_15_seed1_midi_view.txt`
+    Gözlem: `midi_view.py` Ölçü 1–8'de yalnızca solo `Piano` (3 nota/ölçü), Ölçü 9–12'de ise `Piano`
+    + `Sub Bass` + `Violin` (8 nota/ölçü, vel 104–112) açılımını göstermiş; `measure.py` girişte
+    **1** aktif bant (`lowmid %99.999`), sonrasında **5** aktif bant ölçmüş ve `lint_midi` 0 hata /
+    0 uyarı ile geçmiştir.

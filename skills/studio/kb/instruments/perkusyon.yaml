@@ -1,0 +1,56 @@
+# Enstrüman kartı — Faz 2.3 (araştırıldı + Faz 0 lab verisi + demo MIDI doğrulandı)
+id: perkusyon
+ad: "Perküsyon / davul seti"
+aile: "vurmalı"
+faz: 2
+anahtar_kelimeler: ["drum", "davul", "perc", "perkus", "kick", "snare", "hat"]   # MIDI iz adında geçecek sözcükler (lint_midi eşlemesi)
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+aralik_pratik: [35, 81]   # General MIDI Standart Perküsyon haritası: 35 Acoustic Bass Drum .. 81 Open Triangle (teorik + VSCO ölçüldü)
+aralik_guvenilirlik: ölçüldü
+arastirma_odagi: "ritim yoğunluğu, ghost note, ağırlık dağılımı"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    Perdesiz (unpitched) davullar, ziller ve orkestra/el vurmalılarının toplam ailesidir; General MIDI
+    standardında (Kanal 10) her MIDI nota numarası perde yerine ayrı bir enstrümanı tetikler: 35/36
+    Kick, 37 Side Stick, 38/40 Snare, 42/44/46 Hi-Hat (kapalı/pedal/açık), 41–50 Tomlar, 49/57 Crash,
+    51 Ride, 54 Tambourine, 80/81 Triangle (teorik). Pratik GM harita aralığı [35, 81], VSCO
+    `GM-StylePerc.sfz` genişletilmiş aralığı [32, 104]'tür (ölçüldü).
+  b_register_renkleri: |
+    - Alt ağırlık (Kick / Orkestra Gran Cassa, ~45–100 Hz temel + 2–5 kHz tokmak tıkı): Nabız ve
+      fiziksel ağırlık; sub-bas ile frekans/zaman paylaşımı yönetilmelidir (teorik).
+    - Orta darbe (Snare / Tomlar / Rimshot, 150–400 Hz gövde + 1–5 kHz tel/çıtırtı): Backbeat ve
+      ritmik iskelet; ghost note'lar (velocity 25–45) ana vuruşların (95–120) altında groove nefesi yaratır (sezgisel).
+    - Üst hava ve ince ızgara (Hi-hat, shaker, zil, üçgen, 4–14 kHz): Tempo algısı, enerji tavanı ve
+      geçiş parıltısı; `Piano Bus` dışındaki `Drums/Perc` bus'ında serbestçe nefes alır (teorik).
+  c_artikulasyon_ve_nefes: |
+    Perküsyonda "nefes", uzuv (2 el + 2 ayak) ve dinamik yoğunluk sınırıdır: aynı anda 4'ten fazla
+    bağımsız darbe mekanik duyulur; açık hi-hat kapalı hi-hat tarafından boğulur (choke group, teorik).
+    Ghost note'lar ana vuruşun ~%25–45 velocity'sinde yazılır ve ardışık vuruşlarda velocity değişimi
+    olmazsa "makineli tüfek" (machine-gun) etkisi oluşur (teorik).
+  d_aranjedeki_roller: |
+    - Ritmik omurga, yarı-hız kırılması (Kural 8), poliritmik döngü (Kural 23), senkop (Kural 6),
+      paralel NY sıkıştırma hedefi (Kural 33) ve ters zil geçişleri (Kural 12).
+    - Güçlü kural eşleşmeleri: Kural 6, 8, 12, 23, 29, 32 (hayalet vuruşlar — Faz 3), 33 (NY compression),
+      35 (0–5 ms keskin atak kümesi), 38 (kick 140 Hz altı mono).
+  e_banka_ve_lab: |
+    - Birincil kapsamlı set (VSCO-2-CE): `C:\SoundBanks\VSCO-2-CE\VSCO-2-CE-1.1.0\GM-StylePerc.sfz`
+      (220 bölge, tuş [32, 104], **28 velocity katmanı**, `ampeg_attack=1 ms`, 0 eksik örnek, ölçüldü).
+    - Orkestral vurmalılar (VPO3): `Percussion\bassdrum-snare-cymbals.sfz` (49 bölge, [36, 70], 3 vel),
+      `bassdrum.sfz` ([36, 38], 6 bölge), `snare.sfz` ([48, 57], 23 bölge, 3 vel), `cymbals.sfz`
+      ([60, 70], 20 bölge, 3 vel), `misc.sfz` ([43, 91], 80 bölge, 3 vel, 0 eksik örnek, ölçüldü).
+    - Not: Sabit şablon `base_project.RPP`'de `Drums/Perc` bus'ı altında `Drums` ve `Percussion` izleri ayrıdır (`ölçüldü`).
+  f_yazim_hatalari: |
+    - Tüm vuruşlara sabit velocity (ör. 100) yazmak (robotik makineli tüfek etkisi, teorik).
+    - Kick ile sub-bas (Kural 19) vuruşlarını sidechain veya zaman/bant ayrımı olmadan üst üste yığmak
+      (True Peak taşması ve düşük frekans çamuru, teorik).
+    - Kick'i stereo genişletmek veya geniş reverb'e HPF'siz göndermek (Kural 38 ihlali).
+    - Uzun bölümlerde hiç boşluk/eksiltme (Kural 11) bırakmadan aralıksız yoğun 1/16 perküsyon sürmek.
+  g_kaynaklar: |
+    - https://musescore.org/sites/musescore.org/files/General%20MIDI%20Standard%20Percussion%20Set%20Key%20Map.pdf · General MIDI Kanal 10 standart perküsyon nota haritası (35–81) · erişim: 2026-11-25 · teorik
+    - https://www.cs.cmu.edu/~music/cmp/archives/cmsip/readings/GMSpecs_PercMap.htm · CMU GM Level 1 Perküsyon tablosu ve tuş eşlemeleri · erişim: 2026-11-25 · teorik
+    - https://seimix.com/rehber/how-to-mix-drum-bus · Drum bus glue (1–3 dB GR, 10–30 ms atak) ve paralel NY sıkıştırma dengesi · erişim: 2026-11-25 · teorik
+  h_gorsel_kanit: |
+    Demo MIDI: `recipes/out/instruments/perkusyon_demo.mid` · Görünüm: `recipes/out/instruments/perkusyon_demo_midi_view.txt`
+    Lint (Kanal 10 GM haritası): 0 hata, 0 uyarı (ölçüldü, 2026-11-25).
+    `midi_view.py` gözlemi: `[1] Drums Perc · nota=57 · aralık C2-C#3 (GM 36-49) · vel μ=70 σ=21.0 · maks.eşzamanlı=3` —
+    Kick (36), Snare ana (98) + ghost note (32–40), Hi-Hat (42) ve Crash (49) ile yüksek dinamik varyans (`σ=21.0`) ve ≤3 eşzamanlı uzuv sınırı doğrulanmıştır.

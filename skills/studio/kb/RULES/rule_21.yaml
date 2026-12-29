@@ -1,0 +1,70 @@
+# Kural kartı — Faz 2.10 (araştırıldı, reçete + piano_bus ölçümü + görsel kanıt doğrulandı)
+id: 21
+ad: "Organik-Sentetik Doku Çarpıştırma (Pizzicato/Marimba + Keskin Analog Filtre)"
+faz: 2
+cilt: 3
+kategori: doku
+etiketler: [doku, analog, kontrast]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: organik_kaynak, deger: "pizzicato / marimba (1.5-18 ms atak, <1.2 kHz gövde)", guvenilirlik: ölçüldü, kaynak: "lab/velocity_table.json (sso_marimba 1.46 ms, vpo3_pizz 17.78 ms) + recipes/out/rule_21_seed1_report.json"}
+  - {ad: sentetik, deger: "keskin 24 dB/okt filtreli analog synth (1.4-7.2 kHz, Synth/Pad bus)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_21_seed1_report.json (hybrid hf>4k = 0.5855%)"}
+  - {ad: piano_bus_izolasyonu, deger: "Piano Bus hf_above_4k_pct = 0.000% (<= 0.05% PASS)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_21_seed1_report.json"}
+onkosul:
+  - "Cilt 3 TAL-U-No-62 filtre reçetesi ve base_project.RPP ayrı Piano Bus / Synth/Pad bus yapısı"
+celisir:
+  - {kural: 36, tip: scope, not: "Piyano bus'ında 4 kHz sertlik hedefi bu kurala uygulanmaz; sadece ilgili bus'ta"}
+yanlis_olur_ne_zaman:
+  - "Sentetik parlak katman yanlışlıkla Piano Bus içine yönlendirilip 4 kHz yumuşatma hedefini bozuyorsa"
+  - "Organik pizzicato/marimba ile sentetik katman aynı orta frekans kaydında (300-800 Hz) çakışıyorsa"
+  - "İki katman da aynı sürekli zarfla çalınıp kontrastı kaybediyorsa"
+kabul_testi:
+  - {arac: measure, kriter: "Piyano bus'ı hf_above_4k_pct ≤ 0.05 (bu kural o bus'a yazmaz)"}
+loop_modu: uygun   # Sabit durumlu hibrit tını katmanlaması ve döngüsel pizzicato/synth LFO loop sınırlarına tam ölçüyle oturduğunda dikişsiz döner.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut_recete: "python kb/recipes/rule_21.py --seed 1"
+  komut_lint: "python kb/tools/lint_midi.py kb/recipes/out/rule_21_seed1.mid --key 'C minor'"
+  olculen: {piano_bus_hf_above_4k_pct: 0.0, piano_bus_verdict: PASS, hybrid_before_hf_pct: 0.0, hybrid_after_hf_pct: 0.5855, true_peak_dbtp: -3.28}
+  lint_sonucu: "0 hata, 0 uyarı (42 nota, 4 iz)"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Organik-sentetik doku çarpıştırma, akustik dünyanın sıcak, ahşap ve insani kırılganlığını
+    analog sentezin keskin, parlak ve mekanik hassasiyetiyle yan yana koyarak modern, sinematik ve
+    akılda kalıcı bir tını gerilimi üretir. Kısa sönümlü pizzicato veya marimba darbeleri kulağa
+    dokunsal bir ritmik çıpa verirken, üzerinde nefes alan keskin filtreli sentetik perde bu organik
+    nabza soğuk/fütüristik bir atmosfer gerer. İki dünya birbirine karışıp çamurlaşmak yerine farklı
+    spektral şeritlerde ve farklı zarf şekillerinde çalıştığı için her ikisi de tek başına olduğundan
+    daha net duyulur.
+  b_teori: |
+    İşitsel sahne ayrıştırmasında iki eşzamanlı kaynak, hem spektral zarf (akustik vurmalı ahşap
+    gövde <1.2 kHz vs. keskin 24 dB/okt rezonanslı testere 1.4–7.2 kHz) hem de zamansal atak/sönüm
+    (1.5–18 ms kısa sönüm vs. yavaş LFO nefesli sustain) açısından ayrıldığında eşzamanlı maskeleme
+    minimal düzeyde kalır (teorik; SSO Marimba 1.46 ms, VPO3 Violin Pizz 17.78 ms, `ölçüldü`).
+    `TARGETS.json` kapsam kuralı gereği `hf_above_4k_pct ≤ %0.05` keçe yumuşatma hedefi YALNIZCA
+    `Piano Bus` için geçerlidir: `recipes/rule_21.py` ölçümünde izole `Piano Bus` `0.000%` (PASS),
+    hibrit tam mikste ise sentetik üst katman `0.000% → 0.5855%` belirgin kontrast üretmiştir (`ölçüldü`).
+  c_reaper_recete: |
+    REAPER 7.86 sabit şablon yönlendirmesi (`templates/base_project.RPP`):
+      1. `Strings/Orch` → `Marimba` (`SSO Marimba Hits.sfz`) veya `Violin Pizz` (`VPO3 1st-violin-SEC-pizzicato.sfz`):
+         orta-üst ritmik figür, 100 Hz HPF, kuru ve kısa.
+      2. `Synth/Pad` → `Analog Pad` (`TAL-U-No-62`: `SAW=1.0`, `SUBOSC=0.0`, `HPCUTOFF=0.45`,
+         `CUTOFF=0.62`, `RESONANCE=0.38`, `LFO1RATE=0.25`, `FILTERLFO=0.30`): keskin rezonanslı üst doku.
+      3. `Piano Bus` → `Piano`: 3.6 kHz keçe rafı korunur; sentetik çıkış bu bus'a ASLA yönlendirilmez.
+      4. Referans doğrulama kodu: `recipes/rule_21.py --seed 1` (izole `piano_bus` `--bus piano_bus` denetimli).
+  d_yasak: |
+    - Sentetik katmanı `Piano Bus` içine koymak (keçe piyano 4 kHz sertlik testini bozar).
+    - Pizzicato/marimba ile sentetik akoru aynı orta oktavda (C4–G4) yoğun üst üste yığmak (maskeleme).
+    - Master izine agresif 4.5 kHz alçak geçiren koyarak sentetik keskinliği yok etmek (Backlog B5).
+  e_kaynaklar: |
+    - https://www.timusic.net/debreved/its-the-pizz · Organik pizzicato vurmalı atak, kısa sönüm ve akustik karakter · erişim: 2026-11-25 · teorik
+    - https://www.fabfilter.com/learn/synthesis-and-sound-design/basics-filters · 24 dB/okt bant/alçak geçiren rezonanslı sentez filtre karakteri · erişim: 2026-11-25 · teorik
+    - https://www.masterthescore.com/article/how-to-mix-orchestral-music · Farklı aileleri ayrı spektral ve bus şeritlerinde tutarak maskelemeyi önleme · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar:
+      - `renders/phase2/rule_21/rule_21_seed1_after_view.png`, `renders/phase2/rule_21/rule_21_seed1_before_view.png`
+      - `renders/phase2/rule_21/rule_21_seed1_midi_view.txt`, `recipes/out/rule_21_seed1_piano_bus.wav`, `recipes/out/rule_21_seed1_report.json`
+    Gözlem: `after_view.png` Mel-spektrogramında 1024 Hz altında keskin dikey pizzicato/marimba ve
+    sıcak piyano darbeleri net biçimde seçilirken, 1400–7200 Hz arasında nefes alan keskin analog
+    filtre dokusu ayrı bir üst şerit oluşturmuştur (`hybrid hf>4k = 0.5855%`, izole `piano_bus = 0.000%`, PASS).

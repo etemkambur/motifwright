@@ -1,0 +1,67 @@
+# Enstrüman kartı — Faz 3.2 (araştırıldı + Faz 0 lab/SFZ verisi + demo MIDI doğrulandı)
+id: viyola
+ad: "Viyola"
+aile: "yaylı"
+faz: 3
+anahtar_kelimeler: ["viola", "viyola"]   # MIDI iz adında geçecek sözcükler (lint_midi eşlemesi)
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+aralik_pratik: [48, 91]   # C3 (48) - G6 (91) pratik aralık (VPO3 SFZ [48, 93], VSCO-2-CE [48, 86] ölçüldü)
+aralik_guvenilirlik: ölçüldü
+arastirma_odagi: "alto anahtarı, orta register dolgu, tını"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    Tam beşlilerle akortlu dört teli (**C3=48, G3=55, D4=62, A4=69**) olan, transpoze etmeyen ve
+    genellikle alto anahtarında (üst bölgede sol anahtarında) yazılan yaylı çalgıdır (`teorik` —
+    Asgarzade Music School). Pratik orkestral aralığı **C3–G6 (MIDI 48–91)** (`teorik`; VPO3 SFZ
+    `[48, 93]`, VSCO-2-CE `[48, 86]` `ölçüldü`); A6 üstü entonasyon ve teknik açıdan yüksek risklidir
+    (`teorik`). Temel olarak tek seslidir; komşu tellerde 3'lü/6'lı/5'li çift ses (double-stop)
+    mümkündür ancak topluluk yazımında pürüzsüz harman için `divisi` yeğlenir (`teorik`).
+  b_register_renkleri: |
+    - **C teli (C3–G3, MIDI 48–55):** Koyu, kalın, kadifemsi ve dramatik derin tını; yaylı
+      topluluğuna sıcak alt-orta dolgunluk katar (`teorik`).
+    - **G ve D telleri (G3–A4, MIDI 55–69):** Burunsu (nasal), hüzünlü, içe dönük çekirdek orta
+      bölge; armonik iç sesler ve melankolik kontra-melodiler için en verimli alan (`teorik` —
+      Soundtrack Academy).
+    - **A teli (A4–G6, MIDI 69–91):** Gergin, delici ve kemandan daha boğuk/soğuk parlaklık;
+      yoğun orkestrada kemanların altında kalmaması için eşlik seyreltilmelidir (`teorik`).
+  c_artikulasyon_ve_nefes: |
+    Kemanla aynı yay tekniklerini paylaşır: legato/sustain, détaché, spiccato, staccato, pizzicato,
+    tremolo ve con sordino (`teorik`). Fiziksel nefes sınırı yoktur; ancak 2–4 ölçülük cümlelerde
+    yay yönü değişimi için hafif dinamik soluklanma (`CC1` asimetrik eğrisi) doğallık katar
+    (`sezgisel`). VPO3 `*-PERF.sfz` yamalarında dinamik geçiş `CC1` üzerinden yürür; VSCO-2-CE
+    yamaları CC tepkisiz olduğundan REAPER `Volume Envelope` kullanılır (`ölçüldü` — Cilt 5 §2.2).
+  d_aranjedeki_roller: |
+    - Yaylı topluluğunda iç armoni gövdesi (2. keman ile çello arasında köprü), melankolik
+      kontra-melodi (Kural 16), soru-cevap (Kural 9), solo çello A-teli ile unison renk katlama,
+      spektral el değiştirme (Kural 34) ve eksiltmeli orta bölüm dokusu (Kural 11).
+  e_banka_ve_lab: |
+    - **VPO3 SFZ taraması (`ölçüldü`):**
+      - Topluluk ifade (önerilen): `C:\SoundBanks\VPO3\Strings\viola-SEC-PERF.sfz` (51 bölge,
+        aralık `[48, 93]`, `ampeg_attack: [0.03, 1.0] s`, `CC1` dinamik). Keyswitch sürümü:
+        `viola-SEC-PERF-KS-C2.sfz` (161 bölge).
+      - Solo ifade: `viola-SOLO-PERF.sfz` (56 bölge, `[48, 93]`).
+      - Kısa artikülasyonlar: `viola-SEC-staccato.sfz` (24 bölge, `atk 0.03 s`),
+        `viola-SEC-pizzicato.sfz` (13 bölge, `atk 0.03 s`), `viola-SEC-tremolo.sfz` (46 bölge, `atk 0.30 s`).
+      - Düz sustain: `viola-SEC-sustain.sfz` (`ampeg_attack: 0.60 s` → Kural 30 ön telafi
+        `−90..−120 ms` başlangıç tahmini, `sezgisel`).
+    - **VSCO-2-CE (`ölçüldü`):** `ViolaEnsSusVib.sfz` (26 bölge, `[48, 86]`,
+      2 velocity katmanı), `ViolaEnsSpic.sfz` (48 bölge), `ViolaEnsPizz.sfz` (46 bölge),
+      `ViolaEnsTrem.sfz` (24 bölge). VSCO-2-CE'de CC1/CC11 tepkisizdir (`ölçüldü` — Backlog B7).
+  f_yazim_hatalari: |
+    - C3 (MIDI 48) altına nota yazmak (`lint_midi.py` RANGE ERROR, `ölçüldü`).
+    - Zayıf orta kayıttaki solo viyolayı yoğun forte keman ve bakır eşliğinin altına gömmek
+      (maskeleme nedeniyle tamamen kaybolur, `teorik`).
+    - VPO3 `viola-SEC-sustain` (`0.60 s` yavaş atak) ile hızlı 1/16 ostinato yazmak; bunun için
+      `viola-SEC-staccato.sfz` veya `ViolaEnsSpic.sfz` seçilmelidir (`ölçüldü`).
+    - `viola-SEC-normal-mod-wheel.sfz` yamasını dinamik kreşendo için kullanmak (mod-wheel atak
+      yavaşlatır, ses açmaz — `PERF` yamasını seç, `ölçüldü`).
+  g_kaynaklar: |
+    - https://asgarzademusicschool.com/blog/viola-in-orchestration · Viyola açık telleri (C3-G3-D4-A4), aralık, soğuk/koyu tını ve dinamik özellikleri · erişim: 2026-11-25 · teorik
+    - https://soundtrack.academy/string-instruments · Viyola koyu/burunsu tını karakteri ve yaylı ailesi içi rolü · erişim: 2026-11-25 · teorik
+    - https://anyoldmusic.com/dives-and-lazarus-rvw-string-orchestration · Solo çello A-teli ile unison viyola topluluğu katlama tekniği · erişim: 2026-11-25 · teorik
+  h_gorsel_kanit: |
+    Demo MIDI: `recipes/out/instruments/viyola_demo.mid` · Görünüm: `recipes/out/instruments/viyola_demo_midi_view.txt`
+    Lint (`--key "C minor"`): 0 hata, 0 uyarı (`ölçüldü`, 2026-11-25).
+    `midi_view.py` gözlemi: `[1] Viola · nota=10 · aralık C3-D#4 · vel μ=75 σ=11.9 · maks.eşzamanlı=1` —
+    G/D telinden E♭4 doruğuna yükselip C3 açık teline inen hüzünlü tek-sesli kemer çizgi ve VPO3 PERF
+    uyumlu `CC1 (52→108→44)` nefes eğrisi doğrulanmıştır.

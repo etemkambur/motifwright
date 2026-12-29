@@ -1,0 +1,78 @@
+# Kural kartı — Faz 2.7 (araştırıldı, reçete + ölçüm + görsel kanıt doğrulandı)
+id: 17
+ad: "Dinamik Alan Daraltma ve Genişletme (Mono-to-Stereo Uzay Patlaması)"
+faz: 2
+cilt: 4
+kategori: miks
+etiketler: [stereo, gecis, miks]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: kapsam, deger: "YALNIZCA 140 Hz üstü (Side HPF 180 Hz sonrası)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_17_seed1_report.json (wide_low140_sm_db = -36.88 dB)"}
+  - {ad: sure, deger: "1-4 ölçüde S-eğrisi genişleme (demo: 2 s / 1 ölçü @ 120 BPM)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_17_seed1_report.json"}
+  - {ad: korelasyon_farki, deger: "dar +0.991 -> geniş +0.358 (düşüş 0.633, mono_fold -1.68 dB)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_17_seed1_report.json"}
+onkosul:
+  - "Kural 38 (140 Hz altı mono kilidi) pilotu bitmiş ve zincirde daima SON sırada olmalı"
+celisir:
+  - {kural: 38, tip: hard, not: "17 asla 140 Hz altını genişletmez; 38 ile çelişki = 38 kazanır"}
+yanlis_olur_ne_zaman:
+  - "Bas/sub/kick (<140 Hz) de genişletiliyorsa (faz iptali ve mono çökmesi)"
+  - "Geniş bölümde korelasyon negatif bölgeye (<0) düşüp mono hoparlörlerde kayıp yaratıyorsa"
+  - "Daraltma olmadan zaten baştan sona maksimum genişlikteyse (kontrast kaybolur)"
+kabul_testi:
+  - {arac: measure, kriter: "low140_side_to_mid_db ≤ -20 genişleme sonrası da"}
+  - {arac: measure, kriter: "Genişleme bölümünde stereo_correlation belirgin düşer, mono_fold_loss ≥ -2.5"}
+loop_modu: dikkat   # Dar->geniş tek yönlü otomasyon loop dikişinde ani genişlik sıçraması yapar; oyun loop'unda yalnızca kapalı simetrik kemer (dar->geniş->dar) olarak kullanılır.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut_recete: "python kb/recipes/rule_17.py --seed 1"
+  komut_lint: "python kb/tools/lint_midi.py kb/recipes/out/rule_17_seed1.mid --key 'C minor'"
+  olculen: {narrow_corr: 0.991, wide_corr: 0.358, corr_drop: 0.633, wide_low140_sm_db: -36.88, wide_mono_fold_loss_db: -1.68, true_peak_dbtp: -3.28}
+  lint_sonucu: "0 hata, 0 uyarı (26 nota, 3 iz)"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Dinamik stereo alan daraltma ve genişletme, sese tek bir desibel bile eklemeden devasa bir
+    "uzay açılması" ve dramatik patlama hissi üretir. Doruk öncesindeki 2–4 ölçüde 140 Hz üstü
+    yan kanal merkeze doğru sıkıştırıldığında dinleyici dar, klostrofobik ve odaklanmış bir tünele
+    girer; doruk vuruşuyla birlikte stereo alan hızla iki yana açıldığında tüm oda bir anda büyümüş
+    gibi algılanır. Ses yüksekliğine (LUFS) yüklenmeden dinamik gerilim ürettiği için mastering
+    limiter'ını yormaz ve kulak yorgunluğu yaratmaz. 140 Hz altı daima mono kilitli kaldığından bu
+    açılma bas ağırlığını hiç zayıflatmaz.
+  b_teori: |
+    Mid/Side uzayında L' = M + w(t)·S_hi ve R' = M − w(t)·S_hi dönüşümüyle, yalnızca 180 Hz üstü
+    yan kanal ağırlığı w(t) daraltma (0.12) → genişletme (1.20) arasında S-eğrisiyle sürülür (teorik).
+    L/R Pearson korelasyonu r = (E_M − E_S) / (E_M + E_S) bağıntısına uyar (teorik): dar bölümde
+    r = +0.991 (neredeyse saf mono), geniş bölümde r = +0.358'e düşerek 0.633 puanlık net stereo
+    açılımı verirken korelasyon güvenli pozitif bölgede (>0) kalır (ölçüldü, `recipes/rule_17.py`).
+    Kural 38 (180 Hz Side HPF) en sonda tekrar uygulandığı için geniş bölümde bile `low140_side_to_mid_db`
+    = -36.88 dB (≤ -20 dB PASS) ve `mono_fold_loss_db` = -1.68 dB (≥ -2.5 dB PASS) ölçülmüştür.
+  c_reaper_recete: |
+    REAPER 7.86 sinyal zinciri (`templates/base_project.RPP`):
+      1. Hedef bus (`Synth/Pad`, `Strings/Orch` veya `FX/EarCandy` — ASLA `Bass` veya `Sub Bass` değil):
+         `JS: utility/KanakaMSEncoder1` → `ReaEQ` (yalnızca Side ch2 180 Hz HPF) → Side ch2 kazanç
+         otomasyonu (`-18 dB` dar odak → 1–4 ölçüde `0..+2 dB` geniş açılım) → `JS: utility/KanakaMS5`.
+      2. Alternatif hafif yol: REAPER iz `Width` otomasyon zarfı (%15 → %100) yalnızca 180 Hz HPF'li
+         üst bus'larda.
+      3. Sıra Kuralı (`RULES/CONFLICTS.md` #3): Master zincirindeki Kural 38 (180 Hz Side HPF) daima
+         Kural 17'den SONRA çalışır ve 140 Hz altında kesin önceliğe sahiptir.
+      4. Referans doğrulama kodu: `recipes/rule_17.py --seed 1`.
+  d_yasak: |
+    - Master izinde Kural 38'den SONRA stereo genişletici koymak: 140 Hz altı yan enerji açılır ve
+      HARD çakışma ihlal edilir.
+    - Korelasyonu negatif bölgeye (<0) iten aşırı Side (+6 dB ve üzeri) veya ters-fazlı Haas gecikmesi
+      kullanmak: telefon/mono hoparlörde melodi ve pad çöker (`mono_fold_loss_db < -2.5 dB`).
+    - Parça boyunca hiç daraltma yapmadan sürekli %130 genişlikte kalmak: "uzay patlaması" kontrastı
+      yok olur ve Backlog B3 mono toplama riski doğar.
+  e_kaynaklar: |
+    - https://tools4music.com/tools/stereo-width-meter · Faz korelasyon ölçeği (+1..−1), AES mono uyumu ve 120–200 Hz Side HPF · erişim: 2026-11-25 · teorik
+    - https://meloraw.com/plugins-library/advanced-stereo-widening-tools-techniques-and-mono-compatibility · Mid/Side ile faz hatası üretmeden stereo genişletme ve korelasyon denetimi · erişim: 2026-11-25 · teorik
+    - https://foxmusicproduction.com/mono-compatibility · 0..+1 güvenli korelasyon bölgesi ve negatif faz iptali sınırı · erişim: 2026-11-25 · teorik
+    - https://asmr.education/faq/music-mastering/correlation-meter-phase-compatibility-audio-mixing · Genişletici eklentilerin mono toplamada yol açtığı faz kayıpları · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar:
+      - `renders/phase2/rule_17/rule_17_seed1_after_view.png`, `renders/phase2/rule_17/rule_17_seed1_before_view.png`
+      - `renders/phase2/rule_17/rule_17_seed1_midi_view.txt` ve `recipes/out/rule_17_seed1_report.json`
+    Gözlem: `after_view.png` mono-toplam Mel-spektrogramı (65 Hz sub + 330/523/784 Hz pad) ve enerji
+    eğrisi (`-15 dBFS`) 4–6 s arasındaki dar→geniş geçişi boyunca tamamen tutarlı kalmıştır; bu da mono
+    çökme olmadığını kanıtlar. Eşzamanlı `measure.py` bölüm analizinde korelasyon `+0.991` (dar) →
+    `+0.358` (geniş) düşmüş, geniş bölümde `low140_side_to_mid_db = -36.88 dB` (PASS) korunmuştur.

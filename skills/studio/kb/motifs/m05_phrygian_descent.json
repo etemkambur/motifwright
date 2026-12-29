@@ -1,0 +1,11 @@
+{
+  "id": "m05_phrygian_descent",
+  "ad": "Frigyen b2 İniş Hücresi",
+  "ritim_iskeleti": [0.5, 0.5, 1.0, 0.5, 1.5],
+  "aralik_profili": [1, 2, -2, -1],
+  "kontur": "yükselen-düşen",
+  "onerilen_mod": "phrygian",
+  "operatorler_uygulanmis": [],
+  "not": "b2 yarım ses gerilimini eksen etrafında dolaştırıp toniğe geri çeker; Kural 20 pedal bas üzerinde karanlık renk.",
+  "guvenilirlik": "teorik"
+}

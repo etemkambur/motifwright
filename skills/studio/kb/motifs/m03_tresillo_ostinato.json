@@ -1,0 +1,11 @@
+{
+  "id": "m03_tresillo_ostinato",
+  "ad": "Tresillo Eklemeli Hücre (3+3+2)",
+  "ritim_iskeleti": [0.75, 0.75, 0.5, 0.75, 0.75, 0.5],
+  "aralik_profili": [7, -2, -5, 5, -2],
+  "kontur": "dalgalı",
+  "onerilen_mod": "minor",
+  "operatorler_uygulanmis": [],
+  "not": "İki vuruşluk 3+3+2 onaltılık gruplama x2; Kural 1 ve Kural 6 ritmik ostinato temeli.",
+  "guvenilirlik": "teorik"
+}

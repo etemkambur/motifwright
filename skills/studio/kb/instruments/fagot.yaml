@@ -1,0 +1,56 @@
+# Enstrüman kartı — Faz 2.3 (araştırıldı + Faz 0 lab verisi + demo MIDI doğrulandı)
+id: fagot
+ad: "Fagot"
+aile: "tahta nefesli"
+faz: 2
+anahtar_kelimeler: ["bassoon", "fagot"]   # MIDI iz adında geçecek sözcükler (lint_midi eşlemesi)
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+aralik_pratik: [34, 75]   # B♭1 (34) - E♭5 (75) (teorik + VPO3 bassoon-SOLO-PERF & VSCO BassoonSus ölçüldü)
+aralik_guvenilirlik: ölçüldü
+arastirma_odagi: "düşük register dolgu rolü, staccato karakter"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    U-bükümlü konik ahşap gövdeli, çift kamışlı (double reed), transpoze etmeyen tenor-bas tahta
+    nefeslisidir (teorik). Pratik ve tam aralığı B♭1 (MIDI 34, ~58.3 Hz) ile E♭5 (MIDI 75, ~622 Hz)
+    arasındadır (teorik; VPO3 `bassoon-SOLO-PERF.sfz` [34, 75] ve VSCO `BassoonSus.sfz` [34, 75] ölçüldü).
+    Monofonik çalgıdır (eşzamanlı 1 nota); 1 oktav pes akrabası kontrafagot B♭0–B♭3 [22, 58] aralığına
+    iner (ölçüldü, VPO3 `contrabassoon-SOLO-PERF.sfz`).
+  b_register_renkleri: |
+    - En alt beşli (B♭1–F2, MIDI 34–41): Koyu, perdeli, gür ve son derece hacimli; çok sessiz (pp)
+      yumuşak giriş yapmak zordur, ağır ve dramatik bas desteği verir (teorik).
+    - Çekirdek onikili (G2–D4, MIDI 43–62): Fagotun en esnek, sıcak ve zengin bölgesi; D3–F3 arası
+      hafif genizsi/obua benzeri odak taşır, staccato yürüyüşler ve sıcak tenor melodiler burada parlar (teorik).
+    - Üst/tenor kayıt (E♭4–E♭5, MIDI 63–75): İncelen, sıkışık ve hüzünlü/kırılgan solo rengi; A4
+      üzerinde güçlü projeksiyon beklenmemelidir (teorik).
+  c_artikulasyon_ve_nefes: |
+    Kuru, keskin ve son derece çevik staccato karakteriyle tanınır; geniş sıçramaları (oktav, onlu)
+    hızlı ve net çalabilir (teorik). Çift kamış direnci nedeniyle cümle uzunluğu ~4–6 ölçü (nefes
+    aralığı) ile sınırlıdır; `lint_midi.py` nefesli tek-seslilik ve cümle nefesi kuralları geçerlidir.
+    VPO3 `bassoon-SOLO-PERF.sfz` CC1 ile `0.03–1.0 s` atak/ifade geçişi verir (ölçüldü).
+  d_aranjedeki_roller: |
+    - Sıcak tahta-nefesli bas/tenor dolgusu, çello/kontrbas tını birleştiricisi (orkestral tutkal),
+      mizahi veya gizemli staccato ostinato ve hüzünlü tenor kontra-melodi.
+    - Güçlü kural eşleşmeleri: Kural 1 (kuru staccato ostinato), Kural 9 (soru-cevap), Kural 16
+      (tenor kontra-melodi), Kural 19 (120–250 Hz organik orta-bas katmanı), Kural 28 (ters yönlü hareket).
+  e_banka_ve_lab: |
+    - Birincil VPO3 (CC1 ifadeli + zengin örnek): `C:\SoundBanks\VPO3\Woodwinds\bassoon-SOLO-PERF.sfz`
+      (79 bölge, [34, 75], `ampeg_attack=[0.03, 1.0] s`, 0 eksik örnek), `bassoon-SOLO-staccato.sfz`
+      (66 bölge, [34, 75], `atk=30 ms`), `bassoon-SEC-PERF.sfz` (22 bölge, [34, 75]), ve derin eşlik için
+      `contrabassoon-SOLO-PERF.sfz` (21 bölge, [22, 58], ölçüldü).
+    - Alternatif VSCO-2-CE: `BassoonSus.sfz` (25 bölge, [34, 75], 3 vel katmanı, `atk=1 ms`),
+      `BassoonStac.sfz` (46 bölge, [34, 72], 3 vel katmanı, `atk=1 ms`, 0 eksik örnek, ölçüldü).
+      Uyarı (B7): VSCO CC1/CC11 tepkisizdir (0.00 dB); dinamik cümlelerde VPO3 `*-PERF.sfz` kullan.
+  f_yazim_hatalari: |
+    - Eşzamanlı 2+ nota (akor) yazmak (monofonik nefesli, teorik).
+    - En alt B♭1–D2 notalarında fısıltılı `pp` giriş beklemek (çift kamış yüksek hava basıncı ister, teorik).
+    - A4 (MIDI 69) üzerinde tam orkestra içinde güçlü/parlak melodi yazmak (ses incelir ve kaybolur, teorik).
+    - Nefes boşluğu bırakmadan 12+ ölçü aralıksız sustain yazmak (gerçekçi değil, teorik).
+  g_kaynaklar: |
+    - https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/bassoon-family · Fagot alt beşli, G2–D4 çekirdek kayıt, D3–F3 genizsi odak ve A4 üstü projeksiyon sınırı · erişim: 2026-11-25 · teorik
+    - https://www.orchestralibrary.com/reftables/rang.html · Fagot (B♭1–E♭5) ve kontrafagot (1 oktav pes) standart orkestra aralıkları · erişim: 2026-11-25 · teorik
+    - https://asgarzademusicschool.com/blog/bassoon-in-orchestration · Fagotun lirik melodi, kontra-melodi, iç ses ve armonik destek rolleri · erişim: 2026-11-25 · teorik
+  h_gorsel_kanit: |
+    Demo MIDI: `recipes/out/instruments/fagot_demo.mid` · Görünüm: `recipes/out/instruments/fagot_demo_midi_view.txt`
+    Lint (`--key "C minor"`): 0 hata, 0 uyarı (ölçüldü, 2026-11-25).
+    `midi_view.py` gözlemi: `[1] Bassoon · nota=13 · aralık G2-G3 · vel μ=80 σ=6.3 · maks.eşzamanlı=1` —
+    çekirdek G2–D4 kaydında staccato+legato cümleleme ve 2. ölçü sonunda doğal nefes boşluğu doğrulanmıştır.

@@ -1,0 +1,69 @@
+# Kural kartı — Faz 1.27 (araştırıldı + reçete yazıldı + MIDI round-trip doğrulandı)
+id: 29
+ad: "Tek Ölçülük Metrik Kırılma (4/4 içinde 3/4 veya 5/4 geçiş ölçüsü)"
+faz: 1
+cilt: 2
+kategori: ritim
+etiketler: [ritim, metre, kirilma]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: olcu, deger: "3/4 (1440 tick, erken düşüş) veya 5/4 (2400 tick, nefes tutma)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_29.py --seed 1 + tools/midiio.py"}
+  - {ad: sikligi, deger: "8–16 ölçüde en fazla 1 (demo: 9 ölçüde 1 kez, 5. ölçüde 3/4)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_29.py + RULES/CONFLICTS.md"}
+onkosul: []
+celisir:
+  - {kural: 23, tip: soft, not: "23 (poliritim) ile aynı bölümde kullanılırsa ritim okunamaz hale gelir"}
+  - {kural: 1, tip: soft, not: "1 (ostinato takılması) ile aynı bölümde metrik kırılma okunamayan ritim üretir"}
+yanlis_olur_ne_zaman:
+  - "Oyun loop dikişi bu ölçüye denk gelirse (başa sarma nabzı kopar)"
+  - "Kural 1 veya Kural 23 ile aynı bölümde kullanılırsa (RULES/CONFLICTS.md soft çakışma)"
+  - "Sürekli dans ritmi bağlamında veya her 2 ölçüde bir tekrarlanırsa (kırılma değil yeni sabit metre olur)"
+kabul_testi:
+  - {arac: midi_analiz, kriter: "MIDI time_sigs meta olaylarında geçiş ölçüsü (3/4 veya 5/4) bulunur, hemen ardından 4/4'e dönülür"}
+loop_modu: dikkat   # Loop gövdesi içinde ara cümle sonunda (asla loop başı/sonu dikişinde değil) kullanılabilir; dikiş öncesi mutlaka 4/4'e dönülmüş olmalıdır.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut: "python recipes/rule_29.py --seed 1 && python tools/lint_midi.py recipes/out/rule_29_seed1.mid --key 'C minor'"
+  deger: "total_bars=9, break_bar=5 (3/4), time_sigs_read=[[0,4,4],[7680,3,4],[9120,4,4]], has_break_and_return_4_4=True, lint=0 hata / 0 uyarı"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Yerleşmiş `4/4` akışının cümle sınırında tek bir ölçüyü `3/4`'e kırpmak (erken düşüş / nefes
+    kesilme şoku) ya da `5/4`'e uzatmak (bir vuruşluk askıda nefes tutma), hemen ardından tekrar
+    `4/4`'e dönüldüğünde dinleyicinin otomatik ritim beklentisini anlık olarak sarsıp dikkati yeniden
+    taze tutar. Sürekli tek-sayılı ölçüye geçmekten farklı olarak geçişte yüksek etki üretip ardından
+    erişilebilirliği korur.
+  b_teori: |
+    Değişen ölçü (alternating time signature / metrik kesinti) tek bir ölçüyle sınırlandığında
+    beyindeki metrik nabız çerçevesini dağıtmadan beklenti ihlali (ITPRA Surprise, Cilt 7) yaratır
+    (`teorik` — Benjamin Waterson; Fundamental Changes; LearnJazzStandards; Open Music Theory).
+    `4/4` (`1920 tick @ PPQ=480`) akışı içinde 5. ölçüde **`3/4` (`1440 tick`)** son vuruşu eksiltip
+    yeni cümleyi 1 vuruş erken başlatır; **`5/4` (`2400 tick`)** ise 1 vuruş fazladan askı yaratır.
+    `tools/midiio.py` üzerine eklenen `time_sig_changes` SMF `FF 58` desteğiyle `recipes/rule_29.py`
+    demosunda `[[0, 4, 4], [7680, 3, 4], [9120, 4, 4]]` geçişi gerçek MIDI meta olayı olarak yazılmış
+    ve `read_midi` + `midi_view.py` ile round-trip doğrulanmıştır (`ölçüldü`).
+  c_reaper_recete: |
+    REAPER 7.86 + `base_project.RPP` yönlendirmesi:
+      - `Shift+C` (Insert time signature/tempo marker): Ölçü 5.1 (`tick = 7680`) konumuna `3/4`
+        (veya `5/4`) işaretçisi ekle; hemen Ölçü 6.1 (`tick = 9120`, 3/4 için) konumuna tekrar `4/4`
+        dönüş işaretçisi ekle.
+      - Kırılma ölçüsünde tüm kadro (`Sub Bass`, `Piano`, `Violin`, `Drums`) aynı yeni uzunluğa uyar;
+        `Drums` son vuruşta (3. vuruş) keskin snare dolguyla Ölçü 6.1'e dönüşü işaretler.
+      - Sıklık sınırı (`RULES/CONFLICTS.md`): **8–16 ölçüde en fazla 1 kez**; aynı bölümde Kural 1
+        veya Kural 23 açılmaz.
+      - Python reçetesi: `recipes/rule_29.py --seed 1` (veya `--break-num 5`).
+  d_yasak: |
+    - MIDI dosyasında yalnızca notaları kısaltıp SMF `FF 58` (time signature) meta olayını yazmamak
+      (DAW grid'i ve sonraki tüm ölçü çizgileri kayar).
+    - Kural 1 (ostinato zaman takılması) veya Kural 23 (poliritim) ile aynı bölümde birleştirmek
+      (ritmik çöküş, `RULES/CONFLICTS.md` `soft` çakışma).
+    - Oyun loop dikişini doğrudan kırılma ölçüsüne koymak.
+  e_kaynaklar: |
+    - https://www.benjaminwaterson.com/blog/alternating-time-signatures · Sürekli 4/4 içinde tek ölçülük 3/4 veya 5/4 metrik kesinti ile cümle geçiş gerilimi · erişim: 2026-11-25 · teorik
+    - https://www.fundamental-changes.com/odd-time-signatures-on-guitar · 3/4 erken düşüş vs 5/4 (3+2/2+3) uzatma hissi ve tek-sayılı ölçü hisleri · erişim: 2026-11-25 · teorik
+    - https://www.learnjazzstandards.com/blog/time-signatures · Ölçü değişiminin cümle vurgusunu yenileme ve ana ölçüye dönüş işlevi · erişim: 2026-11-25 · teorik
+    - https://viva.pressbooks.pub/openmusictheory/chapter/twentieth-century-rhythmic-techniques · Değişen ölçü (changing meter) ve metrik kırılma kuramı · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar: `recipes/out/rule_29_seed1.mid` · `recipes/out/rule_29_seed1_midi_view.txt`
+    Gözlem: `midi_view.py` üst bilgisinde `ÖLÇÜ: @0: 4/4, @7680: 3/4, @9120: 4/4` ve ölçü tablosunda
+    1–4 (`4/4`, 12 nota/ölçü) → **5 (`3/4`, 10 nota)** → 6–9 (`4/4`, 12 nota/ölçü) geçişini doğrudan
+    göstermiştir. `read_midi` round-trip doğrulaması `PASS` ve `lint_midi` 0 hata / 0 uyarı vermiştir.

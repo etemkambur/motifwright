@@ -1,0 +1,78 @@
+{
+  "schema": 2,
+  "_not": "Makine okunur proje hedefleri. 'master' eski 11 psychedelic/karanlık parça Reaper baseline'ıdır (arşiv); v2 cozy ambient kalibrasyonu için baseline ALINMAZ. v2 baseline kaynağı: v2 estetiğine uygun kullanıcı referansları (/reference-analysis) veya Grup 1 (t01–t03) insan onayı sonrası kalibrasyon. 'severity: warn' ve 'reliability: sezgisel' alanlar v2 baseline kalibre edilene kadar FAIL değil WARN verir.",
+  "master": {
+    "true_peak_dbtp": {"max": -1.0, "reliability": "kural"},
+    "integrated_lufs": {"min": -22.0, "max": -14.0, "reliability": "ölçüldü"},
+    "lra_lu": {"min": 4.0, "max": 14.0, "reliability": "ölçüldü"},
+    "low140_side_to_mid_db": {"max": -20.0, "reliability": "sezgisel"},
+    "mono_fold_loss_db": {"min": -1.5, "reliability": "sezgisel"}
+  },
+  "v2_botanic_cosmic": {
+    "_baseline_durumu": "KALIBRE_EDILMEDI (v2 referans analizi veya Grup 1 t01-t03 insan onayı bekleniyor)",
+    "true_peak_dbtp": {"max": -1.0, "reliability": "kural", "severity": "fail"},
+    "low140_side_to_mid_db": {"max": -20.0, "reliability": "sezgisel", "severity": "fail"},
+    "mono_fold_loss_db": {"min": -1.5, "reliability": "sezgisel", "severity": "fail"},
+    "intro_silence_s": {"max": 3.0, "reliability": "kural", "severity": "fail"},
+    "outro_tail_s": {"max": 3.0, "reliability": "kural", "severity": "fail"},
+    "mid_track_silence_count": {"max": 0, "reliability": "kural", "severity": "fail"},
+    "noise_floor_hf_flatness_gt8k": {"max": 0.35, "reliability": "sezgisel", "severity": "warn"},
+    "integrated_lufs": {"min": -21.0, "max": -14.5, "reliability": "sezgisel", "severity": "warn"},
+    "lra_lu": {"min": 6.0, "max": 10.0, "reliability": "sezgisel", "severity": "warn"},
+    "energy_curve_range_db": {"min": 8.0, "reliability": "sezgisel", "severity": "warn"},
+    "band_mid_1k_4k_pct": {"min": 8.0, "max": 16.0, "reliability": "sezgisel", "severity": "warn"},
+    "band_high_4k_10k_pct": {"min": 0.2, "max": 1.0, "reliability": "sezgisel", "severity": "warn"}
+  },
+  "v2_ambient_beatless": {
+    "_baseline_durumu": "KALIBRE_EDILMEDI — t01-t03 ritimsiz ambient evrim metriği (düşük LRA hata sayılmaz, WARN-only)",
+    "true_peak_dbtp": {"max": -1.0, "reliability": "kural", "severity": "fail"},
+    "low140_side_to_mid_db": {"max": -20.0, "reliability": "sezgisel", "severity": "fail"},
+    "mono_fold_loss_db": {"min": -1.5, "reliability": "sezgisel", "severity": "fail"},
+    "intro_silence_s": {"max": 3.0, "reliability": "kural", "severity": "fail"},
+    "outro_tail_s": {"max": 3.0, "reliability": "kural", "severity": "fail"},
+    "mid_track_silence_count": {"max": 0, "reliability": "kural", "severity": "fail"},
+    "noise_floor_hf_flatness_gt8k": {"max": 0.35, "reliability": "sezgisel", "severity": "warn"},
+    "integrated_lufs": {"min": -22.0, "max": -15.5, "reliability": "sezgisel", "severity": "warn"},
+    "lra_lu": {"min": 4.0, "max": 7.5, "reliability": "sezgisel", "severity": "warn"},
+    "band_mid_1k_4k_pct": {"min": 8.0, "max": 16.0, "reliability": "sezgisel", "severity": "warn"},
+    "band_high_4k_10k_pct": {"min": 0.2, "max": 1.0, "reliability": "sezgisel", "severity": "warn"}
+  },
+  "v4_cozy_organic": {
+    "_baseline_durumu": "v4 Organik Botanik-Kozmik Cozy (Grup 1 insan onayı sonrası ince kalibre edilir; sert teknik kapılar aktiftir)",
+    "true_peak_dbtp": {"max": -1.0, "reliability": "kural", "severity": "fail"},
+    "low140_side_to_mid_db": {"max": -20.0, "reliability": "sezgisel", "severity": "fail"},
+    "mono_fold_loss_db": {"min": -1.5, "reliability": "sezgisel", "severity": "fail"},
+    "intro_silence_s": {"max": 3.0, "reliability": "kural", "severity": "fail"},
+    "outro_tail_s": {"max": 3.5, "reliability": "kural", "severity": "fail"},
+    "mid_track_silence_count": {"max": 0, "metric_source": "mid_track_silence_v4_count", "drop_db": -68.0, "min_drop_s": 3.0, "reliability": "kural", "severity": "fail"},
+    "noise_floor_hf_flatness_gt8k": {"max": 0.35, "only_when_air_gt_pct": 0.15, "reliability": "sezgisel", "severity": "warn"},
+    "pad_active_ratio": {"max": 0.85, "optional": true, "reliability": "kural", "severity": "warn"},
+    "integrated_lufs": {"min": -21.0, "max": -14.0, "reliability": "sezgisel", "severity": "warn"},
+    "lra_lu": {"min": 5.0, "max": 12.0, "reliability": "sezgisel", "severity": "warn"},
+    "energy_curve_range_db": {"min": 8.0, "reliability": "sezgisel", "severity": "warn"},
+    "band_mid_1k_4k_pct": {"min": 7.0, "max": 22.0, "reliability": "sezgisel", "severity": "warn"},
+    "band_high_4k_10k_pct": {"min": 0.2, "max": 2.5, "reliability": "sezgisel", "severity": "warn"}
+  },
+  "v4_intimate_dry": {
+    "_baseline_durumu": "v4 Kuru/Samimi Oda profili (t02, t04, t10 — doğal 1-2 sn piyano/nefes boşlukları serbest, düşük LRA/sakin spektrum uyumlu)",
+    "true_peak_dbtp": {"max": -1.0, "reliability": "kural", "severity": "fail"},
+    "low140_side_to_mid_db": {"max": -20.0, "reliability": "sezgisel", "severity": "fail"},
+    "mono_fold_loss_db": {"min": -1.5, "reliability": "sezgisel", "severity": "fail"},
+    "intro_silence_s": {"max": 3.0, "reliability": "kural", "severity": "fail"},
+    "outro_tail_s": {"max": 3.5, "reliability": "kural", "severity": "fail"},
+    "mid_track_silence_count": {"max": 0, "metric_source": "mid_track_silence_v4_count", "drop_db": -68.0, "min_drop_s": 3.0, "reliability": "kural", "severity": "fail"},
+    "noise_floor_hf_flatness_gt8k": {"max": 0.35, "only_when_air_gt_pct": 0.15, "reliability": "sezgisel", "severity": "warn"},
+    "pad_active_ratio": {"max": 0.85, "optional": true, "reliability": "kural", "severity": "warn"},
+    "integrated_lufs": {"min": -23.0, "max": -15.5, "reliability": "sezgisel", "severity": "warn"},
+    "lra_lu": {"min": 4.5, "max": 13.0, "reliability": "sezgisel", "severity": "warn"},
+    "band_mid_1k_4k_pct": {"min": 5.0, "max": 18.0, "reliability": "sezgisel", "severity": "warn"},
+    "band_high_4k_10k_pct": {"min": 0.1, "max": 1.8, "reliability": "sezgisel", "severity": "warn"}
+  },
+  "piano_bus": {
+    "hf_above_4k_pct": {"max": 0.05, "reliability": "sezgisel"},
+    "true_peak_dbtp": {"max": -1.0, "reliability": "kural"}
+  },
+  "game_loop_ogg": {
+    "true_peak_dbtp": {"max": -1.0, "reliability": "kural"}
+  }
+}

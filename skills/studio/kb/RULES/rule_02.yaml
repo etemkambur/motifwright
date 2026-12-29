@@ -1,0 +1,69 @@
+# Kural kartı — Faz 1.15 (araştırıldı + reçete yazıldı + çevrimdışı WAV/MIDI doğrulandı)
+id: 2
+ad: "Ön-Patlama Vakumu (Pre-Drop Mute / Ani Sessizlik + Reverb Kuyruğu Kesme)"
+faz: 1
+cilt: 2
+kategori: form
+etiketler: [dinamik, gecis, teknik]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: sessizlik_suresi, deger: "1 vuruş - 1 ölçü (demo: 2 vuruş = 1.20 sn @ 100 BPM)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_02.py --seed 1"}
+  - {ad: reverb_kuyruk_kesme, deger: "mute anında send/return kesimi ≤ 50 ms (demo: 30 ms)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_02.py"}
+  - {ad: parca_basi_adet, deger: "en fazla 2 (director.py MAX_USES)", guvenilirlik: ölçüldü, kaynak: "tools/director.py + RULES/CONFLICTS.md"}
+onkosul: []
+celisir:
+  - {kural: 7, tip: soft, not: "7 makro form, 2 teknik uygulama: birlikte kullanılırsa 2 yalnızca 7'nin hemen öncesi"}
+yanlis_olur_ne_zaman:
+  - "Oyun loop dikişinde (kuyruk başa sarılacak, ani boşluk kopma yaratır)"
+  - "Hemen ardından gerçek bir doruk (Kural 7) gelmiyorsa"
+  - "Parçada 2'den fazla kullanılırsa (director.py ERROR)"
+kabul_testi:
+  - {arac: measure, kriter: "Vakum segmenti kısa-dönem enerjisi çevre ortalamadan ≥ 40 dB düşük"}
+  - {arac: measure, kriter: "Vakumdan sonraki ilk ölçü enerjisi öncekinden ≥ 8 dB yüksek"}
+loop_modu: dikkat   # Loop gövdesinin içinde bir doruk öncesinde kullanılabilir, ancak asla loop başlangıç/bitiş dikişine yerleştirilmez.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut: "python recipes/rule_02.py --seed 1 && python tools/lint_midi.py recipes/out/rule_02_seed1.mid --key 'C minor'"
+  deger: "pre_bar=-23.13 dB, vacuum=-103.01 dB (-87.06 dB < -40 dB), post_bar=-8.76 dB (+14.37 dB >= +8 dB), reverb_cut=30 ms, lint=0 hata / 0 uyarı"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Yükselen bir gerilim bölümünün doruğa çarpmasından hemen 1–2 vuruş önce tüm enstrümanların ve
+    reverb kuyruklarının bıçak gibi kesilmesi, dinleyicide nefesin anlık kesilmesi (vakum / yerçekimsiz
+    askı) hissini doğurur. İşitsel sistem bir saniyeliğine sessizliğe kalibre olduğu için hemen
+    ardından gelen doruk vuruşu (Kural 7) fiziksel desibel artışından çok daha devasa ve sarsıcı
+    algılanır. Kulak paketinde `t11` (2:03 ateşleme öncesi) ve `t10` (1:59) bu nefes kesme ilkesinin
+    etkisini açıkça göstermiştir.
+  b_teori: |
+    Kontrast değerlemesi (contrastive valence / ITPRA Tension→Reaction, Cilt 7) ve ses tasarımında
+    geçici sessizlik (temporal silence) ilkesine göre tam uyaran kesilmesi dikkati sıfırlar
+    (`teorik` — Sound & Design; School of Composition; Everything Is Noise). Vakumun temiz olması
+    için yalnızca kuru izler değil, `Return: Reverb A/B` çıkışları da **≤ 50 ms** (ör. 30 ms tık-önleyici
+    rampa) içinde susturulmalıdır; aksi hâlde 2–3 saniyelik reverb kuyruğu boşluğu doldurur ve vakum
+    **≥ 40 dB** derinliğe inemez (`recipes/rule_02.py` çevrimdışı ölçüm: vakum çevre ortalamadan
+    **87.06 dB** aşağıda, vakum sonrası ilk ölçü öncekinden **+14.37 dB** yukarıda, `ölçüldü`).
+  c_reaper_recete: |
+    REAPER 7.86 + `base_project.RPP` yönlendirmesi:
+      - Hedef doruk başlangıcından (ör. Ölçü 4.1) 2 vuruş önce (Ölçü 3.3): tüm çalgı izlerinde MIDI
+        note-off + `Return: Reverb A (Short)` ve `Return: Reverb B (Long)` izlerinin Volume (veya Mute)
+        zarfında **30 ms** rampa ile `-inf dB` kesim; Ölçü 4.1'den 5 ms önce return'leri `0.0 dB`'ye geri aç.
+      - İlişki kuralı (`RULES/CONFLICTS.md`): Kural 7 makro form uçurumu, Kural 2 bunun hemen
+        önündeki 1 vuruş–1 ölçülük teknik vakumdur (`MAX_USES[2] = 2`, `director.py` denetler, `ölçüldü`).
+      - Python reçetesi: `recipes/rule_02.py --seed 1`.
+  d_yasak: |
+    - Reverb return'lerini kesmeden sadece kuru enstrümanları susturmak (bulanık yankı çorbası vakumu
+      yok eder).
+    - 0 ms (ani dikdörtgen) ses kesimi uygulamak (dijital klik/pop üretir; minimum 10–30 ms kısa rampa
+      gerekir).
+    - Vakum sonrasında zayıf/sönük bir bölüme geçmek (beklenti boşa düşer).
+    - Parçada 2'den fazla tekrarlamak (`director.py` HATA verir, `ölçüldü`).
+  e_kaynaklar: |
+    - https://soundand.design/contrast-as-a-compositional-principle-in-sound-design-bef79704d03e · Ses dokusundan tam sessizliğe geçişin beklenti ve kontrast etkisini katlaması · erişim: 2026-11-25 · teorik
+    - https://www.schoolofcomposition.com/what-is-tension-and-release-in-music · Doruk öncesi stratejik sessizlik duraksamasıyla gerilim-çözülme yükseltmesi · erişim: 2026-11-25 · teorik
+    - https://everythingisnoise.net/features/the-use-of-negative-space-in-music · Geçici sessizlik (temporal silence) ile uyaran kesintisi ve ödül beklentisi · erişim: 2026-11-25 · teorik
+    - https://edmtips.com/tension-excitement · Drop öncesi dinamik gerilim ve beklenti kurulumu · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar: `recipes/out/rule_02_seed1.mid` · `recipes/out/rule_02_seed1.wav` · `recipes/out/rule_02_seed1_midi_view.txt`
+    Gözlem: `midi_view.py` 3. ölçünün 2. yarısında tüm 3 izde tam boşluğu ve 4. ölçüde vel 108–118
+    doruk patlamasını göstermiş; çevrimdışı WAV ölçümünde vakum −103.01 dB (−87.06 dB düşüş), sonrası
+    −8.76 dB (+14.37 dB sıçrama) olarak ölçülmüş ve `lint_midi` 0 hata / 0 uyarı ile geçmiştir.

@@ -1,0 +1,41 @@
+{
+  "_not": "Müzikal NİYET dosyası. Ajan nota yazmaz; bu dosyayı yazar, deterministik üretici MIDI/RPP'ye çevirir. Dosya adı '_' ile başlarsa portföy denetimine girmez.",
+  "schema": 1,
+  "parca_id": "t01_ornek",
+  "mod": "oyun",
+  "stil": "psychedelic_dark_cinematic",
+  "seed": 1001,
+  "brief": {"duygu": "yalnız ama umutlu", "kullanim": "sakin ana menü sahnesi", "sure_sn": 180},
+  "global": {
+    "tempo_bpm": 92,
+    "olcu": "4/4",
+    "tonalite": "C minor",
+    "lab_tablosu_hazir": false,
+    "loop": {"gerekli": true, "dikis_plani": "son akor sus2 -> başlangıç akoruna bağlanır; reverb kuyruğu başa sarılır"},
+    "kisitlama_karti": "bu parçada ilk 16 ölçüde davul yok"
+  },
+  "gerilim_egrisi": [
+    {"bolum": "A", "olcu_baslangic": 1,  "olcu_bitis": 16, "gerilim": 2},
+    {"bolum": "B", "olcu_baslangic": 17, "olcu_bitis": 32, "gerilim": 5},
+    {"bolum": "C", "olcu_baslangic": 33, "olcu_bitis": 48, "gerilim": 9},
+    {"bolum": "D", "olcu_baslangic": 49, "olcu_bitis": 64, "gerilim": 3}
+  ],
+  "motifler": [
+    {"id": "m1", "ritim_iskeleti": [1, 0.5, 0.5, 2], "aralik_profili": [2, 2, -4, 5], "operatorler": ["inversion", "augmentation"]}
+  ],
+  "armoni_plani": [
+    {"bolum": "A", "akorlar": ["Cm", "Abmaj7", "Fm", "G"]}
+  ],
+  "kadro": [
+    {"iz": "Piano", "enstruman": "SSO Splendid Grand Piano", "rol": "melodi"},
+    {"iz": "Bass Sub", "enstruman": "TAL-U-No-62 sinüs", "rol": "bas"}
+  ],
+  "kurallar": [
+    {"kural": 3,  "rol": "birincil", "bolumler": ["A", "B"], "kapsam": "ikisi", "gerekce": "kırılgan melodi + ağır alt kontrastı parçanın kimliği"},
+    {"kural": 20, "rol": "birincil", "bolumler": ["B"],      "kapsam": "ikisi", "gerekce": "sabit motif üzerinde armoni renk değiştirir"},
+    {"kural": 25, "rol": "birincil", "bolumler": ["D"],      "kapsam": "ikisi", "gerekce": "loop dikişinde asılı kalan çözülmemiş akor"},
+    {"kural": 7,  "rol": "birincil", "bolumler": ["C"],      "kapsam": "ikisi", "gerekce": "B'den C'ye dinamik uçurum"},
+    {"kural": 15, "rol": "ikincil",  "bolumler": ["A"],      "kapsam": "lineer", "gerekce": "tek lo-fi piyano açılışı", "parca_ozel": true},
+    {"kural": 38, "rol": "ikincil",  "bolumler": [],         "kapsam": "ikisi", "gerekce": "tüm parça mono alt kilidi"}
+  ]
+}

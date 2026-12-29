@@ -1,0 +1,62 @@
+# Enstrüman kartı — Faz 2.3 (araştırıldı + Faz 0 lab verisi + demo MIDI doğrulandı)
+id: pizzicato_yayli
+ad: "Pizzicato yaylılar"
+aile: "yaylı"
+faz: 2
+anahtar_kelimeler: ["pizz"]   # MIDI iz adında geçecek sözcükler (lint_midi eşlemesi)
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+aralik_pratik: [28, 96]   # Kontrbas pizz E1 (28) .. Keman pizz C7 (96) (ölçüldü: VPO3/VSCO pizzicato bankaları)
+aralik_guvenilirlik: ölçüldü
+arastirma_odagi: "kısa atak, ritmik rol, sönüm süreleri"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    Yay yerine sağ el parmağıyla telin çekilmesiyle üretilen vurmalı-yaylı artikülasyonudur (teorik).
+    Tüm yaylı ailesi birlikte düşünüldüğünde pratik aralık kontrbas E1 (MIDI 28) ile keman C7 (MIDI 96)
+    arasındadır; ayrı aile bazında: keman G3–C7 [55, 96], viyola C3–D6 [48, 86], çello C2–F5 [36, 81],
+    kontrbas C1–G4 [24, 67] (ölçüldü). Kısa çınlama süresi
+    nedeniyle legato bağlanamaz; çok sesli (2–4 sesli yayılan akor / arpeggiated stop) çalınabilir (teorik).
+  b_register_renkleri: |
+    - Pes pizzicato (kontrbas/çello, MIDI 28–52): Uzun ve sıcak ahşap rezonans (~0.8–2.0 s sönüm),
+      organik nabız ve derinlik (teorik).
+    - Orta pizzicato (viyola/alt keman, MIDI 48–72): Kuru, odaklanmış, oyun/keşif temalarında meraklı
+      ve ritmik ostinato taşıyıcısı (sezgisel).
+    - Üst pizzicato (keman G5–C7, MIDI 79–96): Çok kısa sönümlü (~0.15–0.3 s), kuru ve neredeyse
+      vurmalı tık karakterinde; parlak ritmik aksan ve Kural 21 organik-sentetik çarpıştırması için
+      uygundur (teorik).
+  c_artikulasyon_ve_nefes: |
+    Standart parmak pizzicato dışında Bartók (snap) pizzicato'da tel dikey çekilip klavyeye çarptırılır
+    ve keskin vurmalı "çıt" üretir; kemanda G/D, viyolada C/G tellerinde etkilidir ve notalar arası
+    ek hazırlık süresi gerektirir (teorik). Arco ↔ pizzicato geçişinde oyuncunun yayı kavraması veya
+    bırakması için en az 1–2 vuruş boşluk bırakılmalıdır (teorik). Sürekli CC1/CC11 dinamik eğrisi
+    pizzicato'da notayı başladıktan sonra şekillendiremez; dinamik yalnızca velocity ile belirlenir (teorik).
+  d_aranjedeki_roller: |
+    - Ritmik ostinato, senkoplu yürüyüş, merak/gizem atmosferi ve sentetik filtreli katmanlara karşı
+      organik geçici (transient) çıpası.
+    - Güçlü kural eşleşmeleri: Kural 1 (hipnotik ostinato), Kural 6 (senkoplu groove), Kural 21
+      (organik pizzicato + keskin analog filtre çarpıştırması), Kural 35 (0–5 ms keskin atak kümesi),
+      Kural 11 (dorukta çıkarılıp yalnız bırakılan dokusal nabız).
+  e_banka_ve_lab: |
+    - VPO3 pizzicato: `1st-violin-SEC-pizzicato.sfz` (14 bölge, [55, 105], `atk=30 ms`), `cello-SEC-pizzicato.sfz`
+      (24 bölge, [36, 81], 2 vel katmanı), `bass-SEC-pizzicato.sfz` (12 bölge, [24, 67]).
+      Faz 0 lab ölçümü (`vpo3_violin_sec_pizz`, `lab/velocity_table.json`): dinamik aralık **38.77 dB**,
+      velocity monoton **`True`**, medyan onset **17.78 ms** (min 9.82 ms, maks 29.77 ms, ölçüldü).
+    - VSCO-2-CE pizzicato: `ViolinEnsPizz.sfz` (44 bölge, [55, 86], 2 vel), `CelloEnsPizz.sfz` (52 bölge,
+      [36, 77], 2 vel), `ContrabassPizz.sfz` (40 bölge, [24, 60], 3 vel).
+      Faz 0 lab ölçümü (`vsco_violin_ens_pizz`): dinamik aralık **40.38 dB**, medyan onset **2.04 ms**
+      (0.98–84.69 ms), ancak **UYARI (B7)**: `velocity_monoton_artiyor = False` (ölçüldü — orta velocity
+      geçişinde seviye kırılması; tutarlı dinamik merdiven için VPO3 `vpo3_violin_sec_pizz` tercih edilir).
+  f_yazim_hatalari: |
+    - Aynı perdede çok hızlı (<60–80 ms) sürekli tekrar yazmak (hem fizyolojik el sınırı hem örnek
+      bankasında makineli tüfek etkisi, `FAST_REPEAT`, ölçüldü).
+    - Üst kayıtta (MIDI >88) uzun tutulan sustain melodi gibi yazmak (tel çok hızlı söner, teorik).
+    - Arco'dan pizzicato'ya (ve tersi) 0 boşlukla geçmek (gerçekçi değil, teorik).
+    - `vsco_violin_ens_pizz`'de dar velocity artışlarıyla pürüzsüz kreşendo beklemek (monotonluk kırılması, ölçüldü).
+  g_kaynaklar: |
+    - https://www.timusic.net/debreved/its-the-pizz · Standart pizzicato vs. Bartók snap pizzicato mekaniği, tel gerginliği ve çalım aralığı · erişim: 2026-11-25 · teorik
+    - https://en.wikipedia.org/wiki/Pizzicato · Pizzicato artikülasyon çeşitleri (snap/slap, sol el, akor yayma) · erişim: 2026-11-25 · teorik
+    - https://alevelmusic.com/alevelcompositionhelp/4-texture-and-sonority/1-string-writing-introduction/2-string-writing · Yaylı pizzicato akor yayma (arpeggiated vs non-spread stops) ve dinamik sınırlar · erişim: 2026-11-25 · teorik
+  h_gorsel_kanit: |
+    Demo MIDI: `recipes/out/instruments/pizzicato_yayli_demo.mid` · Görünüm: `recipes/out/instruments/pizzicato_yayli_demo_midi_view.txt`
+    Lint (`--key "C minor"`): 0 hata, 0 uyarı (ölçüldü, 2026-11-25).
+    `midi_view.py` gözlemi: `[1] Violin Pizz · nota=32 · aralık C4-D5 · vel μ=74 σ=4.6 · maks.eşzamanlı=1` —
+    4 ölçüde (Cm–G#–A#–Cm) ölçü başına 8'lik kuru pizzicato ostinato tek sesli ve `FAST_REPEAT` sınırının üzerinde doğrulanmıştır.

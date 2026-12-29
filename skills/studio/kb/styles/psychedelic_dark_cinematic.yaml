@@ -1,0 +1,32 @@
+# Mevcut ana stil profili — Faz 0.3 Reaper baseline (11 parça) + Faz 2 miks ölçümüyle kalibre edildi.
+ad: psychedelic_dark_cinematic
+ozet: "analog sıcaklıklı, kırılgan üst melodi + ağır sub alt, geniş dinamik uçurumlu karanlık sinematik"
+turetildigi_kartlar:
+  - "renders/own/t03/own_reaper_t03_card.json"
+  - "renders/own/t04/own_reaper_t04_card.json"
+  - "renders/own/t08/own_reaper_t08_card.json"
+  - "renders/own/t10/own_reaper_t10_card.json"
+  - "renders/own/t11/own_reaper_t11_card.json"
+tempo_bpm: {min: 62, max: 136, guvenilirlik: ölçüldü}
+tonalite_tercihi: [minor, dorian, phrygian]
+armonik_sozluk: [m, m7, maj7, sus2, sus4, add9, "maj7#11"]
+ritim_yogunlugu: {onset_per_bar_min: 3, onset_per_bar_max: 24, guvenilirlik: sezgisel}
+tipik_kadro:
+  - "melodi: kırılgan keçe piyano veya solo yaylı/üflemeli"
+  - "armoni: analog pad (TAL-U-No-62) + yaylı topluluğu / koro"
+  - "bas: derin sub sinüs + gölge bas"
+  - "ritim: pizzicato / marimba / orkestral timpani"
+  - "doku: tersine geçişler ve hayalet mikro-katmanlar"
+tercih_edilen_kurallar: [2, 3, 4, 5, 7, 11, 12, 14, 15, 19, 20, 24, 25, 30, 33, 37, 38, 40]
+kacinilacak_kurallar: []
+miks_hedefleri:
+  integrated_lufs: {min: -22.0, max: -14.0, guvenilirlik: ölçüldü}
+  lra_lu: {min: 5.0, max: 14.0, guvenilirlik: ölçüldü}
+  true_peak_dbtp_max: -1.0
+  low140_side_to_mid_db_max: -20.0
+  piano_bus_hf_above_4k_pct_max: 0.05
+yasaklar:
+  - "sanatçı, grup, parça veya oyun adı kullanımı"
+  - "tek parçada K14 + K15 toplamı > 2 (beklenti aldatma bütçesi)"
+  - "140 Hz altında stereo genişletme (K38 her zaman kazanır)"
+guvenilirlik: ölçüldü

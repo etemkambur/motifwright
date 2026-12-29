@@ -1,0 +1,83 @@
+# Kural kartı — Faz 3.3 (araştırıldı + tools/humanize.py + recipes/rule_30.py doğrulandı)
+id: 30
+ad: "Unquantized 'Sarhoş' Mikro-Zamanlama (15-35 ms laid-back / drag)"
+faz: 3
+cilt: 5
+kategori: performans
+etiketler: [performans, zamanlama, insan]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: kayma, deger: "+15..+35 ms geri (melodi/üst katman; varsayılan +22 ms, σ=6.5 ms — psikoloji toleransı <=35-40 ms)", guvenilirlik: teorik}
+  - {ad: sira, deger: "ÖNCE örnek bankası atak telafisi (lab/velocity_table.json: VPO3 Keman -130 ms, Çello -45 ms), SONRA laid-back kayması", guvenilirlik: ölçüldü}
+  - {ad: bas_kick_kilit, deger: "Bas ve kick izlerinde laid-back=0 ms, motor jitter <= ±2.5 ms", guvenilirlik: ölçüldü}
+onkosul:
+  - "Cilt 6 lab: örnek bankası atak gecikmesi (lab/velocity_table.json, ölçüldü)"
+celisir:
+  - {kural: 1, tip: soft, not: "Ostinato yapısı kaymayla dağılabilir; bas/kick lock'ta kaymayı uygulama"}
+yanlis_olur_ne_zaman:
+  - "Bas ve kick ile kilitliyse (groove gevşer, alt temel dağılır)"
+  - "Loop dikişinde kayma birikirse (--loop-safe ile ilk/son vuruş 0 ms korunmalı)"
+  - "Atak telafisi yapılmadan yavaş yaylılara (+128 ms) uygulanırsa (toplam >150 ms hata)"
+kabul_testi:
+  - {arac: midi_analiz, kriter: "Melodi kayma ortalaması +15..+35 ms, σ > 0; bas kilitli <= ±4 ms; lint_midi --stage humanized PASS"}
+  - {arac: manuel, kriter: "Dinleme: 'sarhoş/organik' mi, 'hatalı/kopuk' mu?"}
+loop_modu: dikkat   # Loop gövdesinde --loop-safe bayrağıyla dikiş vuruşları (ilk/son 1 vuruş) 0 ms kilitlenerek uygulanır
+test_sonucu: "2026-11-25 · python recipes/rule_30.py --seed 1 · Piano lb=+22.32±6.51 ms, Bass lock=+0.26 ms, 1st Violin comp=-130 ms net=-103.5 ms, lint_midi --stage humanized 0 hata/0 uyarı · PASS (ölçüldü)"
+bolumler:
+  a_etki: |
+    Tam kuantileme (0 ms grid) yapay zeka üretimlerinin en belirgin "robotik" işaretidir
+    (`FAILURE_MODES #7`). Melodik çizginin, trampetin veya üst armoni katmanının temel nabzın
+    (bas + kick kilidi) hafifçe gerisinden (+15..+35 ms) akması, müziğe ağırbaşlı, sıcak,
+    insan nefesli ve "cep içinde" (in the pocket) bir derinlik kazandırır. Dinleyicinin iç
+    tahmin saati temel nabza kilitlenirken üst katmanın mikro-gecikmesi motor-ödül sistemini
+    harekete geçirerek organik ağırlık hissi üretir. Aşırı erken (rushed) çalım kaygı ve acemilik
+    hissi doğururken, kontrollü geç (laid-back) kayma dinginlik ve ustalık algısı yaratır.
+  b_teori: |
+    Ampirik müzik psikolojisi çalışmaları mikro-zamanlamanın net sınırlarını belirler (`teorik`):
+    - **Erken vs. Geç Asimetrisi:** Frühauf, Kopiez & Platz (2013, `N=93`, `−25..+25 ms`) çalışmasında
+      negatif (erken) kaymalar aynı büyüklükteki pozitif (geç) kaymalardan anlamlı biçimde daha
+      olumsuz puanlanmıştır (`teorik`).
+    - **Groove Tolerans Penceresi:** Senn vd. (2016, 2017) bas-davul ortak kaymasında **24 ms**'ye
+      kadar groove'un korunduğunu, **> 40–50 ms** abartılı sapmalarda ise groove kalitesinin sertçe
+      düştüğünü göstermiştir (`teorik`).
+    - **İki Bileşenli Gürültü:** İnsan zamanlama sapması kısa erimli Gaussian motor gürültüsü
+      ($\sigma \approx 5\text{–}9\text{ ms}$) + uzun erimli `1/f` korelasyonlu sürüklenme
+      (AR(1) $\rho \approx 0.82$) toplamı olarak modellenir (`teorik` — Berndt 2009; PMC4151502).
+    - **Zorunlu Atak Telafisi (`lab/velocity_table.json`, `ölçüldü`):** `vpo3_violin_sec_sustain`
+      medyan onset **127.96 ms** (telafi −130 ms), `vpo3_cello_solo_sustain` **44.63 ms** (−45 ms),
+      `sso_grand_piano` **1.45 ms** (0 ms). Toplam kayma:
+      $$\Delta t_{\text{toplam}} = -\tau_{\text{atak,lab}} + \mu_{\text{laid-back}} + \mathcal{N}(0, \sigma^2) + d_{1/f}$$
+  c_reaper_recete: |
+    - **Araç:** `tools/humanize.py` (`humanize_file(..., seed=1, laid_back_ms=22.0, sigma_ms=6.5, apply_attack_comp=True)`).
+    - **Pre-roll kuralı:** Negatif atak telafisinin (`−130 ms`) ilk ölçüde `tick=0`'a çarpıp
+      kırpılmaması için MIDI 1 ölçülük boş hazırlıkla (`pre = 1920 tick`) başlatılır veya REAPER
+      7.86'da ilgili yaylı/nefesli izine `JS: Time Adjustment` / Track Playback Offset (`−125 ms`)
+      girilir.
+    - **İz ayrımı:** `Sub Bass` / `Bass` / `Kick` izleri otomatik `locked=True` (`laid_back=0 ms`,
+      `σ ≤ 2.5 ms`); `Piano` / `Melody` / `Strings` izlerine ÖNCE lab atak telafisi, SONRA
+      `+22 ms ± 6.5 ms` laid-back uygulanır; yaylı izine ek olarak asimetrik `CC1` nefes eğrisi
+      eklenir.
+    - **Çalışan reçete:** `recipes/rule_30.py --seed 1` → `recipes/out/rule_30_seed1.mid` ve
+      `rule_30_seed1_report.json`.
+  d_yasak: |
+    - **Atak telafisi olmadan laid-back:** `128 ms` gecikmeli VPO3 kemana `+25 ms` eklenirse net
+      gecikme `+153 ms` olur; müzik geriden değil tamamen bozuk çalar.
+    - **Bas + Kick kilidini bozmak:** Alt frekanslı vuruşlara `+25 ms` kayma vermek parçanın
+      omurgasını dağıtır.
+    - **Aşırı rastgele beyaz gürültü (`σ > 18 ms`) veya erken kayma (`−20 ms`):** Dinleyicide
+      "sarhoş groove" yerine amatör zamanlama hatası algısı yaratır.
+    - **Loop dikişinde kayma bırakmak:** İlk veya son vuruşun dikiş dışına taşması tık ve ritmik
+      sekme oluşturur (`--loop-safe` zorunludur).
+  e_kaynaklar: |
+    - https://journals.sagepub.com/doi/10.1177/1029864913486793 · Frühauf, Kopiez & Platz (2013): −25..+25 ms mikro-zamanlama, erken/geç asimetrisi ve trampet hassasiyeti · erişim: 2026-11-25 · teorik
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC5050221 · Senn vd. (2016): uzman performans mikro-zamanlaması ve abartılı sapmanın groove'u bozması · erişim: 2026-11-25 · teorik
+    - https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2017.01709/full · Senn vd. (2017): bas-davul 24 ms kayma penceresi ve tutarlılık etkisi · erişim: 2026-11-25 · teorik
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC4151502 · İnsan müzik performansında 1/f fraktal tempo/zamanlama korelasyonu · erişim: 2026-11-25 · teorik
+    - https://support.musio.com/hc/en-us/articles/29974944680855-Using-Negative-Track-Delays-For-Instrument-Lag-Latency · Örnek bankası atak gecikmesi için negatif iz gecikmesi uygulaması · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    MIDI: `recipes/out/rule_30_seed1.mid` · Görünüm: `recipes/out/rule_30_seed1_midi_view.txt` · Rapor: `recipes/out/rule_30_seed1_report.json`
+    `midi_view.py` gözlemi (`ölçüldü`, 2026-11-25):
+    `[1] Piano · grid sapması μ=+22.3 ms σ=6.5 ms · vel μ=75 σ=10.4` (hedef +15..+35 ms içinde),
+    `[2] Sub Bass · grid sapması μ=+0.3 ms σ=2.1 ms` (tam kilitli),
+    `[3] 1st Violin · −130 ms atak telafisi + laid-back -> net −103.5 ms (1/16 grid modunda +66.9 ms σ=7.4 ms)`.
+    `lint_midi.py --stage humanized --key "C minor"`: 0 hata, 0 uyarı (`TOO_QUANTIZED` yok).

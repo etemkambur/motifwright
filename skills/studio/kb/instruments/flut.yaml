@@ -1,0 +1,61 @@
+# Enstrüman kartı — Faz 1.5 (araştırıldı + Faz 0 lab verisi + demo MIDI doğrulandı)
+id: flut
+ad: "Konser Flütü (C) ve Piccolo"
+aile: "tahta nefesli"
+faz: 1
+anahtar_kelimeler: ["flute", "flüt", "piccolo"]   # MIDI iz adında geçecek sözcükler (lint_midi eşlemesi)
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+aralik_pratik: [60, 96]   # C4 (60) - C7 (96) klasik/güvenli konser aralığı (modern D7=98; duyulabilir pratik G4-A6, teorik)
+aralik_guvenilirlik: teorik
+arastirma_odagi: "register renkleri, nefes, flatterzunge"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    Kamışsız, dudak deliği kenarına üflenen hava sütunuyla titreşen, transpoze etmeyen tek sesli
+    (monofonik) tahta nefeslidir (teorik). Standart konser flütü aralığı C4–C7 (MIDI 60–96; B-ayakla
+    B3=59, modern partisyonlarda D7=98) şeklindedir; orkestra içinde maskelenmeden net duyulan pratik
+    bölge kabaca G4–A6 (MIDI 67–93) aralığıdır (teorik — Modwheel). Piccolo D5–C8 (yazılanın 1 oktav
+    üstü, pratik D5–A7) aralığında çalışır (teorik).
+  b_register_renkleri: |
+    - Alt kayıt (C4–C5, MIDI 60–72): Nefesli, koyu, kadifemsi ve düşük ses hacimli; özellikle C4–G4
+      (ilk beşli) yoğun orkestra eşliği altında kolayca kaybolur, yalnızca ince/sessiz dokuda kullanılır (teorik).
+    - Orta kayıt (C5–C6, MIDI 72–84): Tatlı, saf, akıcı ve geniş dinamik kontrollü; lirik melodilerin ve
+      hızlı pasajların en doğal bölgesidir (teorik — Interlochen).
+    - Üst kayıt (C6–C7, MIDI 84–96): Parlak, delici ve güçlü projeksiyonlu; `pp` çalınması zordur,
+      doruklarda tüm orkestranın üstünde parlar (teorik).
+  c_artikulasyon_ve_nefes: |
+    Tüm nefesliler içinde en fazla hava tüketen çalgılardandır (hava akımının önemli kısmı ağızlık
+    dışına kaçar); bu nedenle her 2–4 ölçüde (özellikle alt kayıtta) **≥ 0.5 vuruşluk nefes boşluğu**
+    bırakılmalıdır (teorik). Tek/çift/üçlü dil (staccato), legato, **flatterzunge (flutter tongue)**
+    (dil veya küçük dil yuvarlaması — orta/üst kayıtta çok etkili, C4–D4'te zor), aeolian nefes sesi
+    ve bisbigliando tını trilleri temel artikülasyonlardır (teorik — FluteXpansions).
+  d_aranjedeki_roller: |
+    - Üst melodi, kırılgan solo (Kural 3), soru-cevap paslaşması (Kural 9), keman/piyano 1 oktav üst
+      parlak katlama (Kural 10), kontra-melodi (Kural 16), heterofonik süsleme (Kural 26).
+  e_banka_ve_lab: |
+    - Birincil ifade/nefesli yama: `C:\SoundBanks\VPO3\Woodwinds\flute-SOLO-PERF.sfz` (20 bölge, tuş
+      [60, 98], CC1 dinamik kontrol, 0 eksik örnek, ölçüldü).
+      Lab CC ölçümü (`lab/cc_response.json`, `vpo3_flute_solo_perf`): CC1 (0→127) **+28.24 dB**
+      (−51.64→−23.40 dBFS), onset 97.9→23.0 ms; CC11 neredeyse etkisiz (+0.53 dB, ölçüldü).
+      → **Nefes/kreşendo için mutlaka CC1 kullan.**
+    - Sustain ve Staccato: `VPO3\Woodwinds\flute-SOLO-sustain.sfz` (`lab/velocity_table.json`, C5:
+      dinamik aralık **35.73 dB**, monoton `True`, medyan onset **62.99 ms**, min 53.61–maks 330.95 ms;
+      Kural 30 telafi **−60 ms**, ölçüldü), `flute-SOLO-staccato.sfz` (`ampeg_attack=0.001 s`).
+    - VSCO-2-CE uyarısı (Backlog B7): `VSCO-2-CE\FluteSusVib.sfz` (13 bölge, [60, 96], 3 katman)
+      `lab/velocity_table.json` ölçümünde dinamik aralık **26.84 dB**, medyan onset **47.94 ms**; ancak
+      **velocity monotonluğu kırılıyor** (`v48 = -43.88 dB` iken `v64 = -48.03 dB`, −4.15 dB düşüş!) ve
+      CC1/CC11 = **0.00 dB** tepkisiz (ölçüldü). Bu nedenle öncelik `VPO3 flute-SOLO-PERF.sfz`'dedir.
+  f_yazim_hatalari: |
+    - Tek izde çok sesli (akor) flüt yazmak (flüt monofoniktir; çift flüt için iki ayrı iz gerekir).
+    - C4–G4 (MIDI 60–67) aralığını güçlü bas/yaylı eşliği üzerine `ff` yazmak (akustik olarak boğulur, teorik).
+    - 8–12 ölçü boyunca tek bir nefes boşluğu bırakmadan kesintisiz nota yazmak (gerçekçiliği öldürür).
+    - `VSCO-2-CE FluteSusVib` üzerinde `v48→v64` katman geçişiyle yumuşak kreşendo beklemek (seviye düşer, ölçüldü).
+  g_kaynaklar: |
+    - https://modwheel.net/guides/orchestral-instrument-ranges · Flüt ve piccolo tam/pratik aralıkları ve alt beşlide hacim maskelenmesi · erişim: 2026-11-25 · teorik
+    - https://www.interlochen.org/online/how-to-develop-your-tone-on-flute · Alt (C4–C5), orta (C5–C6) ve üst (C6+) kayıt tını ve dinamik farkları · erişim: 2026-11-25 · teorik
+    - https://www.flutexpansions.com/videos · Flutter tongue, aeolian hava sesi, bisbigliando ve nefes teknikleri · erişim: 2026-11-25 · teorik
+  h_gorsel_kanit: |
+    Demo MIDI: `recipes/out/instruments/flut_demo.mid` · Görünüm: `recipes/out/instruments/flut_demo_midi_view.txt`
+    Lint (`--key "C minor"`): 0 hata, 0 uyarı (ölçüldü, 2026-11-25).
+    `midi_view.py` gözlemi: `[1] Flute · nota=14 · aralık C5-C6 · vel μ=83 σ=8.3 · maks.eşzamanlı=1` —
+    orta-parlak C5–C6 kaydında tam monofonik çizgi, 2. ölçü sonunda 0.5 vuruşluk doğal nefes boşluğu ve
+    CC1 (56→108→64→118→52) nefes kemeri doğrulanmıştır.

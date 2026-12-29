@@ -1,0 +1,41 @@
+# Enstrüman kartı — v4 Part 1 (VPO3 kilidi açıldı + REAPER 7.86 lab ölçümleri doğrulandı)
+id: bas_klarnet
+ad: "Bas Klarnet (B♭ Bas Klarnet — VPO3)"
+aile: "tahta nefesli"
+faz: 4
+anahtar_kelimeler: ["bass clarinet", "bas klarnet"]
+durum: test_edildi
+aralik_pratik: [34, 81]
+aralik_guvenilirlik: ölçüldü
+arastirma_odagi: "kadifemsi ahşap derin bas, sıcak chalumeau gövdesi, CC1 dinamik nefes ve çello/fagot alternatifi"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    Standart B♭ klarnetten bir oktav pes tınlayan tek kamışlı ahşap nefesli çalgıdır (teorik).
+    VPO3 `bass-clarinet-SOLO-*.sfz` konser aralığı B♭1–A5 (MIDI 34–81, ölçüldü).
+  b_register_renkleri: |
+    - Chalumeau alt kayıt (B♭1–E3, MIDI 34–52): Çok zengin, koyu, kadifemsi ve gizemli ahşap gövde —
+      cozy/gece/orman dokularında çello veya fagota harika organik alternatif (teorik).
+    - Orta kayıt (F3–F4, MIDI 53–65): Sıcak, yuvarlak karşı-melodi ve armonik destek (teorik).
+    - Üst kayıt (G4–A5, MIDI 67–81): İncelen, gergin ve hüzünlü solo renk (teorik).
+  c_artikulasyon_ve_nefes: |
+    Tek sesli (monofonik), nefes boşluklu cümleleme (teorik). `bass-clarinet-SOLO-PERF.sfz` yaması
+    CC1 ile **+28.65 dB** dinamik yay sağlar (ölçüldü); CC11 etkisi ihmal edilebilir (+0.90 dB).
+  d_aranjedeki_roller: |
+    - Lead_Ensemble otobüsünde koyu ahşap karşı-melodi, sıcak alt armonik pedal ve derin orman/gece rengi.
+  e_banka_ve_lab: |
+    - **Dinamik CC1 (birincil):** `C:\SoundBanks\VPO3\Woodwinds\bass-clarinet-SOLO-PERF.sfz`
+      (20 bölge, tuş [34, 81], 0 eksik örnek, ölçüldü).
+      CC tepkisi (`lab/cc_response_v4.json`, C3=48): **CC1 `+28.65 dB`**, CC11 `+0.90 dB` (ölçüldü).
+    - **Düz sustain:** `C:\SoundBanks\VPO3\Woodwinds\bass-clarinet-SOLO-sustain.sfz`
+      (11 bölge, tuş [34, 81], 0 eksik örnek, ölçüldü).
+      Lab ölçümü (`lab/velocity_table_v4.json`, C3=48): dinamik aralık **36.35 dB**, monoton `True`,
+      medyan onset **88.50 ms** (Kural 30 telafi ~**−90 ms**, ölçüldü).
+  f_yazim_hatalari: |
+    - 88.5 ms kamış atağını telafi etmeden (K30 `-90 ms`) hızlı ritmik yürüyüş yazmak (ölçüldü).
+    - Alt kayıtta sub-bas veya bas gitarla aynı oktavda yoğun çakışma yaratmak (teorik).
+  g_kaynaklar: |
+    - kb/lab\sfz_vpo3.json · Diskten SFZ taraması · 2026-11-25 · ölçüldü
+    - kb/lab\velocity_table_v4.json · REAPER 7.86 + Sforzando ölçümü · 2026-11-28 · ölçüldü
+    - kb/lab\cc_response_v4.json · CC1/CC11 yanıt ölçümü · 2026-11-28 · ölçüldü
+  h_gorsel_kanit: |
+    v4 Part 1 lab ölçümü tamamlandı (0 eksik örnek, f0=132.0 Hz C3, CC1=+28.65 dB doğrulandı).

@@ -1,0 +1,11 @@
+# Enstrüman kartı şablonu — enstrüman başına bir dosya, kimlik ASCII (örn. cello.yaml)
+id: ornek
+ad: ""
+aile: ""
+faz: 1
+anahtar_kelimeler: ["ornek"]
+durum: iskelet
+aralik_pratik: [48, 84]
+aralik_guvenilirlik: teorik
+arastirma_odagi: ""
+bolumler: {}

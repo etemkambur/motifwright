@@ -1,0 +1,68 @@
+# Enstrüman kartı — Faz 3.2 (araştırıldı + Faz 0 lab/SFZ verisi + demo MIDI doğrulandı)
+id: yayli_toplulugu
+ad: "Yaylı topluluğu (section) yazımı"
+aile: "yaylı"
+faz: 3
+anahtar_kelimeler: ["strings", "yaylı", "string ensemble"]   # MIDI iz adında geçecek sözcükler (lint_midi eşlemesi)
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+aralik_pratik: [24, 103]   # C1 (24) - G7 (103) tüm 5-bölüm yaylı orkestra aralığı (VPO3 all-strings [24, 105] ölçüldü)
+aralik_guvenilirlik: ölçüldü
+arastirma_odagi: "divisi, tremolo, legato/staccato, topluluk dengesi"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    Beş standart bölümden (**1. Keman, 2. Keman, Viyola, Çello, Kontrbas**; tipik senfonik sayı
+    **16–14–12–10–8**, `teorik` — Motifkit) oluşan, tek bir homojen akustik aile olarak davranan
+    orkestral omurgadır. Toplam pratik aralığı **C1–G7 (MIDI 24–103)** (`teorik`; VPO3 `all-strings`
+    `[24, 105]` `ölçüldü`). Dikey akor boşluklaması harmonik seriyi izler: bas kayıtta geniş
+    (oktav/5'li, C1–G3), orta kayıtta orta (4'lü/5'li, G3–G4), tizde yakın (3'lü/2'li, G4+)
+    (`teorik` — Open Music Theory).
+  b_register_renkleri: |
+    - **Alt temel (Kontrbas + Çello, MIDI 24–55):** Kontrbas genellikle çelloyu 1 oktav alttan
+      katlar; derin, sıcak ve rezonanslı ağırlık (`teorik`).
+    - **Orta kadife (Viyola + 2. Keman, MIDI 48–74):** Yoğun, içten ve sıcak dolgu; koro veya
+      piyano ile çok kolay kaynaşır (`teorik`).
+    - **Üst parlaklık (1. Keman, MIDI 62–103):** E ve A tellerinde ışıldayan, duygusal zirve
+      taşıyan melodi lideri; `divisi` yapmadan unison korunduğunda orkestra boyut algısı maksimumda
+      kalır (`teorik` — Timusic).
+  c_artikulasyon_ve_nefes: |
+    - **Divisi vs. Double-Stop:** 5'ten fazla ses gerektiğinde vakaların ~%90'ında `divisi` seçilir
+      (`sezgisel` — Timusic); 1. keman tek melodi korunur, 2. keman/viyola/çello bölünür (`teorik`).
+    - **Artikülasyon kontrastı:** Legato/sustain yavaş atakla uzun duygusal yay kurar; spiccato/
+      staccato keskin ritmik motor üretir; tremolo (`VPO3 *-tremolo.sfz`) ve sul ponticello yüksek
+      gerilim atmosferi yaratır; pizzicato kuru, perküsif nabız verir (`teorik`).
+    - **CC1 nefes:** Topluluk yaylılarında sabit `CC1` mekanik org hissi verir; VPO3 `*-PERF.sfz`
+      yamalarında her cümle için asimetrik `CC1` kemer eğrisi (`[36, 116]`) yazılır (`ölçüldü`).
+  d_aranjedeki_roller: |
+    - Ana orkestral omurga, dramatik dinamik uçurum yükselişi (Kural 7), oktav/tessitura
+      kaydırma (Kural 10), spektral el değiştirme (Kural 34), ters yönlü ses yönlendirmesi
+      (Kural 28), dinamik stereo genişletme (Kural 17) ve pre-delay derinlik orta/arka planı (Kural 37).
+  e_banka_ve_lab: |
+    - **Tek iz hızlı eskiz / tam yaylı (`ölçüldü`):**
+      - `C:\SoundBanks\VPO3\Strings\all-strings-SEC-PERF.sfz` (182 bölge, `[24, 105]`, 3 velocity
+        katmanı, `ampeg_attack: [0.001, 1.2] s`, `CC1` dinamik) — tüm yaylı ailesini tek izde kapsar.
+      - Kısa/efekt: `all-strings-SEC-PERF-staccato.sfz` (156 bölge), `all-strings-SEC-PERF-pizzicato.sfz`
+        (63 bölge), `all-strings-SEC-PERF-tremolo.sfz` (116 bölge, `atk 1.0 s`).
+    - **Ayrı 5-bölüm miks (final üretim için önerilen):** `1st-violin-SEC-PERF.sfz`,
+      `2nd-violin-SEC-PERF.sfz`, `viola-SEC-PERF.sfz`, `cello-SEC-PERF.sfz`, `bass-SEC-PERF.sfz`.
+    - **Faz 0 lab ölçümleri (`lab/velocity_table.json` & `lab/cc_response.json`, `ölçüldü`):**
+      - `vpo3_violin_sec_sustain` onset **127.96 ms** (Kural 30 telafi **−125 ms**), `vpo3_violin_sec_perf`
+        **CC1 = +33.53 dB**, `CC11 = −0.08 dB` (etkisiz).
+      - `vsco_violin_ens_susvib` onset **91.95 ms** (telafi **−90 ms**), **CC1/CC11 = 0.00 dB** (tepkisiz).
+      - `vpo3_violin_sec_pizz` onset **17.78 ms** (monoton `True`), `vsco_violin_ens_pizz` `v112→v127`
+        −5.95 dB düşüş (`v ≤ 110` tavanı şart).
+  f_yazim_hatalari: |
+    - Klavye/piyano gibi kapalı akorları bas kayıtta (MIDI < 55) yığmak (`LOW_MUD` çamurlaşma, `ölçüldü`).
+    - Üçlü akorda 3. dereceyi aşırı katlamak (entonasyon gerginliği ve dengesiz parlaklık, `teorik`).
+    - 1. kemanı gereksiz `divisi a3` bölerek üst melodi gücünü eritmek (`teorik` — Timusic).
+    - Yavaş atak sustain yaylılarda (−90..−125 ms telafi yapmadan) ritmik kilit beklemek (`ölçüldü`).
+  g_kaynaklar: |
+    - https://viva.pressbooks.pub/openmusictheorycopy/chapter/core-principles-of-orchestration · Yaylı boşluklama (alt geniş, tiz yakın), üçlü katlamadan kaçınma ve harmanlama · erişim: 2026-11-25 · teorik
+    - https://orchestrationanalysis.online/4-orchestration-methods-doublings · Bölüm içi unison katlamanın akustik zenginliği ve oktav katlama ilkeleri · erişim: 2026-11-25 · teorik
+    - https://www.timusic.net/debreved/dived-and-conquer · Yaylı divisi stratejisi, 1. kemanın unison korunması ve 2. keman/viyola bölünmesi · erişim: 2026-11-25 · sezgisel
+    - https://alanbelkinmusic.com/orchestration-basic-notions-pt-1 · Gereksiz unison katlamanın tınıyı köreltmesi ve renk dengesi · erişim: 2026-11-25 · teorik
+  h_gorsel_kanit: |
+    Demo MIDI: `recipes/out/instruments/yayli_toplulugu_demo.mid` · Görünüm: `recipes/out/instruments/yayli_toplulugu_demo_midi_view.txt`
+    Lint (`--key "C minor"`): 0 hata, 0 uyarı (`ölçüldü`, 2026-11-25).
+    `midi_view.py` gözlemi: `[1] Strings Ensemble · nota=22 · aralık C2-G#5 · vel μ=79 σ=11.9 · maks.eşzamanlı=5` —
+    Harmonik seri boşluklamalı 4–5 sesli yaylı ilerlemesi (basta oktav+ açıklık, tizde yakın seslendirme,
+    `LOW_MUD` sıfır) ve `CC1 (52→114→50)` orkestral nefes kemeri doğrulanmıştır.

@@ -1,0 +1,76 @@
+# Kural kartı — Faz 2.6 (araştırıldı, reçete + ölçüm + görsel kanıt doğrulandı)
+id: 13
+ad: "Mikro-Doku ve Hayalet Katmanlar (-24 dB stereo Ear Candy)"
+faz: 2
+cilt: 3
+kategori: doku
+etiketler: [detay, stereo, ear_candy]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: seviye, deger: "ana mikse göre -24.0 dB (<= -22 dB)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_13_seed1_report.json (layer_rel_to_main_db = -24.0 dB)"}
+  - {ad: stereo_ve_bant, deger: "geniş stereo (corr +0.488), 200 Hz HPF ile 140 Hz üstünde izole", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_13_seed1_report.json (low140_side_to_mid_db = -71.78 dB)"}
+  - {ad: mono_uyumu, deger: "mono_fold_loss_db = -0.02 dB (>= -1.5 dB)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_13_seed1_report.json"}
+onkosul:
+  - "base_project.RPP FX/EarCandy bus'ı ve Master Kural 38 zinciri"
+celisir: []
+yanlis_olur_ne_zaman:
+  - "Mono toplamada ters faz yüzünden kayboluyor veya ana miksi maskeliyorsa"
+  - "Her ölçüye sürekli serpilirse 'detay' olmaktan çıkar, arka plan gürültüsü/kirine dönüşür"
+  - "140 Hz altına sızıp bas/sub bandını kirletiyorsa"
+kabul_testi:
+  - {arac: measure, kriter: "Katman stem'i ana mikse göre ≤ -22 dB"}
+  - {arac: measure, kriter: "mono_fold_loss_db ≥ -1.5"}
+loop_modu: uygun   # Düşük seviyeli (-24 dB) ve 200 Hz üstü doku/ear-candy olayları loop dikişinden uzak konumlandığında wrap-around kuyrukla dikişsiz döner.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut_recete: "python kb/recipes/rule_13.py --seed 1"
+  komut_lint: "python kb/tools/lint_midi.py kb/recipes/out/rule_13_seed1.mid --key 'C minor'"
+  olculen: {layer_rel_to_main_db: -24.0, layer_stereo_corr: 0.488, mono_fold_loss_db: -0.02, low140_side_to_mid_db: -71.78, true_peak_dbtp: -5.19}
+  lint_sonucu: "0 hata, 0 uyarı (6 nota, 3 iz)"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Mikro-doku ve hayalet katmanlar, dinleyicinin bilinçli dikkatini ana melodiden çalmadan parçaya
+    üçüncü boyut, hava ve tekrar dinleme derinliği kazandırır. Ana miksin yaklaşık 24 dB altında kalan
+    seyrek kristal parıltılar, hafif mekanik/nefes dokuları veya uzak armonik fısıltılar çalarken
+    doğrudan fark edilmez; ancak susturulduğunda mekanın "söndüğü" ve yüzeyin düzleştiği hemen
+    hissedilir. Geniş pan yerleşimi merkezdeki ana melodi ve bas sütununa dokunmadan yan alanı
+    canlandırır. Yalnızca belirli geçişlerde veya boşluklarda seyrek biçimde belirdiği için dinleyiciye
+    her tekrarda yeni bir ayrıntı keşfetme ödülü verir.
+  b_teori: |
+    İşitsel sahne analizinde merkez-mono kaynaklar ön plana (foreground), düşük seviyeli ve geniş
+    panlı yüksek frekanslı dokular ise arka plana (background) yerleşir (teorik). Katmanın ana mikse
+    göre -24 dB (~1/16 genlik, 1/256 güç) düzeyinde tutulması, aynı kritik bantlarda ana melodiyi
+    maskelemeden (eşzamanlı maskeleme eşiğinin altında kalarak) stereo fark kanalında (Side) algılanan
+    uzamsal hacmi genişletir (teorik). Katmana 200 Hz 4. derece HPF (24 dB/okt) uygulanması 140 Hz altı
+    yan enerjiyi -71.78 dB'de kilitler; bağımsız pozitif-korelasyonlu (corr=+0.488) L/R doku tasarımı
+    sayesinde mono toplama kaybı yalnızca -0.02 dB'de kalır (ölçüldü, `recipes/rule_13.py`).
+  c_reaper_recete: |
+    REAPER 7.86 sabit şablon yolu (`templates/base_project.RPP`):
+      1. `FX/EarCandy` → `FX` izi: düşük seviyeli kristal/doku MIDI olayları (vel 22–32) veya ince
+         filtrelenmiş hava/gürültü katmanı.
+      2. `ReaEQ`: 200–400 Hz 24 dB/okt HPF + 7 kHz yumuşak LPF (sert tiz tıslamayı önler).
+      3. Kanal fader'ı: stem RMS'i ana miksin -24 dB (kabul sınırı ≤ -22 dB) altında olacak şekilde
+         kalibre edilir; pan otomasyonu %50–75 L/R (ters fazlı stereo genişletici yasak).
+      4. Çevrimdışı referans doğrulama: `recipes/rule_13.py --seed 1` (800–6500 Hz bant-geçiren doku +
+         2.5 s ve 6.5 s'de seyrek stereo kıvılcımlar, `layer_rel=-24.0 dB`).
+  d_yasak: |
+    - Ters fazlı (L/-R, korelasyon < 0) stereo genişletme kullanmak: mono toplamada tamamen silinir veya
+      tarak filtresi (comb filtering) üretir.
+    - Tüm parça boyunca her ölçüde sürekli gürültü/parıltı akıtmak: "ear candy" olmaktan çıkıp hiss/kir
+      haline gelir ve üst frekans bütçesini doldurur.
+    - 140 Hz altına sızan doku (ör. kesimsiz foley/oda uğultusu) koymak: Kural 38 ve bas netliğini bozar.
+    - Katmanı -16 dB veya daha yüksek tutmak: ana melodiyle dikkat yarışına girer.
+  e_kaynaklar: |
+    - https://www.masteringbox.com/learn/depth-in-your-mix · Merkez-mono ön plan vs. geniş panlı düşük seviyeli arka plan derinliği · erişim: 2026-11-25 · teorik
+    - https://audient.com/tutorial/ear-candy-production-tips · Ear candy katmanlarının EQ ile izole edilip seyrek noktalarda kullanılması · erişim: 2026-11-25 · teorik
+    - https://beatkitchen.io/guides/glossary · Ear candy tanımı: parça yapısını bozmadan yakın dinlemeyi ödüllendiren mikro anlar · erişim: 2026-11-25 · teorik
+    - https://www.sonible.com/blog/stereo-to-mono · Geniş panlı katmanların mono toplama kaybı ve korelasyon kontrolü · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar:
+      - `renders/phase2/rule_13/rule_13_seed1_after_view.png`, `renders/phase2/rule_13/rule_13_seed1_before_view.png`
+      - `renders/phase2/rule_13/rule_13_seed1_midi_view.txt` ve `recipes/out/rule_13_seed1_report.json`
+    Gözlem: `after_view.png` Mel-spektrogramında 512 Hz altında ana miks tamamen dokunulmadan kalırken,
+    800–6500 Hz arasında ince mor atmosfer tabakası ve 2.5–4.0 s (~1568 Hz) ile 6.5–8.0 s (~2093 Hz)
+    aralıklarında iki parlak hayalet kıvılcım net biçimde görünmektedir. Enerji eğrisi `-11 dBFS`'te
+    bozulmadan sabit kalmış; `layer_rel=-24.0 dB` ve `mono_fold_loss_db=-0.02 dB` (PASS) ölçülmüştür.

@@ -1,0 +1,74 @@
+# Kural kartı — Faz 1.18 (araştırıldı + reçete yazıldı + çevrimdışı WAV/MIDI doğrulandı)
+id: 7
+ad: "Dramatik Dinamik Uçurumlar (Sessizlikten Tam Kadroya)"
+faz: 1
+cilt: 2
+kategori: form
+etiketler: [dinamik, makro_form, doruk]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: enerji_atlamasi, deger: "≥ 8 dB ardışık ölçü sıçraması (hedef 8–12 LU; demo: +19.8 dB, LRA 18.92 LU)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_07.py --seed 1"}
+  - {ad: true_peak_tavan, deger: "≤ -1.0 dBTP (demo: -1.29 dBTP)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_07.py + TARGETS.json"}
+  - {ad: parca_basi_adet, deger: "en fazla 2 (director.py MAX_USES[7] = 2)", guvenilirlik: ölçüldü, kaynak: "tools/director.py + RULES/CONFLICTS.md"}
+onkosul:
+  - "Master limiter tepe disiplini (Cilt 4 / ReaLimit True Peak tavanı ≤ -1.0 dBTP)"
+celisir:
+  - {kural: 2, tip: soft, not: "7 makro form uçurumu, 2 teknik ön-patlama vakumudur: birlikte kullanılırsa 2 yalnızca 7'nin hemen öncesine bağlanır"}
+yanlis_olur_ne_zaman:
+  - "Parçada 2'den fazla kullanılırsa (director.py ERROR ve şok etkisinin sönmesi)"
+  - "Gürültüye duyarlı mobil/arka plan oyun bağlamında (>12 LU zıplama rahatsız eder)"
+  - "Master limiter olmadan uygulanırsa (sıçrama anında 0 dBTP üstü kırpılma)"
+kabul_testi:
+  - {arac: measure, kriter: "energy_per_bar: ardışık ölçülerde ≥ 8 dB sıçrama"}
+  - {arac: measure, kriter: "true_peak ≤ -1.0 dBTP sıçrama sonrası da"}
+loop_modu: dikkat   # Oyun içi arka plan/mobil döngülerde zıplama kontrollü tutulmalı (8–10 dB); dikiş noktasına değil iç doruk sınırına yerleştirilir.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut: "python recipes/rule_07.py --seed 1 && python tools/lint_midi.py recipes/out/rule_07_seed1.mid --key 'C minor'"
+  deger: "energy_per_bar=[-26.1..-26.1, -6.3..-6.3] dBFS, max_adjacent_bar_jump=+19.8 dB (>= 8.0), true_peak=-1.29 dBTP (<= -1.0), lra=18.92 LU, lint=0 hata / 0 uyarı"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Kırılgan, fısıltı düzeyinde (pp) ve dar orkestrasyonlu bir bölümün ardından tek bir vuruşla
+    tam kadro (Sub Bass + akor gövdesi + üst oktav melodi) ve yüksek dinamikle (ff) patlama,
+    parçada ölçek ve ağırlık hissini katlar. Dinamik aralık sadece desibel farkı değil, dinleyicinin
+    algıladığı duygusal boyut farkıdır. Kulak paketinde `t11` (2:03–2:09 arası 40 dB dinamik uçurum,
+    LRA 13.82 LU, `ölçüldü`) bu makro form aracının en güçlü portföy örneğidir.
+  b_teori: |
+    EBU Tech 3342 Loudness Range (LRA) sakin bölümlerin korunmasıyla dorukların fiziksel olarak
+    daha büyük hissedilmesini ölçer (`teorik` — MasteringBox). Müzik teorisinde doruk arketipi
+    (başlangıç → yoğunlaştırma → isteğe bağlı vakum [Kural 2] → doruk → iniş), dinamik, ritmik
+    yoğunluk ve orkestrasyon kalınlığının eşzamanlı sıçramasıyla kurulur (`teorik` — MTO 26.2).
+    Aşırı sıkıştırılmış düz miksler aynı ortalama gürlükte bile canlılık ve etki kaybeder
+    (`teorik` — PMC4753356). `recipes/rule_07.py` demosunda Ölçü 1–4 (-26.1 dBFS, yalnızca Piano
+    vel 36–44) → Ölçü 5–8 (-6.3 dBFS, 4 enstrüman vel 108–124) geçişinde ardışık ölçü sıçraması
+    **+19.8 dB** (`≥ 8.0 dB`) ve tepe değeri **-1.29 dBTP** (`≤ -1.0 dBTP`) olarak ölçülmüştür
+    (`ölçüldü`).
+  c_reaper_recete: |
+    REAPER 7.86 + `base_project.RPP` yönlendirmesi:
+      - Sakin bölüm (Ölçü 1–4): yalnızca `Piano` (SSO Grand Piano, vel 35–45); `Sub Bass`, `Violin`,
+        `Flute` tamamen sessiz (veya CC1 ≤ 30).
+      - İsteğe bağlı teknik geçiş: 4. ölçünün son 2 vuruşunda **Kural 2** (Ön-Patlama Vakumu) ile
+        reverb return'lerini 30 ms rampayla kes.
+      - Doruk başlangıcı (Ölçü 5.1): `Sub Bass` (C2–Ab2, vel 110–118), `Piano` (vel 108–116),
+        `Violin` (G#4–F5, CC1 = 120) ve `Flute` (G#5–F6, CC1 = 118) aynı vuruşta girer.
+      - Master güvenliği: `ReaLimit` True Peak açık, Brickwall Ceiling = **-1.0 dBTP** (oyun OGG için
+        **-1.5 dBTP**, `ölçüldü`).
+      - Python reçetesi: `recipes/rule_07.py --seed 1`.
+  d_yasak: |
+    - Parçada 2'den fazla dinamik uçurum kurmak (`director.py MAX_USES[7] = 2` HATA verir; dinleyici
+      yorgunluğu ve şokun sönmesi, `ölçüldü`).
+    - Kural 2 ile Kural 7'yi bağımsız/kopuk yerlere koymak (Kural 2 teknik ön-vakumdur ve yalnızca
+      Kural 7'nin hemen önüne bağlanır, `RULES/CONFLICTS.md`).
+    - Sıçrama sonrası True Peak tavanını (-1.0 dBTP) aşmak (kırpılma ve distorsiyon).
+  e_kaynaklar: |
+    - https://soundand.design/dynamics-in-electronic-music-production-2bab660e2e33 · Dinamik aralığın algılanan enerji ve ani sıçramayla şaşkınlık/heyecan üretimi · erişim: 2026-11-25 · teorik
+    - https://www.masteringbox.com/learn/dynamic-range-and-loudness · EBU Tech 3342 LRA ve sakin bölümlerin korunarak doruk algısının büyütülmesi · erişim: 2026-11-25 · teorik
+    - https://mtosmt.org/issues/mto.20.26.2/mto.20.26.2.lee.html · Doruk arketipi: yoğunlaştırma, ön-gecikme ve eşzamanlı orkestrasyon/dinamik patlaması · erişim: 2026-11-25 · teorik
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC4753356 · Aşırı dinamik sıkıştırmanın aynı ortalama gürlükte canlılık ve dinamik etkiyi düşürmesi · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar: `recipes/out/rule_07_seed1.mid` · `recipes/out/rule_07_seed1.wav` · `recipes/out/rule_07_seed1_midi_view.txt`
+    Gözlem: `midi_view.py` Ölçü 1–4'te yalnızca `Piano` (3 nota/ölçü), Ölçü 5–8'de ise 4 iz
+    (`Flute`, `Piano`, `Sub Bass`, `Violin`, 16 nota/ölçü, vel μ=109–114) patlamasını doğrulamıştır.
+    `measure.py` ölçümlerinde 4→5. ölçü sıçraması **+19.8 dB** (-26.1 → -6.3 dBFS), True Peak
+    **-1.29 dBTP** çıkmış ve `lint_midi` 0 hata / 0 uyarı ile geçmiştir.

@@ -1,0 +1,96 @@
+# Kural kartı — makine okunur. Ajan: ilgili Faz'da ÖNCE bu kartı doldurur, sonra reçeteyi yazar.
+id: 38
+ad: "Mid/Side EQ Frekans Temizliği (140 Hz altı tam mono, yanlar 200 Hz altı temiz)"
+faz: 0
+cilt: 4
+kategori: miks
+etiketler: [miks, stereo, mono, PILOT]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: mono_kilit_bandi, deger: "140 Hz altı tam mono (low140_side_to_mid_db <= -20 dB)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_38_seed1_report.json + REAPER 7.86 ReaEQ M/S render"}
+  - {ad: yan_hpf_kesim, deger: "180 Hz (140-200 Hz aralığı; 2x kademeli HPF / 24 dB/okt)", guvenilirlik: ölçüldü, kaynak: "REAPER 7.86 ReaEQ type=4 x2 @ 180 Hz -> -27.30 dB; çevrimdışı 4. derece sıfır-faz Butterworth -> -46.83 dB"}
+  - {ad: mono_toplama_kaybi_siniri, deger: "mono_fold_loss_db >= -1.5 dB", guvenilirlik: ölçüldü, kaynak: "çevrimdışı -0.20 dB, REAPER 7.86 -0.25 dB"}
+onkosul:
+  - "base_project.RPP master sinyal zinciri (KanakaMSEncoder1 -> ReaEQ Side ch2 -> KanakaMS5)"
+celisir:
+  - {kural: 17, tip: hard, not: "17 asla 140 Hz altını genişletmez; 38 ile çelişki = 38 kazanır"}
+yanlis_olur_ne_zaman:
+  - "Bilinçli geniş stereo sub efekti isteniyorsa (kuralı yazma, gerekçeyi intent dosyasına işle)"
+  - "Minimum-faz yan kanal filtresi çok yüksek kesim frekansında (>250 Hz) ve yüksek Q ile kullanılırsa L/R faz kayması stereo imajı yana çeker"
+  - "M/S kodlama/çözme zincirinde kazanç eşleşmesi veya kanal pin matrisi (ch1=Mid passthrough, ch2=Side EQ) hatalı kurulursa"
+kabul_testi:
+  - {arac: measure, kriter: "low140_side_to_mid_db ≤ -20"}
+  - {arac: measure, kriter: "mono_fold_loss_db ≥ -1.5"}
+loop_modu: uygun   # Sabit durumlu (time-invariant) M/S filtre; 180 Hz HPF dürtü yanıtı <15 ms'de söner, loop dikişinde klik veya faz süreksizliği oluşturmaz.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut_cevrimdisi: "python kb/recipes/rule_38.py --seed 1"
+  komut_lint: "python kb/tools/lint_midi.py kb/recipes/out/rule_38_seed1.mid --key 'C minor'"
+  cevrimdisi_once: {low140_side_to_mid_db: -7.33, mono_fold_loss_db: -0.79, stereo_correlation: 0.668, true_peak_dbtp: -2.99}
+  cevrimdisi_sonra: {low140_side_to_mid_db: -46.83, mono_fold_loss_db: -0.20, stereo_correlation: 0.910, true_peak_dbtp: -3.51}
+  reaper_7_86_sonra: {low140_side_to_mid_db: -27.30, mono_fold_loss_db: -0.25, stereo_correlation: 0.895, mid_bantlar_degisim: "0.000% (tam korundu)"}
+  lint_sonucu: "0 hata, 0 uyarı (16 nota, 3 iz)"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Mid/Side EQ ile 140–200 Hz altındaki yan (Side) enerjiyi temizlemek, miksin alt ucunu merkeze
+    sabitleyerek somut, odaklanmış ve tutarlı bir bas temeli kurar. Kulaklıkta veya geniş stereo
+    monitörlerde alt frekanslara sızan faz farkı, gerçek bir genişlik hissi yerine bulanık ve
+    "yüzen" bir bas algısı üretir; yan kanaldaki düşük enerji kaldırıldığında bas ve kick tek bir
+    sağlam sütun gibi oturur. Aynı anda 200 Hz üzerindeki orta ve üst frekansların yan bilgisi
+    dokunulmadan kaldığı için parça genişliğini ve atmosferini kaybetmez; tam tersine temizlenen
+    alt alan, üstteki stereo derinliğin daha belirgin algılanmasını sağlar. Oyun motoru, telefon
+    hoparlörü, el konsolu veya tek subwoofer'lı sistemlerde L+R mono toplamaya geçildiğinde bas
+    gücünde çökme yaşanmaz ve parçanın duygusal ağırlığı her dinleme ortamında korunur.
+  b_teori: |
+    Stereo bir sinyalin Mid/Side dönüşümü doğrusal ve tersinirdir (teorik):
+      M = (L + R) / 2,   S = (L - R) / 2   ve   L' = M + S',   R' = M - S'.
+    L ve R arasındaki düşük frekanslı faz farkı Δφ olduğunda, mono toplama (M) genliği cos(Δφ/2)
+    ile ölçeklenir; Δφ → π (180°) iken yıkıcı faz iptali oluşur ve mono_fold_loss_db hızla düşer
+    (teorik). Havada ses hızı c ≈ 343 m/s (teorik) iken 140 Hz dalga boyu λ = 343 / 140 ≈ 2.45 m,
+    200 Hz dalga boyu ≈ 1.72 m'dir; insan başının ~0.18 m çapından çok büyük olduğu için 150–200 Hz
+    altında kulaklar arası seviye farkı (ILD) yön tayininde etkisizleşir (teorik).
+    S kanalına 180 Hz kesimli yüksek geçiren filtre (HPF) uygulandığında, 140 Hz altındaki yan/orta
+    enerji oranı 10*log10(E_S(<140) / E_M(<140)) çevrimdışı 4. derece sıfır-faz Butterworth filtrede
+    -7.33 dB'den -46.83 dB'ye (ölçüldü), REAPER 7.86'da 2 kademeli 180 Hz ReaEQ HPF (24 dB/okt) ile
+    -7.33 dB'den -27.30 dB'ye düşmüştür (ölçüldü). M kanalı filtrelenmediği için mono bant yüzdeleri
+    (%5.511 sub, %75.217 low, %19.272 lowmid) %0.000 değişimle korunmuştur (ölçüldü).
+    Not: Minimum-faz (ReaEQ) yan HPF geçiş bandında lokal faz kayması oluşturur; bu nedenle kesim
+    140–200 Hz arasında tutulur ve Q <= 0.71 (bw ≈ 1.414 oktav) seçilerek rezonans şişmesi engellenir.
+  c_reaper_recete: |
+    REAPER 7.86 sabit master zinciri (`templates/base_project.RPP` içinde yerleşiktir):
+      1. `JS: utility/KanakaMSEncoder1` — L/R girişini ch1=Mid ((L+R)*0.5) ve ch2=Side ((L-R)*0.5) olarak böler.
+      2. `VST: ReaEQ (Cockos)` — Pin matrisi YALNIZCA ch2 → ch2 bağlı (`in_pins=[0, 2]`, `out_pins=[0, 2]`;
+         ch1 Mid dokunulmadan geçer). İki kademeli High-Pass bandı (binary bandtype=4 / API bandtype=0):
+         Band 1 & Band 2 = High-Pass @ 180 Hz, bw=1.414 oktav (toplam 24 dB/okt), kazanç 0 dB.
+      3. `JS: utility/KanakaMS5` — ch1=Mid ve ch2=Side kanallarını tekrar L/R'ye çözer (slider1=0 dB, slider2=0, slider3=0).
+      4. Ardından `ReaComp` (hafif glue) → `ReaLimit` (tavan -1.0 dBTP).
+    Çevrimdışı Python/NumPy referans uygulaması: `recipes/rule_38.py` (`apply_ms_low_clean`,
+    `scipy.signal.butter(4, 180.0, btype='highpass', output='sos')` + `sosfiltfilt` sıfır-faz filtre).
+    Sıra kuralı (`RULES/CONFLICTS.md`): Kural 38 her zaman tüm stereo genişletme kurallarından (17, 13, 36)
+    SONRA uygulanır ve 140 Hz altında onları geçersiz kılar.
+  d_yasak: |
+    - Yan kanal HPF kesimini 250–300 Hz üzerine çıkarmak: orta-alt sıcaklık (viyola/çello gövdesi,
+      piyano sol el stereo genişliği) merkeze çöker ve miks dar/kutu gibi duyulur.
+    - Yüksek Q (>1.0) rezonanslı HPF kullanmak: kesim frekansı civarında yan kanalda tepe oluşturup
+      faz kaymasını büyütür.
+    - Mid kanalına da yanlışlıkla aynı HPF'yi uygulamak (pin matrisinde ch1 bağlantısını kesmeyi
+      unutmak): tüm sub-bas yok olur. Hatalı çıktı belirtisi: `bands_pct['sub_<60']` değerinin
+      dramatik düşmesi ve bas ağırlığının kaybolması.
+    - Kural 17 ile 140 Hz altında aynı bölümde genişletme yapmak (HARD çakışma: Kural 38 kazanır).
+  e_kaynaklar: |
+    - https://www.izotope.com/community/blog/what-is-midside-processing · Yan kanal HPF ile alt frekans mono kilidi ve minimum-faz / doğrusal-faz faz kayması analizi · erişim: 2026-11-25 · teorik
+    - https://vector-dsp.com/blog/mid-side-processing · 80-150 Hz yan kanal yüksek geçiren filtresi ve mono uyumluluk temizliği · erişim: 2026-11-25 · teorik
+    - https://musiccitysf.com/accelerator-blog/mid-side-eq-explained-producers · Tek subwoofer ve mono sistemlerde yan kanal bas faz iptali mekanizması · erişim: 2026-11-25 · teorik
+    - https://www.reaper.fm/sdk/reascript/reascripthelp.html · REAPER ReaEQ bant tipleri (`TrackFX_SetEQParam`, `BANDTYPEx`) ve FX yönlendirme API'si · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar:
+      - `recipes/out/pilot_view/rule_38_seed1_midi_view.txt` (lint: 0 hata, 0 uyarı; 4 ölçü Cm–G#–A#–Cm, Sub Bass G#1–C2 + Analog Pad C4–A#4)
+      - `recipes/out/pilot_view/rule_38_seed1_before_view.png` ve `recipes/out/pilot_view/rule_38_seed1_after_view.png`
+      - `recipes/out/rule_38_seed1_report.json` ve REAPER 7.86 render: `recipes/out/rule_38_seed1_reaper_after.wav`
+    Gözlem: ÖNCE ve SONRA PNG'lerindeki Mel-spektrogram (65 Hz, 110 Hz, 330 Hz, 659 Hz, 784 Hz bantları),
+    mono enerji eğrisi (~-12 dBFS) ve Chroma (C–A–E) görsel olarak birebir korunmuştur; çünkü `visualize.py`
+    mono toplamı (Mid) çizer ve Kural 38 Mid kanalına hiç zarar vermemiştir. Eşzamanlı `measure.py`
+    ölçümünde ise 140 Hz altı yan/orta oranı -7.33 dB (FAIL) düzeyinden çevrimdışında -46.83 dB (PASS),
+    REAPER 7.86 ReaEQ M/S zincirinde -27.30 dB (PASS) düzeyine inmiş; mono toplama kaybı -0.79 dB'den
+    -0.20 / -0.25 dB'ye iyileşmiştir.

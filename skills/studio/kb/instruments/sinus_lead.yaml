@@ -1,0 +1,70 @@
+# Enstrüman kartı — Faz 1.5 (araştırıldı + Faz 0 lab verisi + demo MIDI doğrulandı)
+id: sinus_lead
+ad: "Sentez Lead (Saf Sinüs / Analog Monofonik, TAL-U-No-62)"
+aile: "sentez"
+faz: 1
+anahtar_kelimeler: ["lead", "juno", "synth lead", "sinus", "sinüs"]   # MIDI iz adında geçecek sözcükler (lint_midi eşlemesi)
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+aralik_pratik: [48, 96]   # C3 (48, ~131 Hz) - C7 (96, ~2093 Hz) temiz melodik lead aralığı (48 altı sub-bas rolüne girer, teorik)
+aralik_guvenilirlik: teorik
+arastirma_odagi: "mono/poly lead, portamento, filtre zarfı"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    Eksiltmeli (subtractive) analog sentez veya kendinden rezonanslı alçak geçiren filtre (self-oscillating
+    VCF) ile üretilen melodik sentez sesidir (teorik — Avid; Beau Sievers; inMusic). Fiziksel çalgı
+    sınırı olmasa da **pratik melodik lead aralığı C3–C7 (MIDI 48–96)** olarak sabitlenir (`teorik`):
+    C3 (~131 Hz) altı `Sub Bass` (Kural 38 mono kilidi) bölgesine girer, C7 (~2.1 kHz) üstü ise
+    harmonik zenginlikte tiz sertlik ve kulak yorgunluğu doğurur (`sezgisel`). Monofonik mod
+    (`VOICEMODE` mono) temiz tekil melodi ve akıcı portamento/glide için tercih edilir (teorik).
+  b_register_renkleri: |
+    - **Saf Sinüs / Yüksek Rezonanslı Filtre (harmonik yok, yalnızca $f_0$):** Temel frekans dışında
+      overtone taşımadığı için cam gibi, hipnotik, yalnız ve "kırılgan uzay" tınısı verir; orta-üst
+      kayıtta (C4–C6, MIDI 60–84) yoğun bas/pad üstünde hiç çamur yapmadan yüzer (teorik — Red Bull
+      Music Academy; inMusic).
+    - **Üçgen / Yumuşak Filtrelenmiş Kare (tek harmonikler, hızla sönen):** İçi boş, ahşap-flüt benzeri
+      sıcak ve nostaljik karakter; `SQUAREPWMODE` / `CUTOFF` orta açıklıkta (teorik — YamahaSynth).
+    - **Testere Dalgası (Sawtooth — tüm tam sayı harmonikler, $1/n$ genlik):** Parlak, bakır nefesliye
+      yakın delici lead; doruklarda `CUTOFF` otomasyonu (Kural 5) ve `CHOWTapeModel` doygunluğu ile
+      organikleşir (teorik — Beau Sievers).
+  c_artikulasyon_ve_nefes: |
+    - **Portamento / Glide:** Monofonik modda iki nota arası pürüzsüz perde kayması (teorik — Avid).
+    - **Filtre Zarfı (`FILTERCONTOUR`, `CUTOFF`, `RESONANCE`):** Nota atağında parlak açılıp gövdede
+      yumuşayan tını hareketi; sabit filtreden çok daha canlı duyulur.
+    - **LFO Vibrato (`LFO1RATE`, `LFO1DELAY`, `OSCLFOINTENSITY` / `MODDCO`):** Nota oturduktan sonra
+      gecikmeli (`LFO1DELAY > 0`) başlayan hafif perde vibratosu (`±10–25 cent`, `sezgisel`) insan
+      soluğu hissi verir.
+    - **Nefes/Es disiplini:** Elektronik olarak sonsuz tınlayabilse de insan kulağı için her 2–4 ölçüde
+      cümle boşlukları ve `AMPRELEASE` (kısa-orta) bırakılmalıdır.
+  d_aranjedeki_roller: |
+    - Kırılgan üst melodi (Kural 3), organik-sentetik doku çarpıştırma (Kural 21), gerçek zamanlı tını
+      dönüşümü (Kural 18), rezonanslı filtre süpürmesi (Kural 5), soru-cevapta akustik enstrümanın
+      sentetik yankısı (Kural 9).
+    - Dikkat: `CHORUS1`/`CHORUS2` açıkken stereo genişler; 140 Hz altı Kural 38 ile mono kilitli kalır.
+  e_banka_ve_lab: |
+    - Birincil eklenti: `C:\Program Files\Common Files\VST3\TAL-U-No-62.dll` (VST2 x64, REAPER FX adı:
+      `VSTi: U-NO-62 - TAL (TAL - Togu Audio Line)`, 50 parametre, 2026-11-25 canlı REAPER 7.86 ölçümü,
+      `ölçüldü` — `lab/vst3_params.json`).
+    - Doğrulanmış anahtar parametre indeksleri (`ölçüldü`, `[0.0, 1.0]` normalize):
+      - Osilatör: `3` `SAW`, `4` `SUBOSC`, `5` `SUBOSCVOLUME`, `6` `NOISEVOLUME`, `8` `SQUAREPWMODE`, `9` `SQUAREPWINTENSITY`
+      - Filtre: `11` `HPCUTOFF`, `12` `CUTOFF`, `13` `RESONANCE` (yüksek değerde sinüse yakın saf ton), `15` `FILTERCONTOUR`, `16` `FILTERLFO`, `17` `KEYFOLLOW`
+      - Zarf & İfade: `18` `ENVGATE`, `20` `AMPATTACK`, `21` `AMPDECAY`, `22` `AMPSUSTAIN`, `23` `AMPRELEASE`, `29` `ENVVELOCITY`
+      - LFO & Mod: `24` `LFO1RATE`, `25` `LFO1DELAY`, `10` `OSCLFOINTENSITY`, `31` `MODDCO`, `32` `MODVCF`
+      - Stereo & Ses Modu: `34` `CHORUS1`, `35` `CHORUS2`, `42` `VOICEMODE`
+    - Atak gecikmesi: `AMPATTACK=0.0` iken anlık (<2 ms, `teorik`), Kural 30 ön-kaydırma = `0 ms`.
+    - Not: İndeks `0, 7, 36–41, 43–46` boş yer tutucu (`Param`); otomasyon yazarken atlanmalıdır (`ölçüldü`).
+  f_yazim_hatalari: |
+    - Tam açık (`CUTOFF=1.0`) filtresiz testere dalgasını EQ/bant yumuşatması olmadan 4 kHz+ sert
+      bölgede bırakmak (portföyün sıcak estetiğiyle çatışır, `hf_above_4k_pct` patlar, ölçüldü/sezgisel).
+    - Sabit velocity + sıfır filtre/LFO hareketiyle "düz bip sesi" üretmek (`FLAT_VELOCITY`, `FAILURE_MODES #4`).
+    - `CHORUS1+CHORUS2` açık lead'i C3 altına indirip 140 Hz altı faz iptali üretmek (Kural 38 ile temizle).
+  g_kaynaklar: |
+    - https://tal-software.com/products/tal-u-no-62 · TAL-U-No-62 mimarisi (DCO, kendinden rezonanslı VCF, HPF, ADSR, Chorus I/II) · erişim: 2026-11-25 · teorik (resmi doküman)
+    - https://www.avid.com/pro-tools/learn/synthesizers · Monofonik lead modu ve portamento/glide ile melodik ifade · erişim: 2026-11-25 · teorik
+    - http://beausievers.com/synth/synthbasics · Testere (tüm harmonikler, 1/n genlik) ve temel dalga biçimi harmonik fiziği · erişim: 2026-11-25 · teorik
+    - https://support.inmusicstore.com/en/support/solutions/articles/69000866774-synthesis-101-an-introduction-to-subtractive-synthesis · Saf sinüs (overtone yok), üçgen ve eksiltmeli sentez LFO/zarf modülasyonu · erişim: 2026-11-25 · teorik
+  h_gorsel_kanit: |
+    Demo MIDI: `recipes/out/instruments/sinus_lead_demo.mid` · Görünüm: `recipes/out/instruments/sinus_lead_demo_midi_view.txt`
+    Lint (`--key "C minor"`): 0 hata, 0 uyarı (ölçüldü, 2026-11-25).
+    `midi_view.py` gözlemi: `[1] Synth Lead · nota=12 · aralık G4-G5 · vel μ=89 σ=7.1 · maks.eşzamanlı=1` —
+    C3–C7 pratik aralığının en berrak odağında (G4–G5) monofonik kemer çizgi ve CC1 (32→110→24)
+    filtre/vibrato ifade yayı doğrulanmıştır.

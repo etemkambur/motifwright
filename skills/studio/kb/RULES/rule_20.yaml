@@ -1,0 +1,63 @@
+# Kural kartı — Faz 1.8 (araştırıldı + reçete yazıldı + kabul testi doğrulandı)
+id: 20
+ad: "Pedal Bas & Sabit Motif Üzerinde Armonik Yeniden Renklendirme"
+faz: 1
+cilt: 1
+kategori: armoni
+etiketler: [armoni, pedal, reharmonization]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: pedal_suresi, deger: "4-16 ölçü (demo: 8 ölçü)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_20.py --seed 1"}
+  - {ad: ust_akor_cesitliligi, deger: "≥ 3 farklı akor sınıfı (demo: 4 akor)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_20.py (Cm, Abmaj7/C, Fm9/C, Eb/C)"}
+onkosul:
+  - "Motif DNA kaydı (Cilt 1)"
+celisir: []
+yanlis_olur_ne_zaman:
+  - "16 ölçüden uzun ve üst katman/dinamik değişmiyorsa (monotonluk)"
+  - "Pedal notası ile üst akorlar sürekli çözülmeyen sert ikili çatışma üretiyorsa"
+kabul_testi:
+  - {arac: midi_analiz, kriter: "Bas pitch-class sabit; üst akor sınıfı ≥ 3 farklı"}
+loop_modu: uygun   # Sabit bas çapası ve dönen üst armoni döngü sınırını son derece doğal bağlar; oyun keşif döngülerinin temel taşıdır.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut: "python recipes/rule_20.py --seed 1 && python tools/lint_midi.py recipes/out/rule_20_seed1.mid --key 'C minor'"
+  deger: "pedal_bars=8, bass_pitch_classes=[0] (sabit C), distinct_chords=4 (Cm, Abmaj7/C, Fm9/C, Eb/C), lint=0 hata / 0 uyarı"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Bas tek bir kökte (tonik veya dominant) kaya gibi sabit dururken ve üstteki kısa motif aynı
+    perdeleri tekrarlarken yalnızca aradaki armonik katmanın (`Cm → A♭maj7/C → Fm9/C → E♭/C`)
+    renk değiştirmesi, dinleyicide derin bir hipnoz ve sinematik ışık kayması yaratır. "Zemin sabit
+    kalırken gökyüzü renk değiştirir." Aynı melodi her ölçüde bambaşka bir duygusal anlam (hüzün →
+    umut → özlem → açıklık) kazanır. Kulak paketinde `t01`, `t08` (orta bölüm A/E pedalı) ve `t11`
+    (giriş F/C + uçurum C pedalı) bu kuralın portföydeki imza aracı olduğunu doğrulamıştır.
+  b_teori: |
+    Pedal noktası, eğik hareketin (oblique motion: $\Delta p_{\text{bas}} = 0, \Delta p_{\text{akor}} \neq 0$)
+    makro ölçekli uygulamasıdır (`teorik` — Puget Sound *Pedal Point*; UPFUSION). Pedal sesi ilk
+    akorda kök/konsonans olarak kurulur (`Cm`), sonraki akorlarda 3'lü (`A♭maj7/C`), 5'li (`Fm9/C`)
+    veya 6'lı/9'lu (`E♭/C`) olarak yeniden anlamlandırılır (`teorik` — eMastered; Learn Jazz
+    Standards). Üst akorlar mutlaka MIDI 57 (A3) üzerinde tutularak sabit alt bas (MIDI 36, C2) ile
+    `LOW_MUD` çamurlaşması engellenir (`ölçüldü`, `lint_midi.py`).
+  c_reaper_recete: |
+    REAPER 7.86 + `base_project.RPP` yönlendirmesi:
+      - `Bass -> Sub Bass`: 8 ölçü boyunca sabit `C2 (36)` (mono kilitli, Kural 38 uyumlu).
+      - `Piano Bus -> Piano` (`SSO Grand Piano.sfz`, B♭3–B♭4): Her ölçüde 4 farklı slash akor
+        (`Cm`, `A♭maj7/C`, `Fm9/C`, `E♭/C`).
+      - `Strings/Orch -> Oboe` (`VPO3 oboe-SOLO-PERF.sfz`): Sabit üst motif (`G5–A♭5–G5–E♭5`),
+        2. turda CC1 `70 → 98` ile ifade artışı.
+      - Python reçetesi: `recipes/rule_20.py --seed 1`.
+  d_yasak: |
+    - 16+ ölçü boyunca ne üst akoru ne de tını/dinamiği değiştirmeden tek pedala saplanmak (donukluk).
+    - Sabit basla (ör. `C2`) yakın alt kayıtta (ör. `D♭3` veya `B2`) sert minör ikili/yedili çatışmasını
+      MIDI 55 altında yığmak (`LOW_MUD` ve ağır vuruntu).
+    - Kural 28 (ters yönlü hareket) ile aynı bölümde "bas ters yöne gitsin" çelişkisine düşmek.
+  e_kaynaklar: |
+    - https://musictheory.pugetsound.edu/mt21c/PedalPoint.html · Pedal noktasının akor içi/dışı gerilim döngüsü ve bas çevrimlerini maskeleme özelliği · erişim: 2026-11-25 · teorik
+    - https://upfusion.net/stories/14-ways-to-reharmonize · Tonik pedal (kök kararlılığı) vs dominant pedal (çözülme gerilimi) ve slash akor yeniden renklendirmesi · erişim: 2026-11-25 · teorik
+    - https://emastered.com/blog/reharmonization · Sabit melodi altında modal ödünç alma ve pedal baslı yeniden armonizasyon ilkeleri · erişim: 2026-11-25 · teorik
+    - https://www.learnjazzstandards.com/blog/jazz-reharmonization-techniques · Pedal tonu kırıldığında oluşan çözülme etkisi ve slash voicing seçenekleri · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar: `recipes/out/rule_20_seed1.mid` · `recipes/out/rule_20_seed1_midi_view.txt`
+    Gözlem: `midi_view.py` `[3] Sub Bass` izinin 8 ölçü boyunca yalnızca `C2-C2` (`bass_pitch_classes=[0]`)
+    tuttuğunu, `[1] Oboe` izinin sabit `E♭5–A♭5` motifini tekrarlarken `[2] Piano` izinin 4 farklı
+    akorla (`Cm, A♭maj7/C, Fm9/C, E♭/C`) rengi çevirdiğini göstermiştir (`lint_midi`: 0 hata, 0 uyarı).

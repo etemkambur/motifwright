@@ -1,0 +1,67 @@
+# Enstrüman kartı — Faz 1.5 (araştırıldı + Faz 0 lab verisi + demo MIDI doğrulandı)
+id: arp
+ad: "Konser Arpı (Pedallı)"
+aile: "tel çalgı"
+faz: 1
+anahtar_kelimeler: ["harp", "arp"]   # MIDI iz adında geçecek sözcükler (lint_midi eşlemesi)
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+aralik_pratik: [24, 103]   # C1 (24) - G7 (103) (tam aralık Cb1-G#7; en verimli gövde C2-C7, teorik)
+aralik_guvenilirlik: teorik
+arastirma_odagi: "glissando, pedal sistemi, armonikler"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    Parmakla çekilen 47 telli, çift hareketli 7 pedallı (sol ayak D–C–B, sağ ayak E–F–G–A) transpoze
+    etmeyen konser çalgısıdır (teorik). Tam aralığı C♭1–G♯7, pratik aralığı C1–G7 (MIDI 24–103),
+    en dengeli rezonans bölgesi C2–C7 (MIDI 36–96) arasındadır (teorik). Her pedal ilgili perde
+    sınıfının TÜM oktavlarını aynı anda bemol/natürel/diyez konumuna alır; dolayısıyla aynı anda bir
+    notanın iki farklı kromatik hâli (ör. C♮ ve C♯) ancak enharmonik eşdeğerle (C♮ + D♭) çalınabilir
+    (teorik). Başparmak + 3 parmak kullanıldığı için el başına en fazla 4 nota (toplam 8 nota) çalınır;
+    serçe parmak kullanılmaz (teorik).
+  b_register_renkleri: |
+    - Alt kayıt (C1–C3, MIDI 24–48): Uzun tınlayan, sıcak ve derin gövdeli bas telleri; hızlı pasajlarda
+      tel tınlamaları birbirine girip bulanıklaşır (teorik).
+    - Orta kayıt (C3–C6, MIDI 48–84): En zengin, dolgun ve taşıyıcı bölge; kırık akorlar, arpejler ve
+      lirik eşlikler bu aralıkta parlar (teorik).
+    - Üst kayıt (C6–G7, MIDI 84–103): Çok kısa, kuru ve perküsif teller; düşük sustain nedeniyle yalnızca
+      kristal parıltı, üst oktav katlama veya glissando zirvesi için kullanılır (teorik).
+    - Doğal armonikler (orta-alt kayıtta 1 oktav üstten tınlar): Şeffaf, çan benzeri, kırılgan solo renk (teorik).
+  c_artikulasyon_ve_nefes: |
+    Başlıca çalım teknikleri: arpej (rolled chord), bisbigliando (iki el arasında hızlı fısıltılı tremolo),
+    glissando (7 pedalın oluşturduğu 7-sesli veya enharmonik 4–6 sesli dizi taraması — ör. 7'li veya
+    pentatonik gliss), sons étouffés (elle susturma / dampened) ve pedal glissando (tel çekildikten
+    hemen sonra pedalla yarım ses kaydırma, teorik). Nefes sınırı yoktur; temel mekanik sınır ayak
+    pedal değişim süresidir (ayak başına saniyede en fazla ~1–2 temiz pedal değişimi, teorik).
+  d_aranjedeki_roller: |
+    - Armonik doku, arpej akışı, geçiş glissandosu, kırılgan üst melodi veya piyano/yaylı katlama.
+    - Güçlü kural eşleşmeleri: Kural 3 (kırılgan üst doku), Kural 12 (geçiş yükselmesi), Kural 20
+      (modal pedal/doku), Kural 22 (outro soyulmasında son kalan şeffaf katman), Kural 25 (sus2/add9
+      açık arpej kapanışı), Kural 26 (heterofonik süsleme).
+  e_banka_ve_lab: |
+    - VPO3 (en geniş aralık ve artikülasyon): `C:\SoundBanks\VPO3\Strings\harp-sustain.sfz` (18 bölge,
+      tuş [23, 104], 1 katman, `ampeg_attack=0.003 s`), `harp-dampened.sfz` (18 bölge, [23, 104]),
+      `harp-KS-C0.sfz` (36 bölge, keyswitch sustain/dampened, 0 eksik örnek, ölçüldü).
+    - SSO: `C:\SoundBanks\SSO\sso-master\Sonatina Symphonic Orchestra\Concert Harp.sfz` (21 bölge,
+      tuş [36, 96], 1 katman, `ampeg_attack=0.012 s`, 0 eksik örnek, ölçüldü).
+    - VSCO-2-CE: `C:\SoundBanks\VSCO-2-CE\VSCO-2-CE-1.1.0\Harp.sfz` (23 bölge, tuş [28, 101], 1 katman,
+      `ampeg_attack=0.001 s`, ölçüldü).
+    - Lab notu: Arp Faz 0.5 velocity süpürmesinde doğrudan render edilmedi; çekmeli hızlı atak (<15 ms)
+      olduğu için Kural 30 ön-kaydırması `0 ms` (`sezgisel`), dinamik katman tek olduğu için nüans
+      velocity genlik eğrisi + hafif EQ/volume otomasyonuyla yönetilir (`ölçüldü` SFZ metadata).
+  f_yazim_hatalari: |
+    - Piyano gibi yoğun kromatik geçişler veya her sekizlikte değişen kromatik akorlar yazmak (pedal
+      değişimi fiziksel olarak yetişmez, teorik).
+    - Bir elde 4'ten fazla (veya toplam >8) eşzamanlı nota yazmak ya da onludan geniş el açıklığı istemek
+      (`lint_midi.py` PIANO_SPAN ERROR, ölçüldü).
+    - Aynı teli çok hızlı (<60 ms) peş peşe tekrarlamak: akustik olarak tel susturulmadan vızıltı yapar
+      (enharmonik çift tel kullanılmadıkça, `FAST_REPEAT` uyarısı, teorik/ölçüldü).
+  g_kaynaklar: |
+    - https://modwheel.net/guides/orchestral-instrument-ranges · Arp tam/pratik aralığı (47 tel, C♭1–G♯7, 7 pedal kısıtı ve kayıt sönümü) · erişim: 2026-11-25 · teorik
+    - https://timbreandorchestration.org/isfee/extreme-orchestration/harp/scoring · Arp pedal sırası, glissando yazımı ve pedal glissando tekniği · erişim: 2026-11-25 · teorik
+    - https://docdrop.org/download_annotation_doc/Miller---2014---Contemporary-Orchestration-al4kh.pdf · Arp için idiomatik teknikler (glissandi, arpej, enharmonik) ve kaçınılacak piyano türevi yazımlar · erişim: 2026-11-25 · teorik
+    - https://www.harpinsideout.com/composing-for-the-harp · 7 pedal düzeni (D-C-B | E-F-G-A) ve pedal değişim ilkeleri · erişim: 2026-11-25 · teorik
+  h_gorsel_kanit: |
+    Demo MIDI: `recipes/out/instruments/arp_demo.mid` · Görünüm: `recipes/out/instruments/arp_demo_midi_view.txt`
+    Lint (`--key "C minor"`): 0 hata, 0 uyarı (ölçüldü, 2026-11-25).
+    `midi_view.py` gözlemi: `[1] Harp · nota=30 · aralık F2-G5 · vel μ=76 σ=6.3 · maks.eşzamanlı=2` — tüm
+    notalar C minör tek pedal kurulumu içinde (A♭–B♭–E♭) kalarak 4 ölçü boyunca 1/8 kırık arpejlerle
+    C3–G5 gövdesinde yumuşak dinamik kemer oluşturmuştur.

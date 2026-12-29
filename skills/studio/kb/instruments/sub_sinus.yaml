@@ -1,0 +1,58 @@
+# Enstrüman kartı — Faz 2.3 (araştırıldı + Faz 0 lab verisi + demo MIDI doğrulandı)
+id: sub_sinus
+ad: "Sub bas (sinüs)"
+aile: "sentez"
+faz: 2
+anahtar_kelimeler: ["sub"]   # MIDI iz adında geçecek sözcükler (lint_midi eşlemesi)
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+aralik_pratik: [24, 60]   # C1 (32.7 Hz) - C4 (261.6 Hz); birincil sub tatlı noktası F1-D2 [29, 38] (43.7-73.4 Hz) (teorik)
+aralik_guvenilirlik: teorik
+arastirma_odagi: "45-75 Hz bandı, harmonik ekleme, küçük hoparlör tuzağı"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    Yalnızca temel frekans ($f_0$) enerjisi taşıyan (harmonik içeriği sıfır veya minimal) saf sinüs
+    osilatör tabanlı monofonik sentez bas katmanıdır (teorik). Pratik MIDI yazım sınırı C1–C4 [24, 60],
+    ancak asıl sub-bas etki penceresi **45–75 Hz** (yaklaşık F#1 MIDI 30 = 46.25 Hz ile D2 MIDI 38 =
+    73.42 Hz arası) olarak konumlanır (teorik). 30 Hz altı çoğu hoparlörde duyulmaz ve headroom yer;
+    kesinlikle monofonik (tek ses, eşzamanlı 1 nota) yazılır (teorik).
+  b_register_renkleri: |
+    - Uç alt (C1–E1, MIDI 24–28, 32.7–41.2 Hz): Çok derin fiziksel basınç; kulaklık/subwoofer dışında
+      duyulmaz, Kural 36 harmonik katmanı olmadan tek başına bırakılmamalıdır (teorik).
+    - Altın sub penceresi (F1–E2, MIDI 29–40, 43.7–82.4 Hz): En verimli ve temiz gövde ağırlığı;
+      ISO 226 eşit-gürlük eğrilerinde yeterli güç verirken orta bandı kirletmez (teorik).
+    - Üst sub / temel bas (F2–C3, MIDI 41–48, 87.3–130.8 Hz): Yuvarlak ve sıcak temel; diğer bas
+      katmanlarıyla (çello/kontrbas) çakışma riski başlar, HPF/LPF crossover gerekir (teorik).
+  c_artikulasyon_ve_nefes: |
+    Sentez olduğu için nefes sınırı yoktur; ancak ani başlangıç/bitiş (0 ms atak/salım) düşük frekanslı
+    sinüste yüksek frekanslı tıklama (click) üretir: en az **5–15 ms atak ve 15–40 ms salım** uygulanır
+    (teorik). Pitch glide (portamento) pürüzsüz geçiş verir ama hızlı armoni değişimlerinde alt bandı
+    bulandırır. Detune, chorus ve wow/flutter **kesinlikle kapalıdır** (faz vurması yasağı, Kural 4↔19).
+  d_aranjedeki_roller: |
+    - Fiziksel ağırlık tabanı, Kural 3 kırılgan üst melodi kontrastı ve Kural 19 gölge bas alt katmanı.
+    - Güçlü kural eşleşmeleri: Kural 3 (sub+kırılgan üst), Kural 19 (45–75 Hz temiz sinüs + 120–250 Hz
+      orta bas), Kural 20 (pedal bas), Kural 36 (paralel 2./3. harmonik ile küçük hoparlör çevirisi),
+      Kural 38 (140 Hz altı %100 mono).
+  e_banka_ve_lab: |
+    - Sentez üretimi: REAPER yerleşik `JS: synthesis/tonegenerator` veya `TAL-U-No-62` (saf öz-osilasyonlu
+      VCF / düşük kesimli LPF ile `CUTOFF≈0.10–0.18`, `CHORUS1=0`, `CHORUS2=0`, `lab/vst3_params.json`,
+      ölçüldü) ya da doğrudan Python/DSP deterministik sinüs (`recipes/rule_19.py`, `recipes/rule_36.py`).
+    - Sabit şablon yönlendirmesi: `templates/base_project.RPP` içinde `Bass` klasörünün altında `Mid Bass`'tan
+      ayrı `Sub Bass` izi olarak konumlanır (`ölçüldü`); Master'da Kural 38 `low140_side_to_mid_db ≤ -20 dB`
+      kilitler (`ölçüldü`, Faz 0.10: `-27.30 dB` REAPER / `-46.83 dB` çevrimdışı).
+  f_yazim_hatalari: |
+    - Saf sinüs sub'a chorus, stereo genişletme veya ±cent detune (Kural 4) uygulamak (yıkıcı faz iptali
+      ve genlik dalgalanması, teorik).
+    - Sub'ı harmonik destek (Kural 19 veya 36) olmadan tek başına bırakmak: telefon/laptop hoparlöründe
+      (150 Hz altı yok) bas hattı tamamen kaybolur (`missing fundamental` tuzağı, teorik).
+    - Çok sesli (akor) sub yazmak: düşük frekanslarda kritik bant (1. Bark: 0–100 Hz) içinde şiddetli
+      vuruşma (beating) ve çamurlaşma oluşur (teorik).
+    - 20 Hz altı DC/sub-sonic enerjiyi temizlememek (headroom kaybı, teorik).
+  g_kaynaklar: |
+    - https://rhythmfailure.com/sound-design-gear/subbasssynthesis · Saf sinüs sub-bas, faz tutarlılığı, 20 Hz HPF / 80 Hz LPF ve detune yasağı · erişim: 2026-11-25 · teorik
+    - https://mastrng.substack.com/p/mixing-bass-edm · Saf sinüs sub'ın küçük hoparlörlerde kaybolması ve paralel HPF+doygunluk harmonik çözümü · erişim: 2026-11-25 · teorik
+    - https://www.waves.com/mixing-and-layering-synth-bass-step-by-step · Sub sinüs + üst harmonik bas katmanlaması ve 125 Hz altı mono/çiftleme yasağı · erişim: 2026-11-25 · teorik
+  h_gorsel_kanit: |
+    Demo MIDI: `recipes/out/instruments/sub_sinus_demo.mid` · Görünüm: `recipes/out/instruments/sub_sinus_demo_midi_view.txt`
+    Lint (`--key "C minor"`): 0 hata, 0 uyarı (ölçüldü, 2026-11-25).
+    `midi_view.py` gözlemi: `[1] Sub Bass · nota=4 · aralık G#1-C2 (51.9-65.4 Hz) · vel μ=84 σ=1.5 · maks.eşzamanlı=1` —
+    45–75 Hz altın sub penceresi içinde tam monofonik ve kararlı dinamikli temel doğrulanmıştır.

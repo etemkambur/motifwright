@@ -1,0 +1,11 @@
+{
+  "id": "m02_dorian_call",
+  "ad": "Dorian Soru Hücresi",
+  "ritim_iskeleti": [1.5, 0.5, 1.0, 1.0],
+  "aralik_profili": [3, 4, 2],
+  "kontur": "yükselen",
+  "onerilen_mod": "dorian",
+  "operatorler_uygulanmis": [],
+  "not": "Minör üçlüden beşliye ve Dorian büyük altılıya (#6 renk notası) açılan soru motifi; Kural 9/20 ile uyumlu.",
+  "guvenilirlik": "teorik"
+}

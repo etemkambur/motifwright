@@ -1,0 +1,57 @@
+# Enstrüman kartı — Faz 2.3 (araştırıldı + Faz 0 lab verisi + demo MIDI doğrulandı)
+id: kontrbas
+ad: "Kontrbas"
+aile: "yaylı"
+faz: 2
+anahtar_kelimeler: ["contrabass", "kontrbas", "double bass"]   # MIDI iz adında geçecek sözcükler (lint_midi eşlemesi)
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+aralik_pratik: [28, 67]   # E1 (28, ~41.2 Hz) - G4 (67); C-uzatmalı 5 tellide C1 (24, ~32.7 Hz) (ölçüldü: VPO3/VSCO)
+aralik_guvenilirlik: ölçüldü
+arastirma_odagi: "düşük register netliği, pizzicato/arco, oktav yazım kuralı"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    Yaylı ailesinin en pes üyesidir; orkestra standardı 4 telli akortu E1–A1–D2–G2 (dörtlü aralıklar)
+    biçimindedir ve pratik çalım aralığı E1 (MIDI 28, ~41.2 Hz) ile G4 (MIDI 67, ~392 Hz) arasıdır
+    (teorik; VPO3 `bass-SEC-PERF.sfz` C-uzatmalı [24, 67], VSCO `ContrabassSusVB.sfz` [24, 60] ölçüldü).
+    Notasyonda yazılışından 1 oktav pes duyulan transpoze çalgıdır (teorik); ancak DAW/MIDI
+    dizilemesinde doğrudan duyulan (concert pitch) nota yazılır. Çoğunlukla monofonik (tek ses) yazılır;
+    çift-tel (double stop) düşük kayıtta çamurlaşır (teorik).
+  b_register_renkleri: |
+    - En alt kayıt (C1–A1, MIDI 24–33, 32.7–55 Hz): Koyu, ağır, sub-enerjili temel; artikülasyon yavaş,
+      yalnızca uzun pedal veya yavaş bas yürüyüşünde kullanılır (teorik).
+    - Çekirdek orkestra bası (A1–E3, MIDI 33–52, 55–165 Hz): En net, dolgun ve gövdeli bölge; çello
+      ile oktav katmanlamasında (çello 1 oktav üstte) orkestral temeli taşır (teorik).
+    - Üst-orta/solo kayıt (F3–G4, MIDI 53–67): Gergin, ahşap/genizsi ve kırılgan tını; özel dramatik
+      solo veya yüksek pizzicato rengi dışında nadiren kullanılır (teorik).
+  c_artikulasyon_ve_nefes: |
+    İki ana çalım biçimi arco (yaylı: sustain, staccato, tremolo, sul ponticello) ve pizzicato'dur
+    (teorik). VPO3 `bass-SEC-sustain.sfz` varsayılan `ampeg_attack=300 ms`, `bass-SEC-PERF.sfz`
+    `100–1000 ms` (CC1 kontrollü), `bass-SEC-pizzicato.sfz` `30 ms` atağa sahiptir (ölçüldü).
+    Yay değişimi için uzun notalarda doğal nefes/bölme noktaları bırakılır; hızlı 1/16 figürler düşük
+    kayıtta bulanıklaşır (teorik).
+  d_aranjedeki_roller: |
+    - Orkestral armoni temeli, çello altı oktav desteği, koyu pedal bas ve pizzicato ritmik nabız.
+    - Güçlü kural eşleşmeleri: Kural 3 (ağır bas + kırılgan üst melodi), Kural 19 (120–250 Hz orta-bas
+      gövde katmanı olarak sub sinüs üstünde), Kural 20 (pedal bas), Kural 28 (ters yönlü bas yürüyüşü),
+      Kural 35 (yavaş arco swell vs. keskin pizzicato), Kural 38 (140 Hz altı mono kilit).
+  e_banka_ve_lab: |
+    - Birincil VPO3 (CC1 dinamik ifadeli): `C:\SoundBanks\VPO3\Strings\bass-SEC-PERF.sfz` (38 bölge,
+      tuş [24, 67], `ampeg_attack=[0.1, 1.0] s`, 0 eksik örnek) ve `bass-SEC-pizzicato.sfz` (12 bölge,
+      [24, 67], `ampeg_attack=0.03 s`, 0 eksik örnek, ölçüldü).
+    - Alternatif VSCO-2-CE (çoklu velocity katmanlı): `ContrabassSusVB.sfz` (26 bölge, [24, 60], 2 vel
+      katmanı, `atk=1 ms`), `ContrabassPizz.sfz` (40 bölge, [24, 60], 3 vel katmanı, `atk=1 ms`, ölçüldü). Uyarı (B7): VSCO-2-CE CC1/CC11 tepkisizdir (0.00 dB, ölçüldü); dinamik
+      şişmeler için VPO3 `*-PERF.sfz` veya REAPER Volume Envelope kullanılır.
+  f_yazim_hatalari: |
+    - MIDI 55 (G3) altında yakın aralıklı üçlü/beşli akor veya çift-ses yazmak (`LOW_MUD`, ölçüldü).
+    - Kontrbas arco'yu `100–300 ms` atak gecikmesini telafi etmeden hızlı ritmik ızgaraya kilitlemek.
+    - Kural 19'da sub sinüs ile aynı `45–75 Hz` bandını HPF'siz üst üste bindirmek (faz iptali, teorik).
+    - Kontrbası sert stereo genişletme veya chorus'tan geçirmek (Kural 38 ihlali).
+  g_kaynaklar: |
+    - https://www.orchestralibrary.com/reftables/rang.html · Kontrbas aralığı (C-uzatma ile C1'e iniş, 1 oktav pes transpozisyon) · erişim: 2026-11-25 · teorik
+    - https://en.wikipedia.org/wiki/Double_bass · 4 telli akort, arco/pizzicato çalım teknikleri ve çello-kontrbas oktav yazım geleneği · erişim: 2026-11-25 · teorik
+    - https://www.academia.edu/28338647/THE_DOUBLE_BASS_A_TECHNICAL_STUDY_OF_TIMBRE · Kontrbas tını kategorileri (arco, pizzicato, sul ponticello, harmonikler) · erişim: 2026-11-25 · teorik
+  h_gorsel_kanit: |
+    Demo MIDI: `recipes/out/instruments/kontrbas_demo.mid` · Görünüm: `recipes/out/instruments/kontrbas_demo_midi_view.txt`
+    Lint (`--key "C minor"`): 0 hata, 0 uyarı (ölçüldü, 2026-11-25).
+    `midi_view.py` gözlemi: `[1] Contrabass · nota=5 · aralık G1-C2 · vel μ=82 σ=4.3 · maks.eşzamanlı=1` —
+    C2–G#1–A#1–G1–C2 tek sesli ağır orkestra bas hattı `LOW_MUD` ve aralık sınırları içinde temiz oturur.

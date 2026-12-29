@@ -1,0 +1,75 @@
+# Kural kartı — Faz 2.8 (araştırıldı, reçete + ölçüm + görsel kanıt doğrulandı)
+id: 18
+ad: "Gerçek Zamanlı Tını Dönüşümü (Timbral Morphing)"
+faz: 2
+cilt: 3
+kategori: ses_tasarimi
+etiketler: [tini, otomasyon, sentez]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: sure, deger: "8-32 ölçü (demo: 8 ölçü / 16 s @ 120 BPM)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_18_seed1_report.json"}
+  - {ad: yontem, deger: "RMS-eşleştirilmiş iki katman eşit-güçlü crossfade (cos/sin) + 500->5000 Hz sürekli LPF", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_18_seed1_report.json"}
+  - {ad: centroid_kaymasi, deger: "329.5 Hz -> 1112.2 Hz (maks tek adım oranı 0.178 vs hardcut 0.992)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_18_seed1_report.json"}
+onkosul:
+  - "Cilt 6: iki kaynağın RMS seviye eşleştirmesi"
+celisir: []
+yanlis_olur_ne_zaman:
+  - "Çok kısa sürede (< 4 ölçü) uygulanırsa kesintisiz 'dönüşüm' değil ani 'kesme' olur"
+  - "Aynı anda armoni veya melodi de hızla değişiyorsa dinleyici tını dönüşümünü takip edemez"
+  - "Doğrusal (linear) crossfade kullanılırsa orta noktada -3 dB enerji çukuru oluşur"
+kabul_testi:
+  - {arac: measure, kriter: "Spectral centroid sürekli (basamaksız) kayar"}
+loop_modu: dikkat   # Tek yönlü A->B tını dönüşümü loop dikişinde geri sıçrar; oyun loop'unda yalnızca kapalı A->B->A simetrik kemer olarak uygulanır.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut_recete: "python kb/recipes/rule_18.py --seed 1"
+  komut_lint: "python kb/tools/lint_midi.py kb/recipes/out/rule_18_seed1.mid --key 'A minor'"
+  olculen: {centroid_start_hz: 329.5, centroid_end_hz: 1112.2, span_hz: 782.7, max_step_ratio_morph: 0.178, max_step_ratio_hardcut: 0.992, true_peak_dbtp: -5.36}
+  lint_sonucu: "0 hata, 0 uyarı (6 nota, 3 iz)"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Gerçek zamanlı tını dönüşümü, nota veya akor değiştirmeden tek bir müzikal yüzeyin canlı bir
+    organizma gibi başkalaşmasını sağlar. Dinleyici aynı sabit armoniyi dinlerken sıcak, koyu ve
+    samimi bir keçe piyano veya yaylı dokusunun 8–16 ölçü boyunca fark ettirmeden parlak, harmonikçe
+    zengin bir analog sentez katmanına erimesi hipnotik bir beklenti ve gerilim biriktirir. Armonik
+    içerik sabit tutulduğu için zihin tüm dikkatini tınının açılmasına verir; bu da sahne geçişleri,
+    atmosfer değişimleri ve doruk hazırlıkları için son derece sinematik bir araçtır.
+  b_teori: |
+    Algısal tını uzayının en güçlü spektral ekseni spektral ağırlık merkezidir (spectral centroid,
+    teorik — Caetano & Rodet / IRCAM). İki RMS-eşleştirilmiş kaynak (A: koyu düşük harmonikli, B:
+    parlak testere/sentez) arasında doğrusal crossfade orta noktada (u=0.5) ilişkisiz sinyallerde
+    -3.01 dB güç çukuru oluşturur; bunun yerine eşit-güçlü kosinüs/sinüs eğrisi kullanılır (teorik):
+      w_A(u) = cos(π·u / 2),   w_B(u) = sin(π·u / 2),   w_A² + w_B² = 1.
+    Eşzamanlı olarak B kaynağının LPF kesimi eksponansiyel eğriyle 500 Hz → 5000 Hz açıldığında,
+    `librosa.feature.spectral_centroid` 16 dilimli eğrisi 329.5 Hz'ten 1112.2 Hz'e (toplam +782.7 Hz)
+    maksimum tek adım oranı 0.178 (basamaksız) ile kaymıştır; buna karşılık ani kesmeli ÖNCE sinyalinde
+    maksimum adım oranı 0.992'dir (ölçüldü, `recipes/rule_18.py`).
+  c_reaper_recete: |
+    REAPER 7.86 kurulumu (`templates/base_project.RPP`):
+      1. İki iz aynı MIDI akorunu paylaşır: Kaynak A (`Piano` veya `Strings/Orch`, sıcak koyu) ve
+         Kaynak B (`Synth/Pad` → `TAL-U-No-62` `SAW=1.0`, `HPF=0.35`, `CHORUS1=1.0`).
+      2. Önce her iki izin RMS çıkışı -18 dBFS civarında eşitlenir (Cilt 6 önkoşulu).
+      3. 8–32 ölçü boyunca: Kaynak A `Volume` zarfı `0 dB → -inf` (eşit-güçlü eğri), Kaynak B `Volume`
+         zarfı `-inf → 0 dB` + `TAL-U-No-62` `CUTOFF` (indeks 12) `0.18 → 0.72` eşzamanlı açılır.
+      4. Referans Python DSP uygulaması: `recipes/rule_18.py --seed 1`.
+  d_yasak: |
+    - 4 ölçüden kısa sürede dönüşüm yapmak: beyin bunu kademeli morph değil sert katman değişimi
+      (cross-cut) olarak algılar.
+    - İki kaynağın seviyesini eşitlemeden crossfade yazmak: geçiş boyunca belirgin ses düşüşü/artışı
+      oluşur ve tını illüzyonu kırılır.
+    - Morph sırasında karmaşık hızlı melodi değişimleri yazmak: kulak spektral kaymayı değil notaları
+      izler, efekt boşa gider.
+  e_kaynaklar: |
+    - http://articles.ircam.fr/textes/Caetano13a/index.pdf · IRCAM: Spektral zarf ve spectral centroid rehberli pürüzsüz müzikal tını dönüşümü · erişim: 2026-11-25 · teorik
+    - https://www.mcgill.ca/mpcl/files/mpcl/kazazis_2016_dafx.pdf · DAFx-16: Ses tanımlayıcıları ve parametre enterpolasyonu ile tını morphing · erişim: 2026-11-25 · teorik
+    - https://timbreandorchestration.org/writings/timbre-lingo/spectral-envelope · Spektral zarf ve spectral centroid'in algılanan parlaklıkla ilişkisi · erişim: 2026-11-25 · teorik
+    - https://nime.org/proceedings/2014/nime2014_440.pdf · Gerçek zamanlı hibrit sentezde sıcaklık/parlaklık tını morphing uygulaması · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar:
+      - `renders/phase2/rule_18/rule_18_seed1_before_view.png` (ani kesme) ve `rule_18_seed1_after_view.png` (sürekli morph)
+      - `renders/phase2/rule_18/rule_18_seed1_midi_view.txt` ve `recipes/out/rule_18_seed1_report.json`
+    Gözlem: `before_view.png`'de t=8.0 s anında 650 Hz'ten 4500 Hz'e bıçak gibi dikey bir duvar ve
+    -4 dB enerji düşüşü görülürken (`max_step_ratio=0.992`), `after_view.png`'de üst harmonik örtüsü
+    0→16 s boyunca 512 Hz'ten 4500 Hz'e kesintisiz ve basamaksız biçimde açılmakta (`329.5→1112.2 Hz`,
+    `max_step_ratio=0.178`, PASS) ve enerji eğrisi orta noktada çukur vermeden akmaktadır.

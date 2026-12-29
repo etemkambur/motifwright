@@ -1,0 +1,63 @@
+# Enstrüman kartı — Faz 1.5 (araştırıldı + Faz 0 lab verisi + demo MIDI doğrulandı)
+id: klarnet
+ad: "Klarnet (Si Bemol Konser)"
+aile: "tahta nefesli"
+faz: 1
+anahtar_kelimeler: ["clarinet", "klarnet"]   # MIDI iz adında geçecek sözcükler (lint_midi eşlemesi)
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+aralik_pratik: [50, 94]   # Duyulan konser aralığı D3 (50) - Bb6 (94) (yazılan E3-C7; pratik üst ~G6=91, teorik + VPO3 [50, 94] ölçüldü)
+aralik_guvenilirlik: ölçüldü
+arastirma_odagi: "chalumeau/clarion/altissimo register farkı"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    Silindirik borulu ve tek kamışlı tahta nefeslidir; bir ucu kapalı silindirik boru gibi davrandığı
+    için yalnızca **tek sayılı harmonikler** (1, 3, 5...) baskındır ve oktav yerine **on ikili (12'li)**
+    üzerinden üst kayda geçer (teorik — Timbre and Orchestration Resource). Standart B♭ klarnet
+    yazılandan 1 tam ses aşağı tınlar; MIDI/konser perdesiyle pratik aralığı D3–B♭6 (MIDI 50–94;
+    VPO3 SFZ tuş aralığı tam [50, 94] ölçüldü). Monofoniktir ve tüm tahta nefesliler içinde en geniş
+    dinamik aralığa sahiptir (`niente` sessizlikten neredeyse duyulmadan sızarak başlayabilir, teorik).
+  b_register_renkleri: |
+    - **Chalumeau (duyulan D3–E♭4, MIDI 50–63):** 3. harmoniğin baskınlığıyla çok koyu, sıcak, ahşap,
+      gizemli ve hafif boşluklu (hollow) tını; `ff`'de obuanın gürlüğünü bile aşabilir, karanlık
+      atmosfer ve derin alt-orta solo için eşsizdir (teorik).
+    - **Boğaz sesleri / Throat tones (duyulan E4–A♭4, MIDI 64–68):** Kısa boru uzunluğu nedeniyle daha
+      soluk, mat ve nefesli geçiş bölgesi; bu bölgeden clarion'a ("break" geçişi) çok hızlı gidip
+      gelmek parmak tekniği açısından zahmetlidir (teorik).
+    - **Clarion (duyulan A4–B♭5, MIDI 69–82):** Parlak, berrak, şarkı söyleyen, flütü bile bastırabilen
+      odaklı solo bölgesi (teorik).
+    - **Altissimo (duyulan B5–B♭6, MIDI 83–94):** Tiz, keskin ve gergin; yüksek dinamikte delici, `pp`
+      kontrolü zordur, yalnızca yoğun doruk vurgularında kullanılır (teorik).
+  c_artikulasyon_ve_nefes: |
+    Çok esnek dinamik kontrol (`ppp → fff`), pürüzsüz legato, hızlı arpej/dizi çevikliği ve belirgin
+    staccato sunar (teorik). Nefes tüketimi flütten düşük, obuadan yüksektir; her 3–4 ölçüde temiz
+    nefes boşluğu gerekir. Tek seslidir; vibrato klasik orkestrada minimal veya hiç kullanılmaz.
+  d_aranjedeki_roller: |
+    - Koyu gizemli alt-orta melodi (Chalumeau — Kural 3/20), parlak lirik melodi (Clarion — Kural 9/10),
+      akıcı arpej/kontra-melodi (Kural 16), kanon/takip sesi (Kural 27), yaylılarla sıcak kaynaşma.
+  e_banka_ve_lab: |
+    - Birincil ifade yaması: `C:\SoundBanks\VPO3\Woodwinds\clarinet-SOLO-PERF.sfz` (52 bölge, tuş
+      [50, 94], CC1 dinamik kontrol, 0 eksik örnek, ölçüldü) ve keyswitch'li
+      `clarinet-SOLO-PERF-KS-C2.sfz` (78 bölge).
+    - Sustain & Staccato: `VPO3\Woodwinds\clarinet-SOLO-sustain.sfz` (`lab/velocity_table.json`, C4:
+      dinamik aralık **34.89 dB**, medyan onset **94.26 ms**, min 68.93–maks 316.44 ms @ v32; Kural 30
+      ön-kaydırma telafisi **−90 ms**, ölçüldü) ve `clarinet-SOLO-staccato.sfz` (`ampeg_attack=0.03 s`).
+    - **Monotonluk kırılması uyarısı (Backlog B7 — ölçüldü):** `vpo3_clarinet_solo_sustain` velocity
+      artarken `v64` (−32.32 dBFS RMS) → `v80` (−34.05 dBFS RMS, −1.73 dB düşüş!) noktasında monotonluk
+      kırılır; akıcı kreşendo için yalnızca velocity yerine `clarinet-SOLO-PERF.sfz` + **CC1** kullan.
+    - VSCO-2-CE alternatifi: `VSCO-2-CE\ClarinetSus.sfz` (33 bölge, [50, 90], 3 katman), `ClarinetStac.sfz`
+      (64 bölge, 5 katman; CC1/CC11 = 0.00 dB tepkisiz, ölçüldü). Bas klarnet: `VPO3\Woodwinds\bass-clarinet-SOLO-PERF.sfz` ([34, 81]).
+  f_yazim_hatalari: |
+    - Boğaz sesleri ile clarion sınırı (duyulan A♭4–B♭4) arasında çok hızlı 1/16 triller yazmak (break
+      geçişi mekanik olarak zor, teorik).
+    - `vpo3_clarinet_solo_sustain` üzerinde v64→v80 arası salt velocity kreşendosu yazmak (seviye düşer, ölçüldü).
+    - 94 ms'lik yavaş sustain atağını telafi etmeden hızlı ritmik ostinato istemek (bunun için
+      `clarinet-SOLO-staccato.sfz` kullan, ölçüldü).
+  g_kaynaklar: |
+    - https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/clarinet-family · Chalumeau (3. harmonik baskınlığı), boğaz sesleri, clarion tını farkları ve dinamik güç · erişim: 2026-11-25 · teorik
+    - https://andrewhugill.com/OrchestraManual/ranges/woodwind.html · Tahta nefesliler (B♭/A/E♭/Bas klarnet) yazılı ve duyulan aralık kılavuzu · erişim: 2026-11-25 · teorik
+  h_gorsel_kanit: |
+    Demo MIDI: `recipes/out/instruments/klarnet_demo.mid` · Görünüm: `recipes/out/instruments/klarnet_demo_midi_view.txt`
+    Lint (`--key "C minor"`): 0 hata, 0 uyarı (ölçüldü, 2026-11-25).
+    `midi_view.py` gözlemi: `[1] Clarinet · nota=13 · aralık G3-D#5 · vel μ=82 σ=9.1 · maks.eşzamanlı=1` —
+    ilk 2 ölçüde koyu chalumeau (G3–E♭4) bölgesinde başlayıp 3–4. ölçülerde parlak clarion (G4–E♭5)
+    kaydına yükselen tek sesli çizgi ve CC1 (52→106→58) dinamik kemeri doğrulanmıştır.

@@ -1,0 +1,58 @@
+# Enstrüman kartı — Faz 2.3 (araştırıldı + Faz 0 lab verisi + demo MIDI doğrulandı)
+id: tuba_alcak_bakir
+ad: "Tuba (ve alçak bakır)"
+aile: "bakır nefesli"
+faz: 2
+anahtar_kelimeler: ["tuba"]   # MIDI iz adında geçecek sözcükler (lint_midi eşlemesi)
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+aralik_pratik: [26, 58]   # D1 (26, ~36.7 Hz) - B♭3 (58, ~233 Hz) orkestra pratik aralığı (teorik + VPO3 [26,62] ölçüldü)
+aralik_guvenilirlik: ölçüldü
+arastirma_odagi: "ağır pedal bas, nefes süresi, doku yoğunluğu"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    Bakır nefesli ailesinin en geniş konik borulu ve en pes üyesidir; orkestra partilerinde transpoze
+    etmeden (C'de, duyulduğu gibi) bas anahtarında yazılır (teorik). Pratik orkestra aralığı D1 (MIDI 26,
+    ~36.7 Hz) ile B♭3/C4 (MIDI 58–60) arasındadır; usta çalım/pedal tonlarla A0–F4'e uzanabilir (teorik;
+    VPO3 `tuba-SOLO-PERF.sfz` [26, 62] D1–D4, VSCO `TubaSus.sfz` [29, 62] F1–D4 ölçüldü). Monofoniktir.
+  b_register_renkleri: |
+    - Pedal ve en alt kayıt (D1–A1, MIDI 26–33): Devasa hava hacmi isteyen, ağır, koyu ve yavaş
+      tepkili temel; yalnızca yavaş pedal tonlar ve doruk kadans kökleri için uygundur (teorik).
+    - Çekirdek orkestra bası (B♭1–E3, MIDI 34–52): Yuvarlak, sıcak, korno karakterine yakın yumuşak
+      ama muazzam ağırlıklı temel; staccato'da kontrbas pizzicato'ya yakın netlik verir (teorik).
+    - Üst kayıt (F3–C4, MIDI 53–60): Sıkışık/bağıran ve gergin; parlak `ff` gerekiyorsa E4 üstü
+      verimsizdir, bu bölgede trombon/korno tercih edilir (teorik).
+  c_artikulasyon_ve_nefes: |
+    Tüm bakır nefesliler içinde **en fazla hava hacmi** tüketen çalgıdır: düşük ve `ff` uzun notalarda
+    neredeyse her 1–2 ölçüde (bazen tek uzun notada) nefes yenileme gerekir (teorik). Pedal tonlar
+    normal kayıttan daha yavaş tepki verir; kısa staccato ve yumuşak legato pasajlar orta kayıtta
+    şaşırtıcı derecede çeviktir (teorik). VPO3 `tuba-SOLO-PERF.sfz` CC1 ile `0.03–1.0 s` atak kontrolü
+    sağlar (ölçüldü).
+  d_aranjedeki_roller: |
+    - Epik doruklarda ağır bakır temeli, karanlık pedal bas (Kural 20), dinamik uçurum sonrası devasa
+      giriş (Kural 7) ve organik armonik gövde desteği (Kural 36 / 19).
+    - Güçlü kural eşleşmeleri: Kural 7 (dramatik dinamik uçurum), Kural 14 (çok perdeli ark), Kural 20
+      (ağır pedal bas), Kural 35 (yavaş kabaran bakır vs. keskin perküsyon), Kural 38 (140 Hz altı mono).
+  e_banka_ve_lab: |
+    - Birincil VPO3 (CC1 ifadeli): `C:\SoundBanks\VPO3\Brass\tuba-SOLO-PERF.sfz` (21 bölge, [26, 62],
+      `ampeg_attack=[0.03, 1.0] s`, 0 eksik örnek) ve `tuba-SOLO-staccato.sfz` (12 bölge, [26, 62],
+      `atk=30 ms`, ölçüldü). Alçak bakır eşlik: `bass-trombone-SOLO-PERF.sfz`
+      (21 bölge, [22, 77], 0 eksik örnek).
+    - Alternatif VSCO-2-CE: `TubaSus.sfz` (23 bölge, [29, 62], **4 velocity katmanı**, `atk=1 ms`),
+      `TubaStac.sfz` (64 bölge, [29, 62], 2 vel katmanı, `atk=1 ms`, ölçüldü).
+      Uyarı (B7): VSCO CC1/CC11 tepkisizdir (0.00 dB); kademeli bakır kreşendoları için VPO3 `*-PERF.sfz` kullan.
+  f_yazim_hatalari: |
+    - `ff` dinamikte D1–F1 pedal notalarını 6–8 ölçü nefes arası vermeden tek blok yazmak (hava kapasitesi
+      aşımı, teorik).
+    - Eşzamanlı çift ses / akor yazmak (monofonik bakır nefesli, teorik).
+    - Tubayı bas trombon ve kontrbasla birlikte yoğun düşük-orta (80–200 Hz) çamuru oluşturacak şekilde
+      aynı anda yüksek seviyede yığmak (yukarı yönlü işitsel maskeleme, teorik).
+    - Hızlı 1/16 pedal-ton pasajları yazmak (düşük tepki hızı, teorik).
+  g_kaynaklar: |
+    - https://timbreandorchestration.org/isfee/extreme-orchestration/brass/tuba · Tuba dinamik kontrolü, tüm bakırlardan yüksek hava ihtiyacı, nefes planlaması ve üst kayıt sınırı · erişim: 2026-11-25 · teorik
+    - https://asgarzademusicschool.com/blog/tuba-in-orchestration · Tuba pratik orkestra aralığı (D1–B♭3/C4), geniş konik boru tınısı ve kayıt renkleri · erişim: 2026-11-25 · teorik
+    - https://theinstrumentalist.com/december-2009/tuba-pedal-tones · Tuba pedal tonlarının fiziği, yavaş tepkisi, yoğun hava tüketimi ve dikkatli orkestrasyon kullanımı · erişim: 2026-11-25 · teorik
+  h_gorsel_kanit: |
+    Demo MIDI: `recipes/out/instruments/tuba_alcak_bakir_demo.mid` · Görünüm: `recipes/out/instruments/tuba_alcak_bakir_demo_midi_view.txt`
+    Lint (`--key "C minor"`): 0 hata, 0 uyarı (ölçüldü, 2026-11-25).
+    `midi_view.py` gözlemi: `[1] Tuba · nota=4 · aralık G1-C2 · vel μ=90 σ=5.2 · maks.eşzamanlı=1` —
+    her 2 ölçüde nefes boşluğu bırakan ağır pedal-bas yürüyüşü (C2–G#1–G1–C2) tek sesli ve aralık içinde doğrulanmıştır.

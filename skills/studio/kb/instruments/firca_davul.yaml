@@ -1,0 +1,53 @@
+# Enstrüman kartı — v4 Part 1 (diskten tarandı + REAPER 7.86 lab ölçümleri doğrulandı)
+id: firca_davul
+ad: "Fırça Davul & Organik El Perküsyonu (Swirly Drums)"
+aile: "vurmalı"
+faz: 4
+anahtar_kelimeler: ["brush", "swirly", "firca", "fırça", "shaker", "djembe", "soft tom", "organic perc"]
+durum: test_edildi
+aralik_pratik: [35, 78]
+aralik_guvenilirlik: ölçüldü
+arastirma_odagi: "fırça trampet vuruş ve süpürme (stir), yumuşak tom, djembe/bongo organik nabız"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    Metal/naylon fırçalarla çalınan akustik davul seti (trampet darbe/süpürme, yumuşak tom, kapalı
+    hi-hat) ve el perküsyonu (djembe, bongo, darbuka) koleksiyonudur (teorik). `Swirly_Drums`
+    `Full_kit.sfz` aralığı [35, 78] (5285 bölge, 0 eksik örnek — `*silence` susturma grupları dahil, ölçüldü).
+    Temel MIDI tuş haritası (`Programs/keymaps/default/`, ölçüldü):
+    - `Snare_bus.sfz`: 38=Fırça Trampet Ana, 40=Kenar, 60=Yavaş Fırça Süpürme (Stir), 64=Hızlı Stir, 62=Susturma.
+    - `Percussion_bus.sfz`: 65=Djembe, 66=Cowbell, 69=Alçak Bongo, 70=Darbuka, 71=Yüksek Bongo.
+    - `Tom_bus.sfz`: 41=16" Floor Tom, 43=13" Med-Low Tom, 45=12" Med Tom, 47=10" High Tom, 48=8" Tom.
+    - `Hi_hat_bus.sfz`: 42=Sıkı Fırça Hi-Hat, 44=Ayak Chik, 46=Kapalı–Açık (CC kontrollü).
+  b_register_renkleri: |
+    - Fırça Trampet vuruş (38) ve Süpürme/Stir (60/64): Yumuşak, havadar ve sert transient üretmeyen
+      samimi ritim yatağı (ölçüldü).
+    - Floor Tom (41) ve Djembe (65): Yuvarlak alt-orta nabız (66–71 Hz temel, ölçüldü), elektronik kick
+      kullanmadan sıcak ritmik zemin oluşturur.
+  c_artikulasyon_ve_nefes: |
+    Çoklu round-robin ve çok katmanlı velocity haritası sayesinde doğal insan dokunuşu sunar (ölçüldü).
+    Fırça süpürme (MIDI 60) çok kısık bir hışırtı dokusudur (v127 peak=-39.3 dBFS, ölçüldü) — bu
+    nedenle `Snare_bus` üzerinde iz kazancı veya ayrı stir kanalıyla dengelenmelidir.
+  d_aranjedeki_roller: |
+    - Bass_Rhythm otobüsünde agresif olmayan organik nabız, botanik yürüyüş ritmi ve sıcak fırça dokusu.
+  e_banka_ve_lab: |
+    - **Ayrı Otobüs SFZ'leri (0 eksik örnek, ölçüldü):**
+      - `C:\SoundBanks\Swirly_Drums\Programs\Snare_bus.sfz` (1428 bölge, [36, 74])
+      - `C:\SoundBanks\Swirly_Drums\Programs\Percussion_bus.sfz` (636 bölge, [65, 71])
+      - `C:\SoundBanks\Swirly_Drums\Programs\Tom_bus.sfz` (636 bölge, [41, 48])
+      - `C:\SoundBanks\Swirly_Drums\Programs\Hi_hat_bus.sfz` (1113 bölge, [42, 78])
+      - `C:\SoundBanks\Swirly_Drums\Programs\Kick_bus.sfz` (572 bölge, [35, 72])
+      - `C:\SoundBanks\Swirly_Drums\Programs\Full_kit.sfz` (5285 bölge, [35, 78])
+    - **Lab ölçümleri (`lab/velocity_table_v4.json`, ölçüldü):**
+      - `swirly_drums_snare_brush` (38): aralık **25.72 dB**, onset **0.72 ms** (monoton `False` — RR varyasyonu).
+      - `swirly_drums_snare_stir` (60): aralık **35.09 dB**, monoton `True`, çok kısık fırça fısıltısı (v127 peak -39.3 dBFS).
+      - `swirly_drums_perc_djembe` (65): aralık **19.69 dB**, onset **0.29 ms** (monoton `False` — RR varyasyonu).
+      - `swirly_drums_tom_floor` (41): aralık **22.74 dB**, monoton `True`, onset **1.71 ms**.
+  f_yazim_hatalari: |
+    - Sabit velocity ile mekanik davul döngüsü yazmak (hayalet vuruş v32–v52 + aksan v78–v98 kullan, teorik).
+    - `Snare_bus` içindeki stir (60) notasını ana vuruşla (38) aynı kanal seviyesinde bırakıp duyulmaz
+      hale getirmek (stir için ~+12..18 dB ayrı iz veya velocity 110+ gerekir, ölçüldü).
+  g_kaynaklar: |
+    - kb/lab\sfz_v4_new.json · Diskten SFZ taraması · 2026-11-28 · ölçüldü
+    - kb/lab\velocity_table_v4.json · REAPER 7.86 + Sforzando ölçümü · 2026-11-28 · ölçüldü
+  h_gorsel_kanit: |
+    v4 Part 1 lab ölçümü tamamlandı (tüm Swirly_Drums bus SFZ'leri 0 eksik örnek).

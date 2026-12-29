@@ -1,0 +1,72 @@
+# Enstrüman kartı — Faz 1.5 (araştırıldı + Faz 0 lab verisi + demo MIDI doğrulandı)
+id: keman
+ad: "Keman (Solo ve 1. Keman Melodi)"
+aile: "yaylı"
+faz: 1
+anahtar_kelimeler: ["violin", "keman"]   # MIDI iz adında geçecek sözcükler (lint_midi eşlemesi)
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+aralik_pratik: [55, 103]   # G3 (55) - G7 (103) orkestra/solo pratik aralığı (VPO3 [55, 105] ölçüldü)
+aralik_guvenilirlik: ölçüldü
+arastirma_odagi: "pozisyon, double-stop, vibrato, legato/spiccato"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    Tam beşlilerle akortlu dört teli (**G3=55, D4=62, A4=69, E5=76**) olan, transpoze etmeyen yaylı
+    çalgıdır (teorik). Pratik aralığı G3–G7 (MIDI 55–103; VPO3 SFZ [55, 105] ölçüldü), üst uçta
+    doğal/yapay armoniklerle C8'e kadar çıkabilir ancak E7 (100) sonrası orkestrada entonasyon
+    risklidir (teorik — Orchestration Wiki). Temel olarak monofonik/lirik çalınır; komşu iki telde
+    **çift ses (double-stop)** (tercihen 3'lü, 6'lı, açık 5'li veya bir açık telle birlikte) mümkündür
+    ancak 3–4 sesli akorlar yalnızca kırık/arpejli vurulabilir (teorik).
+  b_register_renkleri: |
+    - **G teli (G3–D4, MIDI 55–62):** Koyu, yoğun, dramatik ve hafif pürüzlü derin tını; açık G3
+      vibratosuz tınlar (teorik).
+    - **D teli (D4–A4, MIDI 62–69):** Sıcak, yumuşak ve dingin orta bölge; eşlik ve hüzünlü melodi.
+    - **A teli (A4–E5, MIDI 69–76):** Şarkı söyleyen, parlak, dengeli ana melodi bölgesi.
+    - **E teli (E5–G7, MIDI 76–103):** Parlak, gergin, parlayan ve uçan üst bölge; A5–E6 aralığında
+      maksimum duygusal yoğunluk, E6 üstünde ince/cam gibi projeksiyon (teorik).
+  c_artikulasyon_ve_nefes: |
+    Yay teknikleri tını ve atağı kökten değiştirir (teorik — Violin Lounge; Violinspiration):
+    - **Legato / Uzun yay (whole bow):** Yavaş yükselen sıcak atak; vibrato hedef perdeye oturduktan
+      sonra başlar ve perdenin hafif altına doğru salınır (teorik — Whidbey Orchestras).
+    - **Détaché / Marcato:** Her nota ayrı yay yönü; net ama kesintisiz ritmik canlılık.
+    - **Spiccato / Staccato:** Zıplayan/kısa yay; 1/8 ve 1/16 ostinatolarda keskin ritmik vurgu.
+    - **Pizzicato:** Parmakla çekme; çok hızlı atak (<20 ms), kısa sönüm.
+    - **Tremolo / Sul ponticello / Con sordino:** Gerilim, buzlu üst harmonik veya perdeli karanlık doku.
+    Nefes sınırı yoktur ama 2–4 ölçülük yay değişimlerinde mikro dinamik soluklanma doğallık katar.
+  d_aranjedeki_roller: |
+    - Baş melodi (solo kırılganlık veya topluluk görkemi), oktav katlama (Kural 10), soru-cevap (Kural 9),
+      polifonik kontra-melodi (Kural 16), heterofoni (Kural 26), kanon (Kural 27), dramatik dinamik
+      uçurum yükselişi (Kural 7).
+  e_banka_ve_lab: |
+    - **İfade/CC1 için birincil (VPO3 PERF):**
+      - Solo: `C:\SoundBanks\VPO3\Strings\1st-violin-SOLO-PERF.sfz` (88 bölge, [55, 105]) ve keyswitch
+        `1st-violin-SOLO-PERF-KS-C2.sfz` (203 bölge: sustain/staccato/pizz/tremolo).
+      - Topluluk: `VPO3\Strings\1st-violin-SEC-PERF.sfz` (42 bölge, [55, 105]).
+        Lab CC ölçümü (`lab/cc_response.json`, `vpo3_violin_sec_perf`, A4): **CC1 (0→127) = +33.53 dB**
+        (−60.25→−26.72 dBFS), onset 1009→28.4 ms; **CC11 etkisiz (−0.08 dB)** (ölçüldü).
+      - **Tuzak uyarısı:** `1st-violin-SEC-normal-mod-wheel.sfz` yaması CC1 ile sesi açmaz (−0.44 dB),
+        tersine atağı **27.3 → 135.0 ms** yavaşlatır (ölçüldü)!
+    - **Velocity & Onset ölçümleri (`lab/velocity_table.json`, A4, ölçüldü):**
+      - `vpo3_violin_sec_sustain`: dinamik **36.44 dB**, monoton `True`, medyan onset **127.96 ms**
+        (64.88–699.93 ms → Kural 30 telafi **−125 ms**).
+      - `vpo3_violin_sec_pizz`: dinamik **38.77 dB**, monoton `True`, medyan onset **17.78 ms** (telafi **−15 ms**).
+      - `vsco_violin_ens_susvib`: dinamik **39.15 dB**, monoton `True`, medyan onset **91.95 ms** (telafi **−90 ms**);
+        ancak **CC1/CC11 = 0.00 dB tepkisiz** (Backlog B7, ölçüldü).
+      - `vsco_violin_ens_pizz`: dinamik **40.38 dB**, medyan onset **2.04 ms**, ancak **monotonluk
+        v112→v127'de kırılıyor** (−28.52 → −34.47 dB, −5.95 dB düşüş! Backlog B7, ölçüldü).
+  f_yazim_hatalari: |
+    - G3 (MIDI 55) altına nota yazmak (`lint_midi.py` RANGE ERROR, ölçüldü).
+    - `vpo3_violin_sec_sustain` (128 ms yavaş atak) ile hızlı 1/16 ostinato yazmak (ritim çamura döner;
+      bunun için `*-staccato.sfz` veya `SViolinSpic.sfz` seç, ölçüldü).
+    - `VSCO-2-CE` yaylı yamalarına CC1/CC11 kreşendo yazıp etki beklemek (0.00 dB değişim, ölçüldü).
+    - 3–4 sesli piyano akorlarını tek solo keman izine blok halinde yığmak (çalınamaz).
+  g_kaynaklar: |
+    - https://arranging.fandom.com/wiki/Violin · Keman açık telleri (G3-D4-A4-E5), pratik aralık (G3–E7/G7) ve vibrato yönü · erişim: 2026-11-25 · teorik
+    - https://www.violinlounge.com/blog/the-complete-guide-to-violin-bowing-techniques · Uzun yay, staccato, yay konumu ve temel yay artikülasyonları · erişim: 2026-11-25 · teorik
+    - https://whidbeyorchestras.org/vibrato-exercises-for-violin · Vibratonun hedef perdeye oturduktan sonra başlaması ve entonasyon disiplini · erişim: 2026-11-25 · teorik
+    - https://violinspiration.com/violin-bowing-techniques-terms-symbols-and-definitions · Détaché, spiccato ve orkestral yay artikülasyon sınıflaması · erişim: 2026-11-25 · teorik
+  h_gorsel_kanit: |
+    Demo MIDI: `recipes/out/instruments/keman_demo.mid` · Görünüm: `recipes/out/instruments/keman_demo_midi_view.txt`
+    Lint (`--key "C minor"`): 0 hata, 0 uyarı (ölçüldü, 2026-11-25).
+    `midi_view.py` gözlemi: `[1] Violin · nota=12 · aralık C4-G5 · vel μ=88 σ=12.0 · maks.eşzamanlı=1` —
+    G/D telinden (C4) başlayıp A/E teli doruğuna (G5) yükselen kemer çizgi ve VPO3 PERF uyumlu
+    CC1 (48→84→104→120→50) yay dinamiği doğrulanmıştır.

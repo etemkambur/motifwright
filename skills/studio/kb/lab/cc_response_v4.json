@@ -1,0 +1,1477 @@
+{
+  "guvenilirlik": "ölçüldü",
+  "tarih": "2026-11-28",
+  "yontem": "REAPER 7.86 + Sforzando 2.1.2.3 offline render (44.1 kHz 16-bit), sabit velocity=96, 1.8 sn nota, gövde penceresi 0.4-1.6 sn, adımlar [0, 32, 64, 96, 127]",
+  "enstrumanlar": {
+    "big_little_bass_soft": {
+      "sfz": "C:\\SoundBanks\\Big_Little_Bass\\Programs\\02-big_little_soft_pluck.sfz",
+      "nota_midi": 40,
+      "sabit_velocity": 96,
+      "cc1": {
+        "0": {
+          "rms_db_govde": -35.1,
+          "rms_db_tam": -27.67,
+          "peak_db": -12.61,
+          "spektral_centroid_hz": 519.1,
+          "onset_ms": 3.67
+        },
+        "32": {
+          "rms_db_govde": -35.12,
+          "rms_db_tam": -27.9,
+          "peak_db": -12.86,
+          "spektral_centroid_hz": 512.8,
+          "onset_ms": 3.24
+        },
+        "64": {
+          "rms_db_govde": -34.97,
+          "rms_db_tam": -27.49,
+          "peak_db": -12.27,
+          "spektral_centroid_hz": 501.0,
+          "onset_ms": 3.76
+        },
+        "96": {
+          "rms_db_govde": -35.3,
+          "rms_db_tam": -27.93,
+          "peak_db": -12.81,
+          "spektral_centroid_hz": 525.0,
+          "onset_ms": 2.65
+        },
+        "127": {
+          "rms_db_govde": -35.53,
+          "rms_db_tam": -28.01,
+          "peak_db": -12.93,
+          "spektral_centroid_hz": 534.4,
+          "onset_ms": 4.1
+        }
+      },
+      "cc11": {
+        "0": {
+          "rms_db_govde": -35.1,
+          "rms_db_tam": -27.67,
+          "peak_db": -12.61,
+          "spektral_centroid_hz": 519.1,
+          "onset_ms": 3.67
+        },
+        "32": {
+          "rms_db_govde": -35.12,
+          "rms_db_tam": -27.9,
+          "peak_db": -12.86,
+          "spektral_centroid_hz": 512.8,
+          "onset_ms": 3.24
+        },
+        "64": {
+          "rms_db_govde": -34.97,
+          "rms_db_tam": -27.49,
+          "peak_db": -12.27,
+          "spektral_centroid_hz": 501.0,
+          "onset_ms": 3.76
+        },
+        "96": {
+          "rms_db_govde": -35.3,
+          "rms_db_tam": -27.93,
+          "peak_db": -12.81,
+          "spektral_centroid_hz": 525.0,
+          "onset_ms": 2.65
+        },
+        "127": {
+          "rms_db_govde": -35.53,
+          "rms_db_tam": -28.01,
+          "peak_db": -12.93,
+          "spektral_centroid_hz": 534.4,
+          "onset_ms": 4.1
+        }
+      },
+      "ozet": {
+        "cc1": {
+          "seviye_aralik_db": 0.56,
+          "seviye_0_to_127_delta_db": -0.43,
+          "centroid_min_max_hz": [
+            501.0,
+            534.4
+          ],
+          "onset_min_max_ms": [
+            2.65,
+            4.1
+          ]
+        },
+        "cc11": {
+          "seviye_aralik_db": 0.56,
+          "seviye_0_to_127_delta_db": -0.43,
+          "centroid_min_max_hz": [
+            501.0,
+            534.4
+          ],
+          "onset_min_max_ms": [
+            2.65,
+            4.1
+          ]
+        }
+      }
+    },
+    "electric_guitar_jazz_fsbs": {
+      "sfz": "C:\\SoundBanks\\Electric_Guitar_Jazz_FSBS\\EGuitarFSBS-jazz bridge 20260807.sfz",
+      "nota_midi": 60,
+      "sabit_velocity": 96,
+      "cc1": {
+        "0": {
+          "rms_db_govde": -34.9,
+          "rms_db_tam": -32.1,
+          "peak_db": -12.04,
+          "spektral_centroid_hz": 1772.7,
+          "onset_ms": 9.34
+        },
+        "32": {
+          "rms_db_govde": -31.38,
+          "rms_db_tam": -30.21,
+          "peak_db": -11.98,
+          "spektral_centroid_hz": 1233.6,
+          "onset_ms": 0.27
+        },
+        "64": {
+          "rms_db_govde": -31.38,
+          "rms_db_tam": -30.21,
+          "peak_db": -11.98,
+          "spektral_centroid_hz": 1233.6,
+          "onset_ms": 0.27
+        },
+        "96": {
+          "rms_db_govde": -33.75,
+          "rms_db_tam": -31.02,
+          "peak_db": -12.01,
+          "spektral_centroid_hz": 1801.6,
+          "onset_ms": 12.95
+        },
+        "127": {
+          "rms_db_govde": -31.7,
+          "rms_db_tam": -29.13,
+          "peak_db": -12.01,
+          "spektral_centroid_hz": 1671.3,
+          "onset_ms": 16.26
+        }
+      },
+      "cc11": {
+        "0": {
+          "rms_db_govde": -31.38,
+          "rms_db_tam": -30.21,
+          "peak_db": -11.98,
+          "spektral_centroid_hz": 1233.6,
+          "onset_ms": 0.27
+        },
+        "32": {
+          "rms_db_govde": -31.7,
+          "rms_db_tam": -29.13,
+          "peak_db": -12.01,
+          "spektral_centroid_hz": 1671.3,
+          "onset_ms": 16.26
+        },
+        "64": {
+          "rms_db_govde": -33.75,
+          "rms_db_tam": -31.02,
+          "peak_db": -12.01,
+          "spektral_centroid_hz": 1801.6,
+          "onset_ms": 12.95
+        },
+        "96": {
+          "rms_db_govde": -33.75,
+          "rms_db_tam": -31.02,
+          "peak_db": -12.01,
+          "spektral_centroid_hz": 1801.6,
+          "onset_ms": 12.95
+        },
+        "127": {
+          "rms_db_govde": -34.9,
+          "rms_db_tam": -32.1,
+          "peak_db": -12.04,
+          "spektral_centroid_hz": 1772.7,
+          "onset_ms": 9.34
+        }
+      },
+      "ozet": {
+        "cc1": {
+          "seviye_aralik_db": 3.52,
+          "seviye_0_to_127_delta_db": 3.2,
+          "centroid_min_max_hz": [
+            1233.6,
+            1801.6
+          ],
+          "onset_min_max_ms": [
+            0.27,
+            16.26
+          ]
+        },
+        "cc11": {
+          "seviye_aralik_db": 3.52,
+          "seviye_0_to_127_delta_db": -3.52,
+          "centroid_min_max_hz": [
+            1233.6,
+            1801.6
+          ],
+          "onset_min_max_ms": [
+            0.27,
+            16.26
+          ]
+        }
+      }
+    },
+    "fss_steel_string_guitar": {
+      "sfz": "C:\\SoundBanks\\FSS_SteelStringGuitar\\FSS-SteelStringGuitar-SFZ-20200521\\FSS-SteelStringGuitar-20200521.sfz",
+      "nota_midi": 60,
+      "sabit_velocity": 96,
+      "cc1": {
+        "0": {
+          "rms_db_govde": -30.22,
+          "rms_db_tam": -26.16,
+          "peak_db": -11.75,
+          "spektral_centroid_hz": 1550.5,
+          "onset_ms": 7.37
+        },
+        "32": {
+          "rms_db_govde": -30.22,
+          "rms_db_tam": -26.16,
+          "peak_db": -11.75,
+          "spektral_centroid_hz": 1550.5,
+          "onset_ms": 7.37
+        },
+        "64": {
+          "rms_db_govde": -30.22,
+          "rms_db_tam": -26.16,
+          "peak_db": -11.75,
+          "spektral_centroid_hz": 1550.5,
+          "onset_ms": 7.37
+        },
+        "96": {
+          "rms_db_govde": -30.22,
+          "rms_db_tam": -26.16,
+          "peak_db": -11.75,
+          "spektral_centroid_hz": 1550.5,
+          "onset_ms": 7.37
+        },
+        "127": {
+          "rms_db_govde": -30.22,
+          "rms_db_tam": -26.16,
+          "peak_db": -11.75,
+          "spektral_centroid_hz": 1550.5,
+          "onset_ms": 7.37
+        }
+      },
+      "cc11": {
+        "0": {
+          "rms_db_govde": -30.22,
+          "rms_db_tam": -26.16,
+          "peak_db": -11.75,
+          "spektral_centroid_hz": 1550.5,
+          "onset_ms": 7.37
+        },
+        "32": {
+          "rms_db_govde": -30.22,
+          "rms_db_tam": -26.16,
+          "peak_db": -11.75,
+          "spektral_centroid_hz": 1550.5,
+          "onset_ms": 7.37
+        },
+        "64": {
+          "rms_db_govde": -30.22,
+          "rms_db_tam": -26.16,
+          "peak_db": -11.75,
+          "spektral_centroid_hz": 1550.5,
+          "onset_ms": 7.37
+        },
+        "96": {
+          "rms_db_govde": -30.22,
+          "rms_db_tam": -26.16,
+          "peak_db": -11.75,
+          "spektral_centroid_hz": 1550.5,
+          "onset_ms": 7.37
+        },
+        "127": {
+          "rms_db_govde": -30.22,
+          "rms_db_tam": -26.16,
+          "peak_db": -11.75,
+          "spektral_centroid_hz": 1550.5,
+          "onset_ms": 7.37
+        }
+      },
+      "ozet": {
+        "cc1": {
+          "seviye_aralik_db": 0.0,
+          "seviye_0_to_127_delta_db": 0.0,
+          "centroid_min_max_hz": [
+            1550.5,
+            1550.5
+          ],
+          "onset_min_max_ms": [
+            7.37,
+            7.37
+          ]
+        },
+        "cc11": {
+          "seviye_aralik_db": 0.0,
+          "seviye_0_to_127_delta_db": 0.0,
+          "centroid_min_max_hz": [
+            1550.5,
+            1550.5
+          ],
+          "onset_min_max_ms": [
+            7.37,
+            7.37
+          ]
+        }
+      }
+    },
+    "mikor_piano_felt": {
+      "sfz": "C:\\SoundBanks\\Kontakt_NKI\\Mikor_Piano_Felt\\Mikor_Piano_Felt.sfz",
+      "nota_midi": 60,
+      "sabit_velocity": 96,
+      "cc1": {
+        "0": {
+          "rms_db_govde": -37.59,
+          "rms_db_tam": -36.52,
+          "peak_db": -23.52,
+          "spektral_centroid_hz": 688.8,
+          "onset_ms": 19.21
+        },
+        "32": {
+          "rms_db_govde": -37.59,
+          "rms_db_tam": -36.52,
+          "peak_db": -23.52,
+          "spektral_centroid_hz": 688.8,
+          "onset_ms": 19.21
+        },
+        "64": {
+          "rms_db_govde": -37.59,
+          "rms_db_tam": -36.52,
+          "peak_db": -23.52,
+          "spektral_centroid_hz": 688.8,
+          "onset_ms": 19.21
+        },
+        "96": {
+          "rms_db_govde": -37.59,
+          "rms_db_tam": -36.52,
+          "peak_db": -23.52,
+          "spektral_centroid_hz": 688.8,
+          "onset_ms": 19.21
+        },
+        "127": {
+          "rms_db_govde": -37.59,
+          "rms_db_tam": -36.52,
+          "peak_db": -23.52,
+          "spektral_centroid_hz": 688.8,
+          "onset_ms": 19.21
+        }
+      },
+      "cc11": {
+        "0": {
+          "rms_db_govde": -43.59,
+          "rms_db_tam": -42.52,
+          "peak_db": -29.52,
+          "spektral_centroid_hz": 838.6,
+          "onset_ms": 19.3
+        },
+        "32": {
+          "rms_db_govde": -42.08,
+          "rms_db_tam": -41.01,
+          "peak_db": -28.01,
+          "spektral_centroid_hz": 789.5,
+          "onset_ms": 19.25
+        },
+        "64": {
+          "rms_db_govde": -40.57,
+          "rms_db_tam": -39.5,
+          "peak_db": -26.5,
+          "spektral_centroid_hz": 750.4,
+          "onset_ms": 19.25
+        },
+        "96": {
+          "rms_db_govde": -39.06,
+          "rms_db_tam": -37.99,
+          "peak_db": -24.99,
+          "spektral_centroid_hz": 716.5,
+          "onset_ms": 19.23
+        },
+        "127": {
+          "rms_db_govde": -37.59,
+          "rms_db_tam": -36.52,
+          "peak_db": -23.52,
+          "spektral_centroid_hz": 688.8,
+          "onset_ms": 19.21
+        }
+      },
+      "ozet": {
+        "cc1": {
+          "seviye_aralik_db": 0.0,
+          "seviye_0_to_127_delta_db": 0.0,
+          "centroid_min_max_hz": [
+            688.8,
+            688.8
+          ],
+          "onset_min_max_ms": [
+            19.21,
+            19.21
+          ]
+        },
+        "cc11": {
+          "seviye_aralik_db": 6.0,
+          "seviye_0_to_127_delta_db": 6.0,
+          "centroid_min_max_hz": [
+            688.8,
+            838.6
+          ],
+          "onset_min_max_ms": [
+            19.21,
+            19.3
+          ]
+        }
+      }
+    },
+    "ocarina_sfz": {
+      "sfz": "C:\\SoundBanks\\Ocarina_SFZ\\Ocarina 20241002.sfz",
+      "nota_midi": 72,
+      "sabit_velocity": 96,
+      "cc1": {
+        "0": {
+          "rms_db_govde": -16.12,
+          "rms_db_tam": -16.63,
+          "peak_db": -12.09,
+          "spektral_centroid_hz": 1736.1,
+          "onset_ms": 17.03
+        },
+        "32": {
+          "rms_db_govde": -16.12,
+          "rms_db_tam": -16.63,
+          "peak_db": -12.09,
+          "spektral_centroid_hz": 1736.1,
+          "onset_ms": 17.03
+        },
+        "64": {
+          "rms_db_govde": -16.12,
+          "rms_db_tam": -16.63,
+          "peak_db": -12.09,
+          "spektral_centroid_hz": 1736.1,
+          "onset_ms": 17.03
+        },
+        "96": {
+          "rms_db_govde": -16.12,
+          "rms_db_tam": -16.63,
+          "peak_db": -12.09,
+          "spektral_centroid_hz": 1736.1,
+          "onset_ms": 17.03
+        },
+        "127": {
+          "rms_db_govde": -16.12,
+          "rms_db_tam": -16.63,
+          "peak_db": -12.09,
+          "spektral_centroid_hz": 1736.1,
+          "onset_ms": 17.03
+        }
+      },
+      "cc11": {
+        "0": {
+          "rms_db_govde": -16.12,
+          "rms_db_tam": -16.63,
+          "peak_db": -12.09,
+          "spektral_centroid_hz": 1736.1,
+          "onset_ms": 17.03
+        },
+        "32": {
+          "rms_db_govde": -16.12,
+          "rms_db_tam": -16.63,
+          "peak_db": -12.09,
+          "spektral_centroid_hz": 1736.1,
+          "onset_ms": 17.03
+        },
+        "64": {
+          "rms_db_govde": -16.12,
+          "rms_db_tam": -16.63,
+          "peak_db": -12.09,
+          "spektral_centroid_hz": 1736.1,
+          "onset_ms": 17.03
+        },
+        "96": {
+          "rms_db_govde": -16.12,
+          "rms_db_tam": -16.63,
+          "peak_db": -12.09,
+          "spektral_centroid_hz": 1736.1,
+          "onset_ms": 17.03
+        },
+        "127": {
+          "rms_db_govde": -16.12,
+          "rms_db_tam": -16.63,
+          "peak_db": -12.09,
+          "spektral_centroid_hz": 1736.1,
+          "onset_ms": 17.03
+        }
+      },
+      "ozet": {
+        "cc1": {
+          "seviye_aralik_db": 0.0,
+          "seviye_0_to_127_delta_db": 0.0,
+          "centroid_min_max_hz": [
+            1736.1,
+            1736.1
+          ],
+          "onset_min_max_ms": [
+            17.03,
+            17.03
+          ]
+        },
+        "cc11": {
+          "seviye_aralik_db": 0.0,
+          "seviye_0_to_127_delta_db": 0.0,
+          "centroid_min_max_hz": [
+            1736.1,
+            1736.1
+          ],
+          "onset_min_max_ms": [
+            17.03,
+            17.03
+          ]
+        }
+      }
+    },
+    "osiris_piano_warm": {
+      "sfz": "C:\\SoundBanks\\Osiris_Piano\\Programs\\02-warm.sfz",
+      "nota_midi": 60,
+      "sabit_velocity": 96,
+      "cc1": {
+        "0": {
+          "rms_db_govde": -46.46,
+          "rms_db_tam": -42.68,
+          "peak_db": -20.96,
+          "spektral_centroid_hz": 1158.0,
+          "onset_ms": 30.84
+        },
+        "32": {
+          "rms_db_govde": -46.46,
+          "rms_db_tam": -42.68,
+          "peak_db": -20.96,
+          "spektral_centroid_hz": 1158.0,
+          "onset_ms": 30.84
+        },
+        "64": {
+          "rms_db_govde": -46.46,
+          "rms_db_tam": -42.68,
+          "peak_db": -20.96,
+          "spektral_centroid_hz": 1158.0,
+          "onset_ms": 30.84
+        },
+        "96": {
+          "rms_db_govde": -46.46,
+          "rms_db_tam": -42.68,
+          "peak_db": -20.96,
+          "spektral_centroid_hz": 1158.0,
+          "onset_ms": 30.84
+        },
+        "127": {
+          "rms_db_govde": -46.46,
+          "rms_db_tam": -42.68,
+          "peak_db": -20.96,
+          "spektral_centroid_hz": 1158.0,
+          "onset_ms": 30.84
+        }
+      },
+      "cc11": {
+        "0": {
+          "rms_db_govde": -46.46,
+          "rms_db_tam": -42.68,
+          "peak_db": -20.96,
+          "spektral_centroid_hz": 1158.0,
+          "onset_ms": 30.84
+        },
+        "32": {
+          "rms_db_govde": -46.46,
+          "rms_db_tam": -42.68,
+          "peak_db": -20.96,
+          "spektral_centroid_hz": 1158.0,
+          "onset_ms": 30.84
+        },
+        "64": {
+          "rms_db_govde": -46.46,
+          "rms_db_tam": -42.68,
+          "peak_db": -20.96,
+          "spektral_centroid_hz": 1158.0,
+          "onset_ms": 30.84
+        },
+        "96": {
+          "rms_db_govde": -46.46,
+          "rms_db_tam": -42.68,
+          "peak_db": -20.96,
+          "spektral_centroid_hz": 1158.0,
+          "onset_ms": 30.84
+        },
+        "127": {
+          "rms_db_govde": -46.46,
+          "rms_db_tam": -42.68,
+          "peak_db": -20.96,
+          "spektral_centroid_hz": 1158.0,
+          "onset_ms": 30.84
+        }
+      },
+      "ozet": {
+        "cc1": {
+          "seviye_aralik_db": 0.0,
+          "seviye_0_to_127_delta_db": 0.0,
+          "centroid_min_max_hz": [
+            1158.0,
+            1158.0
+          ],
+          "onset_min_max_ms": [
+            30.84,
+            30.84
+          ]
+        },
+        "cc11": {
+          "seviye_aralik_db": 0.0,
+          "seviye_0_to_127_delta_db": 0.0,
+          "centroid_min_max_hz": [
+            1158.0,
+            1158.0
+          ],
+          "onset_min_max_ms": [
+            30.84,
+            30.84
+          ]
+        }
+      }
+    },
+    "spanish_classical_guitar": {
+      "sfz": "C:\\SoundBanks\\Spanish_Classical_Guitar\\SpanishClassicalGuitar-20190618.sfz",
+      "nota_midi": 60,
+      "sabit_velocity": 96,
+      "cc1": {
+        "0": {
+          "rms_db_govde": -38.36,
+          "rms_db_tam": -31.91,
+          "peak_db": -12.14,
+          "spektral_centroid_hz": 1106.7,
+          "onset_ms": 21.66
+        },
+        "32": {
+          "rms_db_govde": -38.36,
+          "rms_db_tam": -31.91,
+          "peak_db": -12.14,
+          "spektral_centroid_hz": 1106.7,
+          "onset_ms": 21.66
+        },
+        "64": {
+          "rms_db_govde": -38.36,
+          "rms_db_tam": -31.91,
+          "peak_db": -12.14,
+          "spektral_centroid_hz": 1106.7,
+          "onset_ms": 21.66
+        },
+        "96": {
+          "rms_db_govde": -38.36,
+          "rms_db_tam": -31.91,
+          "peak_db": -12.14,
+          "spektral_centroid_hz": 1106.7,
+          "onset_ms": 21.66
+        },
+        "127": {
+          "rms_db_govde": -38.36,
+          "rms_db_tam": -31.91,
+          "peak_db": -12.14,
+          "spektral_centroid_hz": 1106.7,
+          "onset_ms": 21.66
+        }
+      },
+      "cc11": {
+        "0": {
+          "rms_db_govde": -38.36,
+          "rms_db_tam": -31.91,
+          "peak_db": -12.14,
+          "spektral_centroid_hz": 1106.7,
+          "onset_ms": 21.66
+        },
+        "32": {
+          "rms_db_govde": -38.36,
+          "rms_db_tam": -31.91,
+          "peak_db": -12.14,
+          "spektral_centroid_hz": 1106.7,
+          "onset_ms": 21.66
+        },
+        "64": {
+          "rms_db_govde": -38.36,
+          "rms_db_tam": -31.91,
+          "peak_db": -12.14,
+          "spektral_centroid_hz": 1106.7,
+          "onset_ms": 21.66
+        },
+        "96": {
+          "rms_db_govde": -38.36,
+          "rms_db_tam": -31.91,
+          "peak_db": -12.14,
+          "spektral_centroid_hz": 1106.7,
+          "onset_ms": 21.66
+        },
+        "127": {
+          "rms_db_govde": -38.36,
+          "rms_db_tam": -31.91,
+          "peak_db": -12.14,
+          "spektral_centroid_hz": 1106.7,
+          "onset_ms": 21.66
+        }
+      },
+      "ozet": {
+        "cc1": {
+          "seviye_aralik_db": 0.0,
+          "seviye_0_to_127_delta_db": 0.0,
+          "centroid_min_max_hz": [
+            1106.7,
+            1106.7
+          ],
+          "onset_min_max_ms": [
+            21.66,
+            21.66
+          ]
+        },
+        "cc11": {
+          "seviye_aralik_db": 0.0,
+          "seviye_0_to_127_delta_db": 0.0,
+          "centroid_min_max_hz": [
+            1106.7,
+            1106.7
+          ],
+          "onset_min_max_ms": [
+            21.66,
+            21.66
+          ]
+        }
+      }
+    },
+    "vpo3_2nd_violin_sec_perf": {
+      "sfz": "C:\\SoundBanks\\VPO3\\Strings\\2nd-violin-SEC-PERF.sfz",
+      "nota_midi": 69,
+      "sabit_velocity": 96,
+      "cc1": {
+        "0": {
+          "rms_db_govde": -61.7,
+          "rms_db_tam": -62.72,
+          "peak_db": -49.89,
+          "spektral_centroid_hz": 2629.0,
+          "onset_ms": null
+        },
+        "32": {
+          "rms_db_govde": -52.08,
+          "rms_db_tam": -53.12,
+          "peak_db": -40.17,
+          "spektral_centroid_hz": 2318.3,
+          "onset_ms": null
+        },
+        "64": {
+          "rms_db_govde": -44.44,
+          "rms_db_tam": -45.43,
+          "peak_db": -32.29,
+          "spektral_centroid_hz": 2267.7,
+          "onset_ms": 60.73
+        },
+        "96": {
+          "rms_db_govde": -36.23,
+          "rms_db_tam": -36.59,
+          "peak_db": -23.61,
+          "spektral_centroid_hz": 2256.6,
+          "onset_ms": 35.26
+        },
+        "127": {
+          "rms_db_govde": -27.94,
+          "rms_db_tam": -28.13,
+          "peak_db": -14.81,
+          "spektral_centroid_hz": 2281.1,
+          "onset_ms": 18.91
+        }
+      },
+      "cc11": {
+        "0": {
+          "rms_db_govde": -36.88,
+          "rms_db_tam": -37.27,
+          "peak_db": -24.35,
+          "spektral_centroid_hz": 2268.2,
+          "onset_ms": 35.8
+        },
+        "32": {
+          "rms_db_govde": -35.56,
+          "rms_db_tam": -36.03,
+          "peak_db": -22.88,
+          "spektral_centroid_hz": 2260.9,
+          "onset_ms": 34.6
+        },
+        "64": {
+          "rms_db_govde": -35.91,
+          "rms_db_tam": -36.35,
+          "peak_db": -23.3,
+          "spektral_centroid_hz": 2255.4,
+          "onset_ms": 36.46
+        },
+        "96": {
+          "rms_db_govde": -36.53,
+          "rms_db_tam": -36.84,
+          "peak_db": -23.76,
+          "spektral_centroid_hz": 2258.1,
+          "onset_ms": 35.28
+        },
+        "127": {
+          "rms_db_govde": -36.77,
+          "rms_db_tam": -37.04,
+          "peak_db": -24.1,
+          "spektral_centroid_hz": 2264.2,
+          "onset_ms": 41.86
+        }
+      },
+      "ozet": {
+        "cc1": {
+          "seviye_aralik_db": 33.76,
+          "seviye_0_to_127_delta_db": 33.76,
+          "centroid_min_max_hz": [
+            2256.6,
+            2629.0
+          ],
+          "onset_min_max_ms": [
+            18.91,
+            60.73
+          ]
+        },
+        "cc11": {
+          "seviye_aralik_db": 1.32,
+          "seviye_0_to_127_delta_db": 0.11,
+          "centroid_min_max_hz": [
+            2255.4,
+            2268.2
+          ],
+          "onset_min_max_ms": [
+            34.6,
+            41.86
+          ]
+        }
+      }
+    },
+    "vpo3_alto_flute_perf": {
+      "sfz": "C:\\SoundBanks\\VPO3\\Woodwinds\\alto-flute-SOLO-PERF.sfz",
+      "nota_midi": 72,
+      "sabit_velocity": 96,
+      "cc1": {
+        "0": {
+          "rms_db_govde": -53.2,
+          "rms_db_tam": -52.98,
+          "peak_db": -41.4,
+          "spektral_centroid_hz": 2729.2,
+          "onset_ms": null
+        },
+        "32": {
+          "rms_db_govde": -45.33,
+          "rms_db_tam": -45.94,
+          "peak_db": -36.83,
+          "spektral_centroid_hz": 2642.7,
+          "onset_ms": 135.92
+        },
+        "64": {
+          "rms_db_govde": -36.27,
+          "rms_db_tam": -36.77,
+          "peak_db": -27.75,
+          "spektral_centroid_hz": 2613.1,
+          "onset_ms": 60.45
+        },
+        "96": {
+          "rms_db_govde": -29.43,
+          "rms_db_tam": -30.05,
+          "peak_db": -20.83,
+          "spektral_centroid_hz": 2603.1,
+          "onset_ms": 37.55
+        },
+        "127": {
+          "rms_db_govde": -20.39,
+          "rms_db_tam": -21.1,
+          "peak_db": -11.75,
+          "spektral_centroid_hz": 2597.9,
+          "onset_ms": 16.87
+        }
+      },
+      "cc11": {
+        "0": {
+          "rms_db_govde": -29.41,
+          "rms_db_tam": -30.02,
+          "peak_db": -20.81,
+          "spektral_centroid_hz": 2603.3,
+          "onset_ms": 37.53
+        },
+        "32": {
+          "rms_db_govde": -28.83,
+          "rms_db_tam": -29.49,
+          "peak_db": -20.24,
+          "spektral_centroid_hz": 2603.1,
+          "onset_ms": 37.55
+        },
+        "64": {
+          "rms_db_govde": -29.23,
+          "rms_db_tam": -29.86,
+          "peak_db": -20.64,
+          "spektral_centroid_hz": 2603.1,
+          "onset_ms": 37.55
+        },
+        "96": {
+          "rms_db_govde": -28.25,
+          "rms_db_tam": -28.93,
+          "peak_db": -19.65,
+          "spektral_centroid_hz": 2603.2,
+          "onset_ms": 37.55
+        },
+        "127": {
+          "rms_db_govde": -29.44,
+          "rms_db_tam": -30.01,
+          "peak_db": -20.84,
+          "spektral_centroid_hz": 2603.3,
+          "onset_ms": 37.53
+        }
+      },
+      "ozet": {
+        "cc1": {
+          "seviye_aralik_db": 32.81,
+          "seviye_0_to_127_delta_db": 32.81,
+          "centroid_min_max_hz": [
+            2597.9,
+            2729.2
+          ],
+          "onset_min_max_ms": [
+            16.87,
+            135.92
+          ]
+        },
+        "cc11": {
+          "seviye_aralik_db": 1.19,
+          "seviye_0_to_127_delta_db": -0.03,
+          "centroid_min_max_hz": [
+            2603.1,
+            2603.3
+          ],
+          "onset_min_max_ms": [
+            37.53,
+            37.55
+          ]
+        }
+      }
+    },
+    "vpo3_bass_clarinet_perf": {
+      "sfz": "C:\\SoundBanks\\VPO3\\Woodwinds\\bass-clarinet-SOLO-PERF.sfz",
+      "nota_midi": 48,
+      "sabit_velocity": 96,
+      "cc1": {
+        "0": {
+          "rms_db_govde": -49.32,
+          "rms_db_tam": -50.07,
+          "peak_db": -41.55,
+          "spektral_centroid_hz": 2558.0,
+          "onset_ms": null
+        },
+        "32": {
+          "rms_db_govde": -41.93,
+          "rms_db_tam": -42.53,
+          "peak_db": -33.84,
+          "spektral_centroid_hz": 2319.8,
+          "onset_ms": 49.77
+        },
+        "64": {
+          "rms_db_govde": -34.24,
+          "rms_db_tam": -34.93,
+          "peak_db": -25.84,
+          "spektral_centroid_hz": 2218.6,
+          "onset_ms": 30.79
+        },
+        "96": {
+          "rms_db_govde": -27.51,
+          "rms_db_tam": -28.28,
+          "peak_db": -19.75,
+          "spektral_centroid_hz": 2180.1,
+          "onset_ms": 22.83
+        },
+        "127": {
+          "rms_db_govde": -20.67,
+          "rms_db_tam": -21.33,
+          "peak_db": -12.64,
+          "spektral_centroid_hz": 2163.3,
+          "onset_ms": 13.02
+        }
+      },
+      "cc11": {
+        "0": {
+          "rms_db_govde": -27.88,
+          "rms_db_tam": -28.64,
+          "peak_db": -20.12,
+          "spektral_centroid_hz": 2181.3,
+          "onset_ms": 19.39
+        },
+        "32": {
+          "rms_db_govde": -27.13,
+          "rms_db_tam": -27.9,
+          "peak_db": -19.36,
+          "spektral_centroid_hz": 2178.5,
+          "onset_ms": 22.81
+        },
+        "64": {
+          "rms_db_govde": -26.86,
+          "rms_db_tam": -27.63,
+          "peak_db": -19.1,
+          "spektral_centroid_hz": 2177.8,
+          "onset_ms": 22.74
+        },
+        "96": {
+          "rms_db_govde": -26.76,
+          "rms_db_tam": -27.53,
+          "peak_db": -18.99,
+          "spektral_centroid_hz": 2177.3,
+          "onset_ms": 22.81
+        },
+        "127": {
+          "rms_db_govde": -26.98,
+          "rms_db_tam": -27.75,
+          "peak_db": -19.22,
+          "spektral_centroid_hz": 2178.3,
+          "onset_ms": 19.39
+        }
+      },
+      "ozet": {
+        "cc1": {
+          "seviye_aralik_db": 28.65,
+          "seviye_0_to_127_delta_db": 28.65,
+          "centroid_min_max_hz": [
+            2163.3,
+            2558.0
+          ],
+          "onset_min_max_ms": [
+            13.02,
+            49.77
+          ]
+        },
+        "cc11": {
+          "seviye_aralik_db": 1.12,
+          "seviye_0_to_127_delta_db": 0.9,
+          "centroid_min_max_hz": [
+            2177.3,
+            2181.3
+          ],
+          "onset_min_max_ms": [
+            19.39,
+            22.81
+          ]
+        }
+      }
+    },
+    "vpo3_choir_female_perf": {
+      "sfz": "C:\\SoundBanks\\VPO3\\Vocals\\choir-FEMALE-PERF.sfz",
+      "nota_midi": 72,
+      "sabit_velocity": 96,
+      "cc1": {
+        "0": {
+          "rms_db_govde": -49.71,
+          "rms_db_tam": -50.75,
+          "peak_db": -38.43,
+          "spektral_centroid_hz": 1737.5,
+          "onset_ms": 517.98
+        },
+        "32": {
+          "rms_db_govde": -43.44,
+          "rms_db_tam": -44.41,
+          "peak_db": -32.1,
+          "spektral_centroid_hz": 1644.9,
+          "onset_ms": 122.06
+        },
+        "64": {
+          "rms_db_govde": -37.72,
+          "rms_db_tam": -38.65,
+          "peak_db": -26.33,
+          "spektral_centroid_hz": 1613.0,
+          "onset_ms": 53.24
+        },
+        "96": {
+          "rms_db_govde": -31.4,
+          "rms_db_tam": -32.46,
+          "peak_db": -20.12,
+          "spektral_centroid_hz": 1592.5,
+          "onset_ms": 51.5
+        },
+        "127": {
+          "rms_db_govde": -24.83,
+          "rms_db_tam": -25.87,
+          "peak_db": -13.55,
+          "spektral_centroid_hz": 1590.4,
+          "onset_ms": 20.25
+        }
+      },
+      "cc11": {
+        "0": {
+          "rms_db_govde": -30.89,
+          "rms_db_tam": -31.84,
+          "peak_db": -19.54,
+          "spektral_centroid_hz": 1597.5,
+          "onset_ms": 43.42
+        },
+        "32": {
+          "rms_db_govde": -30.76,
+          "rms_db_tam": -31.77,
+          "peak_db": -19.45,
+          "spektral_centroid_hz": 1598.9,
+          "onset_ms": 48.44
+        },
+        "64": {
+          "rms_db_govde": -30.94,
+          "rms_db_tam": -31.99,
+          "peak_db": -19.66,
+          "spektral_centroid_hz": 1593.8,
+          "onset_ms": 50.39
+        },
+        "96": {
+          "rms_db_govde": -31.88,
+          "rms_db_tam": -32.9,
+          "peak_db": -20.57,
+          "spektral_centroid_hz": 1602.4,
+          "onset_ms": 51.88
+        },
+        "127": {
+          "rms_db_govde": -31.4,
+          "rms_db_tam": -32.42,
+          "peak_db": -20.09,
+          "spektral_centroid_hz": 1597.8,
+          "onset_ms": 49.34
+        }
+      },
+      "ozet": {
+        "cc1": {
+          "seviye_aralik_db": 24.88,
+          "seviye_0_to_127_delta_db": 24.88,
+          "centroid_min_max_hz": [
+            1590.4,
+            1737.5
+          ],
+          "onset_min_max_ms": [
+            20.25,
+            517.98
+          ]
+        },
+        "cc11": {
+          "seviye_aralik_db": 1.12,
+          "seviye_0_to_127_delta_db": -0.51,
+          "centroid_min_max_hz": [
+            1593.8,
+            1602.4
+          ],
+          "onset_min_max_ms": [
+            43.42,
+            51.88
+          ]
+        }
+      }
+    },
+    "vpo3_choir_mixed_perf": {
+      "sfz": "C:\\SoundBanks\\VPO3\\Vocals\\choir-MIXED-PERF.sfz",
+      "nota_midi": 60,
+      "sabit_velocity": 96,
+      "cc1": {
+        "0": {
+          "rms_db_govde": -50.52,
+          "rms_db_tam": -51.13,
+          "peak_db": -38.74,
+          "spektral_centroid_hz": 2002.4,
+          "onset_ms": 224.63
+        },
+        "32": {
+          "rms_db_govde": -45.04,
+          "rms_db_tam": -45.67,
+          "peak_db": -33.24,
+          "spektral_centroid_hz": 1977.9,
+          "onset_ms": 154.99
+        },
+        "64": {
+          "rms_db_govde": -39.23,
+          "rms_db_tam": -39.8,
+          "peak_db": -27.38,
+          "spektral_centroid_hz": 1954.2,
+          "onset_ms": 75.26
+        },
+        "96": {
+          "rms_db_govde": -32.26,
+          "rms_db_tam": -32.88,
+          "peak_db": -20.46,
+          "spektral_centroid_hz": 1946.0,
+          "onset_ms": 21.72
+        },
+        "127": {
+          "rms_db_govde": -27.55,
+          "rms_db_tam": -28.11,
+          "peak_db": -15.7,
+          "spektral_centroid_hz": 1946.7,
+          "onset_ms": 10.66
+        }
+      },
+      "cc11": {
+        "0": {
+          "rms_db_govde": -33.12,
+          "rms_db_tam": -33.69,
+          "peak_db": -21.28,
+          "spektral_centroid_hz": 1949.7,
+          "onset_ms": 21.88
+        },
+        "32": {
+          "rms_db_govde": -33.56,
+          "rms_db_tam": -34.13,
+          "peak_db": -21.74,
+          "spektral_centroid_hz": 1960.5,
+          "onset_ms": 23.67
+        },
+        "64": {
+          "rms_db_govde": -33.41,
+          "rms_db_tam": -33.97,
+          "peak_db": -21.58,
+          "spektral_centroid_hz": 1949.6,
+          "onset_ms": 22.7
+        },
+        "96": {
+          "rms_db_govde": -32.42,
+          "rms_db_tam": -33.05,
+          "peak_db": -20.64,
+          "spektral_centroid_hz": 1950.9,
+          "onset_ms": 25.53
+        },
+        "127": {
+          "rms_db_govde": -32.28,
+          "rms_db_tam": -32.89,
+          "peak_db": -20.49,
+          "spektral_centroid_hz": 1951.7,
+          "onset_ms": 21.77
+        }
+      },
+      "ozet": {
+        "cc1": {
+          "seviye_aralik_db": 22.97,
+          "seviye_0_to_127_delta_db": 22.97,
+          "centroid_min_max_hz": [
+            1946.0,
+            2002.4
+          ],
+          "onset_min_max_ms": [
+            10.66,
+            224.63
+          ]
+        },
+        "cc11": {
+          "seviye_aralik_db": 1.28,
+          "seviye_0_to_127_delta_db": 0.84,
+          "centroid_min_max_hz": [
+            1949.6,
+            1960.5
+          ],
+          "onset_min_max_ms": [
+            21.77,
+            25.53
+          ]
+        }
+      }
+    },
+    "vpo3_clarinet_solo_perf": {
+      "sfz": "C:\\SoundBanks\\VPO3\\Woodwinds\\clarinet-SOLO-PERF.sfz",
+      "nota_midi": 60,
+      "sabit_velocity": 96,
+      "cc1": {
+        "0": {
+          "rms_db_govde": -52.8,
+          "rms_db_tam": -52.63,
+          "peak_db": -43.34,
+          "spektral_centroid_hz": 2572.8,
+          "onset_ms": null
+        },
+        "32": {
+          "rms_db_govde": -46.74,
+          "rms_db_tam": -46.96,
+          "peak_db": -37.84,
+          "spektral_centroid_hz": 2266.0,
+          "onset_ms": 35.42
+        },
+        "64": {
+          "rms_db_govde": -39.1,
+          "rms_db_tam": -38.93,
+          "peak_db": -29.32,
+          "spektral_centroid_hz": 2118.0,
+          "onset_ms": 18.16
+        },
+        "96": {
+          "rms_db_govde": -30.91,
+          "rms_db_tam": -30.96,
+          "peak_db": -21.77,
+          "spektral_centroid_hz": 2027.7,
+          "onset_ms": 10.57
+        },
+        "127": {
+          "rms_db_govde": -24.22,
+          "rms_db_tam": -24.15,
+          "peak_db": -14.24,
+          "spektral_centroid_hz": 2028.1,
+          "onset_ms": 4.94
+        }
+      },
+      "cc11": {
+        "0": {
+          "rms_db_govde": -31.44,
+          "rms_db_tam": -31.35,
+          "peak_db": -21.77,
+          "spektral_centroid_hz": 2042.0,
+          "onset_ms": 8.82
+        },
+        "32": {
+          "rms_db_govde": -32.43,
+          "rms_db_tam": -32.22,
+          "peak_db": -22.32,
+          "spektral_centroid_hz": 2066.2,
+          "onset_ms": 10.57
+        },
+        "64": {
+          "rms_db_govde": -31.42,
+          "rms_db_tam": -31.22,
+          "peak_db": -21.41,
+          "spektral_centroid_hz": 2040.5,
+          "onset_ms": 8.78
+        },
+        "96": {
+          "rms_db_govde": -32.15,
+          "rms_db_tam": -32.01,
+          "peak_db": -22.35,
+          "spektral_centroid_hz": 2037.5,
+          "onset_ms": 10.57
+        },
+        "127": {
+          "rms_db_govde": -31.5,
+          "rms_db_tam": -31.47,
+          "peak_db": -22.02,
+          "spektral_centroid_hz": 2050.5,
+          "onset_ms": 10.57
+        }
+      },
+      "ozet": {
+        "cc1": {
+          "seviye_aralik_db": 28.58,
+          "seviye_0_to_127_delta_db": 28.58,
+          "centroid_min_max_hz": [
+            2027.7,
+            2572.8
+          ],
+          "onset_min_max_ms": [
+            4.94,
+            35.42
+          ]
+        },
+        "cc11": {
+          "seviye_aralik_db": 1.01,
+          "seviye_0_to_127_delta_db": -0.06,
+          "centroid_min_max_hz": [
+            2037.5,
+            2066.2
+          ],
+          "onset_min_max_ms": [
+            8.78,
+            10.57
+          ]
+        }
+      }
+    },
+    "vpo3_oboe_solo_perf": {
+      "sfz": "C:\\SoundBanks\\VPO3\\Woodwinds\\oboe-SOLO-PERF.sfz",
+      "nota_midi": 72,
+      "sabit_velocity": 96,
+      "cc1": {
+        "0": {
+          "rms_db_govde": -47.8,
+          "rms_db_tam": -48.43,
+          "peak_db": -40.74,
+          "spektral_centroid_hz": 2209.1,
+          "onset_ms": null
+        },
+        "32": {
+          "rms_db_govde": -40.0,
+          "rms_db_tam": -40.36,
+          "peak_db": -31.98,
+          "spektral_centroid_hz": 2013.6,
+          "onset_ms": 27.73
+        },
+        "64": {
+          "rms_db_govde": -33.16,
+          "rms_db_tam": -33.64,
+          "peak_db": -25.62,
+          "spektral_centroid_hz": 1942.3,
+          "onset_ms": 16.28
+        },
+        "96": {
+          "rms_db_govde": -25.52,
+          "rms_db_tam": -26.1,
+          "peak_db": -18.33,
+          "spektral_centroid_hz": 1907.3,
+          "onset_ms": 6.78
+        },
+        "127": {
+          "rms_db_govde": -19.16,
+          "rms_db_tam": -19.77,
+          "peak_db": -12.02,
+          "spektral_centroid_hz": 1894.7,
+          "onset_ms": 2.99
+        }
+      },
+      "cc11": {
+        "0": {
+          "rms_db_govde": -25.73,
+          "rms_db_tam": -26.31,
+          "peak_db": -18.54,
+          "spektral_centroid_hz": 1907.8,
+          "onset_ms": 6.78
+        },
+        "32": {
+          "rms_db_govde": -25.14,
+          "rms_db_tam": -25.75,
+          "peak_db": -17.94,
+          "spektral_centroid_hz": 1906.1,
+          "onset_ms": 6.8
+        },
+        "64": {
+          "rms_db_govde": -25.8,
+          "rms_db_tam": -26.37,
+          "peak_db": -18.46,
+          "spektral_centroid_hz": 1907.8,
+          "onset_ms": 6.78
+        },
+        "96": {
+          "rms_db_govde": -26.01,
+          "rms_db_tam": -26.56,
+          "peak_db": -18.22,
+          "spektral_centroid_hz": 1908.6,
+          "onset_ms": 6.76
+        },
+        "127": {
+          "rms_db_govde": -26.38,
+          "rms_db_tam": -26.93,
+          "peak_db": -18.63,
+          "spektral_centroid_hz": 1909.8,
+          "onset_ms": 6.78
+        }
+      },
+      "ozet": {
+        "cc1": {
+          "seviye_aralik_db": 28.64,
+          "seviye_0_to_127_delta_db": 28.64,
+          "centroid_min_max_hz": [
+            1894.7,
+            2209.1
+          ],
+          "onset_min_max_ms": [
+            2.99,
+            27.73
+          ]
+        },
+        "cc11": {
+          "seviye_aralik_db": 1.24,
+          "seviye_0_to_127_delta_db": -0.65,
+          "centroid_min_max_hz": [
+            1906.1,
+            1909.8
+          ],
+          "onset_min_max_ms": [
+            6.76,
+            6.8
+          ]
+        }
+      }
+    }
+  }
+}

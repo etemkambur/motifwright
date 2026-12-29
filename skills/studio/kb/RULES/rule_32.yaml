@@ -1,0 +1,74 @@
+# Kural kartı — Faz 3.5 (araştırıldı + lab/velocity_table.json + recipes/rule_32.py doğrulandı)
+id: 32
+ad: "Hayalet Vuruşlar ve Dinamik Aksan Kaydırma (95-110 vs. 22-38)"
+faz: 3
+cilt: 5
+kategori: performans
+etiketler: [performans, dinamik, velocity]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: aksan_velocity, deger: "95-110 (demo: 96-108; vsco_violin_ens_pizz için 110 üst sınırı zorunlu)", guvenilirlik: ölçüldü}
+  - {ad: hayalet_velocity, deger: "22-38 (demo: 28-36; sso_grand_piano v=32 -> -44.91 dBFS duyulur)", guvenilirlik: ölçüldü}
+  - {ad: kosul, deger: "lab/velocity_table.json ölçülmüş ve velocity_monoton_artiyor=true (veya tavan kilitli)", guvenilirlik: ölçüldü}
+onkosul:
+  - "Cilt 6 lab: her enstrüman için velocity→dB tablosu (lab/velocity_table.json, ZORUNLU, ölçüldü)"
+celisir: []
+yanlis_olur_ne_zaman:
+  - "Lab tablosu yoksa (en düşük katman altında kalıp hayalet notalar tamamen sessizleşebilir)"
+  - "Monotonluğu kırılan yamalarda (vsco_violin_ens_pizz v127 -> -5.95 dB düşüş; vpo3_clarinet v80 -> -1.73 dB)"
+  - "Aynı velocity iki örnek katman sınırında rastgele gidip geliyorsa (tını sıçraması)"
+kabul_testi:
+  - {arac: midi_analiz, kriter: "Velocity dağılımı çift tepeli (aksan 95-110, hayalet 22-38, orta vadi boş)"}
+  - {arac: measure, kriter: "Hayalet-aksan ölçülen fark ≥ 12 dB (ölçülen: +19.70 dB PASS)"}
+loop_modu: uygun   # Çift tepeli dinamik örüntü ve aksan kaydırma loop döngülerinde ritmik canlılığı doğrudan artırır
+test_sonucu: "2026-11-25 · python recipes/rule_32.py --seed 1 · bimodal=True (ghost=40, mid=0, accent=24), Δ=+19.70 dB (>=12 dB), TP=-1.41 dBTP, lint_midi 0 hata/0 uyarı · PASS (ölçüldü)"
+bolumler:
+  a_etki: |
+    Düz velocity ile yazılmış ritmik bir desen, notalar doğru olsa bile canlılık taşımaz
+    (`FAILURE_MODES #4`). Vurgulu aksanlar (`95–110`) ile neredeyse fısıltı düzeyindeki hayalet
+    vuruşlar (`22–38`) arasındaki keskin dinamik uçurum, tek bir enstrüman hattından bile iki
+    katmanlı (ön plan vurgu + arka plan doku) bir derinlik yaratır. Aksanların 4/4'te öngörülebilir
+    1 ve 3 yerine kaydırılmış alt-bölümlere (`{0,3,6} → {1,4,7}`) taşınması, ritmik hipnozu
+    kırmadan dinleyicide sürekli ileri çekim ve organik nefes hissi uyandırır.
+  b_teori: |
+    - **Fiziksel Temel:** Davulda baget yüksekliği, piyanoda tuş iniş hızı vuruş enerjisini belirler;
+      hayalet vuruşlar tekil olarak seçilmese de kümülatif olarak mikro-nabız doldurur (`teorik` —
+      Leicester Drum School; Sound & Design).
+    - **SFZ Velocity Yasası:** Standart SFZ `amp_veltrack=100` eğrisi karesel ölçekleme uygular
+      (`teorik` — SFZ Format):
+      $$\Delta L_{\text{teorik}} = 40 \log_{10}\!\left(\frac{v_{\text{aksan}}}{v_{\text{hayalet}}}\right)$$
+      Örneğin `v=102` ile `v=32` arası teorik fark `40·log10(102/32) = +20.14 dB`'dir (`teorik`).
+    - **Bu Makinedeki Gerçek Lab Ölçümü (`lab/velocity_table.json`, 2026-11-25, `ölçüldü`):**
+      - `sso_grand_piano`: `v=32 (−44.91 dB)` → `v=96 (−26.19 dB)` = **+18.72 dB** (monoton `True`).
+      - `vsco_upright_piano`: `v=32 (−42.16 dB)` → `v=96 (−22.52 dB)` = **+19.64 dB** (monoton `True`).
+      - `vpo3_violin_sec_pizz`: `v=32 (−49.19 dB)` → `v=96 (−29.45 dB)` = **+19.74 dB** (monoton `True`).
+      - `vsco_violin_ens_pizz`: `v=112 (−28.52 dB)` → `v=127 (−34.47 dB)` **−5.95 dB ters düşüş** →
+        aksan tavanı kesinlikle `≤ 110` tutulmalıdır (`ölçüldü`).
+  c_reaper_recete: |
+    - **Önkoşul kontrolü:** `director.py` içinde `NEEDS_LAB = {30, 32}` kilidi vardır;
+      `global.lab_tablosu_hazir = true` olmadan `director.py validate` geçmez (`ölçüldü`).
+    - **İz & Banka:** `Piano Bus` (`SSO Splendid Grand Piano` veya `VSCO Upright Piano`) ya da
+      `Percussion / Pizz Bus` (`VPO3 Violin Sec Pizz`).
+    - **Örüntü:** 1/8 nota ızgarada 1–4. ölçülerde `{0, 3, 6}` adımları aksan (`v=96..108`),
+      kalan adımlar hayalet (`v=28..36`); 5–8. ölçülerde aksan noktaları bir 1/8 ileri kaydırılarak
+      `{1, 4, 7}` yapılır (dinamik aksan kaydırma).
+    - **Çalışan reçete:** `recipes/rule_32.py --seed 1` — `lab/velocity_table.json` (`sso_grand_piano`)
+      okuyarak çift tepeli MIDI + lab tablosuna kalibreli ses kanıtı (`rule_32_seed1_after.wav`) üretir.
+  d_yasak: |
+    - **Lab tablosu olmadan `v < 20` yazmak:** `sso_marimba_hits` `v=16`'da `−63.7 dBFS` ile tamamen
+      gömülür; hayalet vuruşlar yok olur (`ölçüldü`).
+    - **Tekdüze rastgele velocity (`rng.randint(25, 110)`):** Çift tepeli hiyerarşi yerine dağınık
+      ve kontrolsüz vurgu üretir (`teorik` — StartCue).
+    - **Monotonluk kırılan katman üstüne çıkmak:** `vsco_violin_ens_pizz`'de `v=127` vurmak aksanı
+      hayalete yaklaştırır (`−5.95 dB`, `ölçüldü`).
+  e_kaynaklar: |
+    - https://sfzformat.com/legacy · SFZ v1/v2 `amp_veltrack` karesel velocity→dB yasası (`20·log10(127²/v²)`) · erişim: 2026-11-25 · teorik
+    - https://leicesterdrumschool.co.uk/what-are-ghost-notes · Hayalet vuruş fiziği (vuruş yüksekliği/hız ilişkisi) ve groove dolgusu · erişim: 2026-11-25 · teorik
+    - https://soundand.design/syncopation-and-groove-1b21cbc416a9 · Dinamik aksan kaydırma ve hayalet vuruşların groove derinliği üretimi · erişim: 2026-11-25 · teorik
+    - https://www.startcue.io/learn/midi/velocity-humanize · Kasıtlı aksan/hayalet velocity ayrımı vs rastgele jitter hatası · erişim: 2026-11-25 · sezgisel
+  f_gorsel_kanit: |
+    MIDI: `recipes/out/rule_32_seed1.mid` · Görünüm: `recipes/out/rule_32_seed1_midi_view.txt` · Ses/PNG: `renders/phase3/rule_32/rule_32_seed1_after_view.png`
+    `midi_view.py` + `listen.py` PNG gözlemi (`ölçüldü`, 2026-11-25): `[1] Piano · nota=64 · vel μ=58 σ=33.9`
+    (çift tepeli: 40 hayalet `28–36`, 0 orta, 24 aksan `96–108`); PNG enerji grafiğinde −8 dBFS aksan
+    tepeleri ile −28 dBFS hayalet tepeleri arasında **+19.70 dB** net ayrım ve `t=10.0 s` (5. ölçü)
+    noktasında aksan kayması çıplak gözle doğrulanmıştır.

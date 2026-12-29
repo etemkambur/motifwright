@@ -1,0 +1,77 @@
+# Kural kartı — Faz 2.14 (araştırıldı, reçete + 150 Hz telefon hoparlörü ölçümü + görsel kanıt doğrulandı)
+id: 36
+ad: "Armonik Overton Zenginleştirme (2. ve 3. harmonik / missing fundamental)"
+faz: 2
+cilt: 4
+kategori: miks
+etiketler: [miks, harmonik, kucuk_hoparlor]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: harmonikler, deger: "2. (çift/sıcak oktav) ve 3./4. (tek/küçük hoparlör odak), 90-560 Hz bant-geçiren paralel", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_36_seed1_report.json"}
+  - {ad: kapsam, deger: "YALNIZCA bas/sub için; Piano Bus kesinlikle HARİÇ", guvenilirlik: ölçüldü, kaynak: "RULES/CONFLICTS.md + recipes/out/rule_36_seed1_report.json"}
+  - {ad: telefon_hoparlor_kazanimi, deger: "150 Hz 4. derece HPF sonrası RMS: -68.05 -> -19.23 dBFS (+48.82 dB)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_36_seed1_report.json"}
+onkosul:
+  - "Paralel harmonik kolunda 70-100 Hz 24 dB/okt HPF (temel sub'ı kirletmeden)"
+celisir:
+  - {kural: 21, tip: scope, not: "Piyano bus'ının 4 kHz sertlik hedefi bu kuralla bozulmamalı; yalnızca bas/sub bus'ta"}
+yanlis_olur_ne_zaman:
+  - "Piyano bus'ına uygulanırsa (4 kHz üstü enerji şişip keçe yumuşatma hedefini bozar)"
+  - "Sub'a Kural 19 veya başka bir doygunlukla zaten yoğun harmonik eklenmişse (çift sayım ve çamur)"
+  - "Paralel kolda 80-100 Hz HPF konmazsa (temel sub faz kaymasıyla bozulur)"
+kabul_testi:
+  - {arac: measure, kriter: "Telefon hoparlör benzetimi (HPF 150 Hz) sonrası bas hâlâ algılanır"}
+loop_modu: uygun   # Sabit durumlu doğrusal olmayan harmonik üretici + bant filtresi loop dikişinde faz/tık sorunu üretmez.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut_recete: "python kb/recipes/rule_36.py --seed 1"
+  komut_lint: "python kb/tools/lint_midi.py kb/recipes/out/rule_36_seed1.mid --key 'A minor'"
+  olculen: {phone_150hz_before_dbfs: -68.05, phone_150hz_after_dbfs: -19.23, phone_gain_db: 48.82, low140_side_to_mid_db: -193.15, true_peak_dbtp: -2.85}
+  lint_sonucu: "0 hata, 0 uyarı (4 nota, 2 iz)"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Armonik overton zenginleştirme, büyük subwoofer'larda harika duyulan ancak telefon, el konsolu
+    veya laptop hoparlöründe tamamen kaybolan saf sub-bas hatlarını tüm cihazlarda okunabilir ve
+    güçlü kılar. Sub-basın sesini açıp headroom'u tüketmek yerine, temel frekansın üzerine nazikçe
+    2. (sıcak oktav) ve 3. (odaklı oktav+beşli) harmonikleri paralel bir koldan eklemek, insan
+    beyninin "kayıp temel frekans" (missing fundamental) algısını tetikler. Böylece 150 Hz altını
+    fiziksel olarak çalamayan küçük bir hoparlörde bile dinleyici derin bas melodisini net biçimde
+    takip edebilir.
+  b_teori: |
+    Karmaşık bir tonda temel frekans $f_0$ (ör. A1 = 55 Hz) yüksek geçiren hoparlör tarafından yok
+    edilse dahi, ardışık harmonikler $2f_0$ (110 Hz), $3f_0$ (165 Hz), $4f_0$ (220 Hz) ortak farkı
+    $\Delta f = f_0$ koruduğunda işitme sistemi $f_0$ perdesini **sanal perde (virtual pitch / missing
+    fundamental)** olarak yeniden kurar (teorik, Moore).
+    - Asimetrik kare terimi ($x^2 - \overline{x^2}$) çift harmonikleri ($2f_0$, sıcak),
+    - Simetrik tek terim ($x^3$ / $\tanh(kx)$) tek harmonikleri ($3f_0, 5f_0$, küçük hoparlörde
+      kesici odak) üretir (teorik).
+    Paralel kolda `90–560 Hz` 24 dB/okt bant-geçiren filtre ile sub temel fazı korunur. `recipes/rule_36.py`
+    ölçümünde 150 Hz 4. derece HPF (telefon hoparlörü benzetimi) sonrası saf sub RMS'i `-68.05 dBFS`
+    (duyulamaz) iken, Kural 36 sonrası `-19.23 dBFS` (`+48.82 dB` kazanım, PASS) ve mono kilit
+    `low140_side_to_mid_db = -193.15 dB` ölçülmüştür (`ölçüldü`).
+  c_reaper_recete: |
+    REAPER 7.86 sabit şablon kurulumu (`templates/base_project.RPP`):
+      1. `Sub Bass` izinden paralel bir yardımcı ize (`Bass Harmonics Aux`) post-fader send.
+      2. `Bass Harmonics Aux` FX sırası: `VST3: CHOWTapeModel` (`drywet=100.0`, `drive=0.60`,
+         `sat=0.55`, `width=0.35` — çift+tek harmonik) → `ReaEQ` (90 Hz 24 dB/okt HPF + 550 Hz LPF).
+      3. Yardımcı iz fader'ı ana sub'ın `-10 … -6 dB` altında harmanlanır; %100 mono (Pan=0, Width=0).
+      4. `Piano Bus` kesinlikle bu kuralın kapsamı dışındadır (`RULES/CONFLICTS.md`).
+      5. Referans DSP + 150 Hz telefon benzetimi doğrulama kodu: `recipes/rule_36.py --seed 1`.
+  d_yasak: |
+    - `Piano Bus` üzerine harmonik exciter/doygunluk eklemek (`hf_above_4k_pct ≤ %0.05` hedefini bozar).
+    - Kural 19 ile zaten 120–250 Hz zengin doygun orta-bas gölgesi varken sub'a tekrar ağır harmonik
+      yığmak (çift sayım, 150–300 Hz kutu çamuru).
+    - Paralel harmonik koluna 80–100 Hz HPF koymamak (doymuş sub ile temiz sub arasında faz çakışması).
+  e_kaynaklar: |
+    - https://www.math.ucdavis.edu/~saito/data/auditory/moore_psychoacoustics.pdf · B. C. J. Moore: Kayıp temel frekans (missing fundamental) ve sanal perde algısı · erişim: 2026-11-25 · teorik
+    - https://codwaves.com/learn/bass-small-speakers · Küçük hoparlörlerde bas algısı için paralel HPF + harmonik doygunluk yöntemi · erişim: 2026-11-25 · teorik
+    - https://www.masteringbox.com/learn/what-are-harmonics-in-audio · Çift (2f) vs. tek (3f) harmoniklerin tını ve küçük hoparlör çevirisine etkisi · erişim: 2026-11-25 · teorik
+    - https://www.masteringthemix.com/blogs/learn/how-to-use-saturation · 2. ve 3. derece doygunluk harmoniklerinin bas netliği ve miks çevirisindeki rolü · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar:
+      - `renders/phase2/rule_36/rule_36_seed1_before_view.png` ve `renders/phase2/rule_36/rule_36_seed1_after_view.png`
+      - `renders/phase2/rule_36/rule_36_seed1_midi_view.txt` ve `recipes/out/rule_36_seed1_report.json`
+    Gözlem: `before_view.png`'de yalnızca 100 Hz altında tek ince sarı sub çizgisi görünürken
+    (150 Hz HPF'de `-68.05 dBFS`), `after_view.png`'de 100–550 Hz arasında 2./3./4. harmonik
+    merdiveni (ve Chroma'da A→E, F→C, G→D beşli harmonik izleri) belirginleşmiş, telefon hoparlörü
+    benzetimi `-19.23 dBFS` (`+48.82 dB` kazanım, PASS) ölçülmüştür.

@@ -1,0 +1,69 @@
+# Kural kartı — Faz 1.22 (araştırıldı + reçete yazıldı + çevrimdışı WAV/MIDI doğrulandı)
+id: 12
+ad: "Tersine Çevrilmiş Geçişler (Reverse Swells & Pre-Transient Suction)"
+faz: 1
+cilt: 2
+kategori: doku
+etiketler: [gecis, reverse, reverb]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: sure, deger: "1–2 ölçü (demo: 1 ölçü = 2.50 sn @ 96 BPM)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_12.py --seed 1"}
+  - {ad: rms_egrisi, deger: "monoton yükselen (8 pencerede -58.80 → -16.81 dB)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_12.py --seed 1"}
+  - {ad: hedef_vurus, deger: "grid'e ±5 ms (demo: 0.86 ms)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_12.py --seed 1"}
+onkosul:
+  - "Cilt 6: REAPER 7.86 seçili reverb'ün (ReaVerbate / ValhallaSupermassive) item reverse render yolu"
+celisir: []
+yanlis_olur_ne_zaman:
+  - "Oyun loop dikişinde (kuyruk başa sarılacak, ani kesik dikiş açığa çıkar)"
+  - "Geçiş sonu hedef vuruşa ±5 ms içinde oturmuyorsa ('geç' veya 'erken' çekme hissi)"
+  - "Aynı parçada her 4 ölçüde bir tekrarlanırsa (klişe mekanik efekt yorgunluğu)"
+kabul_testi:
+  - {arac: measure, kriter: "Geçiş bölümü RMS monoton yükselen (8 pencerede sürekli artış)"}
+  - {arac: midi_analiz, kriter: "Geçiş sonu transient hedef grid vuruşuna ±5 ms içinde"}
+loop_modu: dikkat   # Loop gövdesi içindeki bölüm geçişlerinde (A→B veya B→C) güvenlidir; ancak asla loop başlangıç/bitiş dikişine yerleştirilmez.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut: "python recipes/rule_12.py --seed 1 && python tools/lint_midi.py recipes/out/rule_12_seed1.mid --key 'C minor'"
+  deger: "swell_bars=1, swell_rms_8steps_db=[-58.8, -52.62, -46.72, -40.69, -34.7, -28.68, -22.79, -16.81], rms_monotone_rising=True, target_alignment_err_ms=0.86 ms (<= 5.0), lint=0 hata / 0 uyarı"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Bir sonraki bölümün ilk akorunun veya vurucu notasının uzun yankısını tersine çevirip yeni
+    bölümün hemen öncesine yerleştirmek, dinleyiciyi sessizlikten çekip hedef vuruşa fırlatan
+    organik bir emme (pre-transient suction) etkisi doğurur. Yeni bir riser synth veya gürültü
+    eklemeden mevcut armonik malzemeyle bölüm sınırını hem yumuşatır hem gerilimi zirveye taşır.
+  b_teori: |
+    Doğal yankı üssel olarak sönen ($e^{-\alpha t}$) bir zarftır; zaman ekseninde tersine
+    çevrildiğinde ($e^{-\alpha(T-t)}$) sıfırdan hedef ana doğru üstel ve **monoton yükselen** bir
+    enerji eğrisine dönüşür (`teorik` — ReverseAudioApp; Splice; LowEndCandy; iZotope). Ters kuyruk
+    hedef akorun kendi armonik içeriğini (demo: `Abmaj7` 207.65 / 261.63 / 311.13 / 392.00 Hz)
+    taşıdığı için armonik çatışma çıkarmaz. `recipes/rule_12.py` çevrimdışı ölçümünde 1 ölçülük
+    (2.50 sn) ters kuyruk 8 eşit pencerede `-58.80 → -16.81 dB` monoton yükselmiş ve tepe noktası
+    hedef downbeat'e **0.86 ms** (`≤ 5.0 ms`) hata ile oturmuştur (`ölçüldü`).
+  c_reaper_recete: |
+    REAPER 7.86 + `base_project.RPP` yönlendirmesi (4 adım):
+      1. Hedef bölümün ilk notasını/akorunu kopyalayıp yeni bir `FX Reverse` izine koy (`Item: Reverse items as new take`).
+      2. Üzerine %100 Wet uzun reverb (`ReaVerbate` Room Size ≥ 0.85, Damp 0.3 veya `ValhallaSupermassive`)
+         ekleyip 1–2 ölçülük kuyrukla `Apply track/take FX to items as new take` ile render al.
+      3. Oluşan ses parçasını tekrar ters çevir (`Reverse`) ve başlangıca 20 ms yumuşak fade-in,
+         keskin bitişe 2–5 ms tık-önleyici fade-out uygula.
+      4. Keskin bitiş kenarını hedef bölümün 1. vuruşuna **±5 ms** hassasiyetle (grid snap) yasla;
+         `FX` veya `Return: Reverb B` bus'ında 200 Hz HPF uygulayarak alt çamuru temizle.
+      - Python reçetesi: `recipes/rule_12.py --seed 1`.
+  d_yasak: |
+    - Ters kuyruğu hedef vuruştan 20–100 ms önce veya sonra bırakmak (ritmik olarak "sürüklenen"
+      veya kopuk geçiş üretir).
+    - Farklı bir tonaliteden/akordan alınmış rastgele ters sample'ı hedef akorun üstüne bindirmek
+      (çarpışan harmonik kuyruk).
+    - 200 Hz altını temizlemeden uzun ters reverb bindirmek (düşük frekanslı sis patlaması).
+  e_kaynaklar: |
+    - https://reverseaudioapp.com/blog/reverse-reverb · Hedef sesi ters çevir → uzun reverb render → tekrar ters çevir 3 adımlı emme tekniği · erişim: 2026-11-25 · teorik
+    - https://splice.com/blog/what-is-reverse-reverb · Ters yankı kuyruğunun hedef vuruşa hizalanması ve geçiş/kanca beklentisi kurulumu · erişim: 2026-11-25 · teorik
+    - https://lowendcandy.com/blog/what-is-reverse-reverb · Reverse reverb (sürekli yükselme) vs reverse delay (ayrık yankı) ayrımı ve miks kontrolü · erişim: 2026-11-25 · teorik
+    - https://izotope.com/community/blog/6-creative-reverb-techniques-in-music-production · Yaratıcı reverb geçişleri, pre-transient hizalama ve frekans temizliği · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar: `recipes/out/rule_12_seed1.mid` · `recipes/out/rule_12_seed1.wav` · `recipes/out/rule_12_seed1_midi_view.txt`
+    Gözlem: `midi_view.py` Ölçü 1'de sakin `Cm` (`Piano` + `Sub Bass`), Ölçü 2'de yalnızca `FX Reverse`
+    (CC11 0→127 kuadratik yükselme), Ölçü 3–4'te tam hedef `Abmaj7 → Fm` girişini göstermiştir.
+    WAV ölçümünde RMS 8 pencerede `-58.80 → -16.81 dB` monoton yükselmiş, hedef hizalama hatası
+    **0.86 ms** (`≤ 5.0 ms`) ölçülmüş ve `lint_midi` 0 hata / 0 uyarı vermiştir.

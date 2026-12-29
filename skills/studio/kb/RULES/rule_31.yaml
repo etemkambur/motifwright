@@ -1,0 +1,71 @@
+# Kural kartı — Faz 3.4 (araştırıldı + recipes/rule_31.py + REAPER TEMPOENVEX doğrulandı)
+id: 31
+ad: "Tempo Haritası İvme Eğrileri (Accelerando & Ritardando köprüleri)"
+faz: 3
+cilt: 5
+kategori: performans
+etiketler: [performans, tempo, rubato]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: egri, deger: "S-eğrisi s(u)=3u^2-2u^3 (başta ve sonda pürüzsüz ivme)", guvenilirlik: teorik}
+  - {ad: sure, deger: "2-8 ölçü köprü (demo: 4 ölçü accelerando 84->108 BPM, 4 ölçü ritardando 108->76 BPM)", guvenilirlik: ölçüldü}
+  - {ad: adim_cozunurlugu, deger: "Her 1/4 vuruşta 1 SMF FF 51 03 olayı (monoton)", guvenilirlik: ölçüldü}
+onkosul:
+  - "REAPER tempo map yazım reçetesi (Cilt 5 §3.2, ölçüldü)"
+celisir:
+  - {kural: 8, tip: soft, not: "8 ile aynı bölümde algılanan/gerçek tempo karışır"}
+yanlis_olur_ne_zaman:
+  - "Loop export gövdesinde (tempo sabit olmalı; director.py LOOP_UNSAFE)"
+  - "Kural 8 (Yarı Hız Kırılması) ile aynı bölümde"
+  - "Doğrusal keskin basamak sıçramalarıyla (mekanik hız değişimi hissi)"
+kabul_testi:
+  - {arac: midi_analiz, kriter: "Tempo olayları her köprüde monoton, adım adım artış/azalış; lint_midi 0 hata"}
+loop_modu: uygun_degil   # Oyun içi loop gövdesinde tempo sabit olmak zorundadır; yalnızca lineer/albüm sürümde (kapsam: lineer) kullanılır
+test_sonucu: "2026-11-25 · python recipes/rule_31.py --seed 1 · 35 SMF tempo olayı, monoton accel 84.0->108.0 BPM, monoton rit 108.0->76.0 BPM, RPP TEMPOENVEX yazıldı, lint_midi 0 hata/0 uyarı · PASS (ölçüldü)"
+bolumler:
+  a_etki: |
+    Bütün parça boyunca tek bir sabit BPM'de çalan müzik, bilgisayar metronomuyla kilitli bir
+    makine duygusu verir. Bölümler arası köprülerde 2–8 ölçülük pürüzsüz bir accelerando
+    dinleyiciyi doruğa doğru fiziksel bir ivmeyle çekerken, kapanış veya sakin bölüme geçişte
+    uygulanan S-eğrisi ritardando zamanın yerçekimiyle yavaşlayıp yerleşmesi hissini yaratır.
+    İnsan performansında hız değişimi yalnızca duygusal yoğunluğu değil, müzikal formun bölüm
+    sınırlarını da bilinçaltında netleştirir.
+  b_teori: |
+    Ampirik tempo eğrisi araştırmaları insan hızlanmalarının/yavaşlamalarının doğrusal olmadığını
+    gösterir (`teorik` — Friberg & Sundberg 1999 KTH; Berndt 2009 OVGU; UvA MMM-2003):
+    - **Güç Yasası & S-Eğrisi:** Koşan bir bedenin duruş kinematiğinde hız hedefe yaklaştıkça
+      eğrisel olarak yavaşlar (`teorik`). Köprü geçişlerinde başlangıç ve bitişte türevi sıfır olan
+      Hermite S-eğrisi sarsıntısız ivme sağlar (`teorik`):
+      $$B(u) = B_0 + (B_1 - B_0)\,(3u^2 - 2u^3), \quad u \in [0, 1]$$
+    - **İç vs. Final Eğriliği:** Parça içi yavaşlamalar daha esnek (`SD ≈ %17`), final kapanış
+      yavaşlamaları daha kararlı ve belirgin eğrilidir (`SD ≈ %14`, `teorik` — Berndt 2009).
+    - **Bağlam ve Cümle Kemeri:** Tekrarlı konser performanslarında tempo kemerleri ile yapısal
+      sınırlar yüksek tutarlılıkla örtüşür (`teorik` — PMC5047881).
+  c_reaper_recete: |
+    - **REAPER 7.86 API:** `SetTempoTimeSigMarker(proj, -1, timepos, measurepos, beatpos, bpm, num, den, lineartempo)`
+      veya proje dosyasında `<TEMPOENVEX>` bloğu (`PT <sec> <bpm> 0`, `TIMEBASE 1 1 0` — Beats modu
+      zorunlu; ses öğeleri için `Beats (auto-stretch at tempo changes)`).
+    - **SMF (MIDI) tarafı:** `tools/midiio.py` Track 0 içinde `tempo_changes=[(tick, bpm), ...]`
+      listesini `FF 51 03` meta olayları olarak yazar (`ölçüldü`).
+    - **Çalışan reçete:** `recipes/rule_31.py --seed 1` — 16 ölçülük C minör demo: ölçü 1–4 sabit
+      84 BPM, ölçü 5–8 S-eğrisi accelerando `84 → 108 BPM`, ölçü 9–12 sabit 108 BPM, ölçü 13–16
+      S-eğrisi ritardando `108 → 76 BPM`. Çıktılar: `recipes/out/rule_31_seed1.mid` ve
+      `recipes/out/rule_31_seed1.RPP`.
+  d_yasak: |
+    - **Oyun içi loop gövdesinde kullanım:** Tempo değişen bir loop başa sarıldığında ani ritmik
+      kırılma üretir (`director.py LOOP_UNSAFE = {22, 31, 40}` ile HATA verir, `ölçüldü`).
+    - **Kural 8 (Yarı Hız Kırılması) ile aynı bölümde:** Gerçek BPM düşerken aynı anda vuruş
+      algısını yarıya indirmek dinleyicinin nabzını tamamen koparır.
+    - **Tek adımda keskin BPM sıçraması (ör. 84 → 112 tek noktada):** Doğal ivme yerine yapıştırma
+      hatası gibi duyulur.
+  e_kaynaklar: |
+    - https://continuum-hypothesis.com/music/kth.pdf · KTH müzik performansı kural sistemi ve Friberg & Sundberg (1999) final ritardando kinematik modeli · erişim: 2026-11-25 · teorik
+    - http://vc.cs.ovgu.de/assets/publications/2009/Berndt_2009_Mostly.pdf · İç ve final ritardando eğrilik/standart sapma (%17 vs %14) ve ifadeli zamanlama · erişim: 2026-11-25 · teorik
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC5047881 · Tekrarlı performanslarda tempo kemerlerinin yapısal sınırlarla örtüşmesi · erişim: 2026-11-25 · teorik
+    - https://www.reaper.fm/sdk/reascript/reascripthelp.html · REAPER `SetTempoTimeSigMarker` API imzası ve `lineartempo` bayrağı · erişim: 2026-11-25 · teorik
+    - https://www.soundonsound.com/techniques/tempo-mapping · REAPER tempo haritalama ve Beats timebase disiplini · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    MIDI: `recipes/out/rule_31_seed1.mid` · RPP: `recipes/out/rule_31_seed1.RPP` · Görünüm: `recipes/out/rule_31_seed1_midi_view.txt`
+    `midi_view.py` gözlemi (`ölçüldü`, 2026-11-25): `TEMPO: @0: 84.0 BPM, @7680: 84.0 BPM, @8160: 84.3 BPM,
+    @8640: 85.0 BPM, @9120: 86.2 BPM, @9600: 87.7 BPM, @10080: 89.6 BPM, @10560: 91.6 BPM …` — toplam
+    35 tempo olayıyla iki köprüde de kesintisiz monoton S-eğrisi doğrulandı; `lint_midi.py` 0 hata, 0 uyarı.

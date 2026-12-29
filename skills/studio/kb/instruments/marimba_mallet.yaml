@@ -1,0 +1,63 @@
+# Enstrüman kartı — Faz 1.5 (araştırıldı + Faz 0 lab verisi + demo MIDI doğrulandı)
+id: marimba_mallet
+ad: "Marimba / Vibrafon / Çelesta (Mallet Ailesi)"
+aile: "vurmalı melodik"
+faz: 1
+anahtar_kelimeler: ["marimba", "vibra", "celesta", "glock"]   # MIDI iz adında geçecek sözcükler (lint_midi eşlemesi)
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+aralik_pratik: [45, 96]   # 4.3 oktav standart konser marimba A2 (45) - C7 (96); 5 oktav model C2 (36) - C7 (96) (teorik)
+aralik_guvenilirlik: teorik
+arastirma_odagi: "çekiç sertliği, sönüm, tremolo"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    Gül ağacı (rosewood) veya padauk ahşap çubukların altındaki rezonatör borularla güçlendirildiği,
+    transpoze etmeyen kesin perdeli idiyofondur (teorik). Yaygın 4.3 oktav konser modeli A2–C7
+    (MIDI 45–96), büyük 5 oktav modeli C2–C7 (MIDI 36–96) aralığındadır (teorik). 2 veya 4 tokmak
+    (mallet) ile çalınır; 4 tokmakla aynı anda en fazla 4 nota (el başına 2 nota, el açıklığı pratikte
+    ≤ 10'lu / ~15 yarım ses) çalınabilir (teorik). Kardeş mallet çalgıları: Vibrafon F3–F6 (MIDI 53–89,
+    sustain pedallı metal çubuk), Çelesta C4–C8 (MIDI 60–108, yazılanın 1 oktav üstü), Glockenspiel
+    G5–C8 (MIDI 79–108, yazılanın 2 oktav üstü, teorik).
+  b_register_renkleri: |
+    - Alt kayıt (C2–C4, MIDI 36–60): Geniş ve uzun çubuklar; çok sıcak, koyu, ahşap-org benzeri dolgun
+      rezonans; yalnızca yumuşak iplikli (yarn) tokmakla çalınır, sert tokmak çubuğu kırar (teorik).
+    - Orta kayıt (C4–C6, MIDI 60–84): Net atak + sıcak ahşap halo; ritmik ostinato, poliritim ve
+      bölüm içi hareketlilik için en okunaklı bölge (teorik).
+    - Üst kayıt (C6–C7, MIDI 84–96): Kısa sönümlü, keskin ve ksilofona yaklaşan parlak vurmalı tını;
+      daha sert iplik veya kauçuk tokmakla keskin aksanlar verir (teorik).
+  c_artikulasyon_ve_nefes: |
+    Marimbada fiziksel sustain pedalı yoktur; uzun notalar ancak hızlı tekil/bağımsız **tremolo (roll)**
+    ile sürdürülür (teorik). Tokmak sertliği (yumuşak yün → orta iplik → sert kauçuk) tını parlaklığını
+    ve geçici atak sertliğini doğrudan belirler; metal/plastik tokmak yasaktır (teorik). Vibrafonda
+    motorlu vibrato + sustain pedalı (CC64) mevcuttur. Nefes sınırı yoktur, ancak çok hızlı geniş
+    sıçramalarda 4 tokmak koordinasyonu ve çubuk mesafesi dikkate alınmalıdır.
+  d_aranjedeki_roller: |
+    - Hipnotik ritmik ostinato (Kural 1), senkoplu/tresillo groove (Kural 6), poliritmik katman (Kural 23),
+      organik-sentetik doku çarpıştırma (Kural 21), geçici atak kontrastı (Kural 35).
+    - Yaylı ve pad dokularının altından keskin ama sıcak (200 Hz–2 kHz arası) ritmik nabız geçirir;
+      yüksek frekans sertliği (4 kHz+) üretmeden ritmik netlik sağlar (`sezgisel`).
+  e_banka_ve_lab: |
+    - Birincil Marimba: `C:\SoundBanks\SSO\sso-master\Sonatina Symphonic Orchestra\Percussion\Marimba Hits.sfz`
+      (183 bölge, tuş [36, 96], 1 katman, `ampeg_attack=0.03 s`, 0 eksik örnek, ölçüldü)
+      ve sürekli tremolo için `Marimba Rolls.sfz` (40 bölge, [36, 96], `ampeg_attack=0.05 s`).
+      Lab ölçümü (`lab/velocity_table.json`, `sso_marimba_hits`, C4): dinamik aralık **39.12 dB**,
+      velocity monoton artıyor (`True`), medyan onset **1.46 ms** (min 1.38 ms, maks 12.22 ms @ v48;
+      Kural 30 telafi = **0 ms**, ölçüldü).
+    - Alternatifler: `VSCO-2-CE\Marimba.sfz` (10 bölge, [41, 96]), `VPO3\Percussion\vibraphone-open.sfz`
+      ([40, 89]), `vibraphone-auto-damp.sfz` ([53, 89]), `VPO3\Keys\celesta.sfz` ([60, 108]),
+      `VPO3\Percussion\glockenspiel.sfz` ([77, 108]) (0 eksik örnek, ölçüldü).
+  f_yazim_hatalari: |
+    - 4'ten fazla eşzamanlı nota yazmak (marimba 4 tokmakla çalınır, teorik).
+    - Tek vuruşluk `Marimba Hits` yamasıyla 2 ölçülük uzun legato pad yazmaya çalışmak (ahşap çubuk hızlı
+      söner; uzun ses için `Marimba Rolls.sfz` veya tekrarlı 1/16 roll gerekir, teorik/ölçüldü).
+    - MIDI 45 altında yoğun yakın aralıklar yazmak (alt rezonatör çamurlaşması + 4.3 oktav enstrüman dışı, teorik).
+  g_kaynaklar: |
+    - https://modwheel.net/guides/orchestral-instrument-ranges · Marimba (4.3 oktav A2–C7 / 5 oktav C2–C7), çelesta ve glockenspiel aralıkları · erişim: 2026-11-25 · teorik
+    - https://www.vsl.info/en/academy/percussion/marimba · Gül ağacı çubuk akustiği, boyut-perde yasası ve tokmak sertliği uyarısı · erişim: 2026-11-25 · teorik
+    - https://www.thomannmusic.com/onlineexpert_page_orchestral_percussion_marimba.html · İplik/kauçuk tokmak sertliğinin tını/rezonansa etkisi ve metal/plastik tokmak yasağı · erişim: 2026-11-25 · teorik
+    - https://www.ktpercussion.com/articles/malletinstruments.html · 2 ve 4 tokmaklı çalım ve 4–5 oktav aralık standardı · erişim: 2026-11-25 · teorik
+  h_gorsel_kanit: |
+    Demo MIDI: `recipes/out/instruments/marimba_mallet_demo.mid` · Görünüm: `recipes/out/instruments/marimba_mallet_demo_midi_view.txt`
+    Lint (`--key "C minor"`): 0 hata, 0 uyarı (ölçüldü, 2026-11-25).
+    `midi_view.py` gözlemi: `[1] Marimba · nota=23 · aralık C3-D5 · vel μ=81 σ=6.1 · maks.eşzamanlı=1` —
+    3+3+2 eklemeli (tresillo) ritmik gruplama, her 3'lü başında +10 velocity aksanı ile orta-alt sıcak
+    gül ağacı kaydında (C3–D5) net ostinato nabzı üretmiştir.

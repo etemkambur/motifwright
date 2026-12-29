@@ -1,0 +1,53 @@
+# Enstrüman kartı — v4 Part 1 (diskten tarandı + REAPER 7.86 lab ölçümleri doğrulandı)
+id: bas_gitar_parmak
+ad: "Parmak Bas Gitarı (Fingered Electric / Warm Bass)"
+aile: "tel çalgı"
+faz: 4
+anahtar_kelimeler: ["finger bass", "electric bass", "parmak bas", "ample bass", "big little bass", "bass guitar"]
+durum: test_edildi
+aralik_pratik: [28, 67]
+aralik_guvenilirlik: ölçüldü
+arastirma_odagi: "yuvarlak parmak atağı, mono bas temizliği, sub-bas uyumu ve oktav dönüşüm farkı"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    4 telli (E1–A1–D2–G2) parmakla çalınan bas gitar ailesi; standart konser aralığı E1 (MIDI 28,
+    ~41.2 Hz) ile G4 (MIDI 67) arasıdır (teorik). Tek sesli (monofonik) çalım esastır; aynı anda
+    çift bas notası alt frekansta faz/çamurlaşma yaratır (teorik).
+    **Kritik banka oktav farkı (`ölçüldü`):** `Big_Little_Bass` MIDI 40'ta **41.0 Hz (E1)** tınlarken
+    (yazılı bas gitar notasyonu: 1 oktav pes tınlar), `FingerBass_YR` MIDI 40'ta **82.0 Hz (E2)**
+    tınlar (konser perdesi, aralık [26, 45])!
+  b_register_renkleri: |
+    - Derin bas (41–82 Hz): Sıcak, yuvarlak temel taşıyıcı; Master K38 (180 Hz Side HPF) ile merkezde
+      sıkı mono oturur (ölçüldü/teorik).
+    - Orta bas (82–200 Hz): Melodik parmak bas yürüyüşü ve armonik bağlantı bölgesi (teorik).
+    - Üst bas (200–400 Hz): Sıcak ahşap/tel parmak dokusu; 350–450 Hz çamur birikimine dikkat (teorik).
+  c_artikulasyon_ve_nefes: |
+    Yumuşak parmak çekimi (fingerstyle) ve nota sonlarında temiz susturma (nefes boşluğu) bas hattına
+    organik salınım (groove) kazandırır (teorik). `Big_Little_Bass` soft varyantı tam monoton (36.16 dB),
+    normal pluck varyantı ise v64'te katman düşüşü gösterir (`monoton=False`, ölçüldü).
+  d_aranjedeki_roller: |
+    - Bass_Rhythm otobüsünde organik parmak bas omurgası; akustik gitar, keçe piyano ve fırça davulla
+      doğal uyum.
+  e_banka_ve_lab: |
+    - **Big_Little_Bass (birincil sıcak parmak bas — önerilen):**
+      `C:\SoundBanks\Big_Little_Bass\Programs\02-big_little_soft_pluck.sfz`
+      (1144 bölge, tuş [35, 78], 0 eksik örnek, ölçüldü).
+      Lab ölçümü (`lab/velocity_table_v4.json`, MIDI 40 → f0=41.0 Hz E1): dinamik aralık **36.16 dB**,
+      monoton `True`, medyan onset **4.17 ms** (K30 = 0 ms, ölçüldü). CC1/CC11 tepkisiz (~-0.4 dB round-robin, ölçüldü).
+    - **Big_Little_Bass (daha belirgin pluck):** `01-big_little_pluck.sfz` (2288 bölge, [35, 78], 0 eksik örnek).
+      Lab ölçümü: aralık **14.62 dB**, monoton `False` (v64 katman geçiş düşüşü), onset **3.79 ms** (ölçüldü).
+    - **FingerBass_YR (konser perdeli yalın bas):** `C:\SoundBanks\FingerBass_YR\FingerBassYR 20190930.sfz`
+      (12 bölge, tuş [26, 45], 1 katman, 0 eksik örnek, ölçüldü).
+      Lab ölçümü (MIDI 40 → f0=82.0 Hz E2): dinamik aralık **35.99 dB**, monoton `True`, onset **8.44 ms** (ölçüldü).
+    - **VST3 alternatifi:** `Ample Bass P` (`ABP.vst3`, 175 gerçek DSP parametresi tarandı — `lab/vst3_params_v4.json`;
+      `.RfxChain` doğrulama notu `templates/fxchains/` içinde kayıtlıdır).
+  f_yazim_hatalari: |
+    - `Big_Little_Bass` (1 oktav pes tınlar) ile `FingerBass_YR` (konser perdesi) oktav farkını karıştırıp
+      bası 1 oktav yanlış yere yazmak (ölçüldü).
+    - Bas izinde aynı anda 2+ nota üst üste bindirmek (faz çakışması, teorik).
+  g_kaynaklar: |
+    - kb/lab\sfz_v4_new.json · Diskten SFZ taraması · 2026-11-28 · ölçüldü
+    - kb/lab\velocity_table_v4.json · REAPER 7.86 + Sforzando ölçümü · 2026-11-28 · ölçüldü
+    - kb/lab\cc_response_v4.json · CC1/CC11 yanıt ölçümü · 2026-11-28 · ölçüldü
+  h_gorsel_kanit: |
+    v4 Part 1 lab ölçümü tamamlandı (0 eksik örnek, E1=41.0 Hz ve E2=82.0 Hz oktav farkı FFT ile doğrulandı).

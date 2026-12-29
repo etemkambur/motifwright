@@ -1,0 +1,119 @@
+# Stil profili v4 (Kanonik) — Cozy Organic v4: Organik Botanik-Kozmik Cozy
+# Sıfır taklit: sanatçı/grup/dış parça/başka oyun adı YOK; yalnızca ölçülebilir akustik/DSP, lab ve teori parametreleri.
+ad: cozy_organic_v4
+surum: 4
+ozet: "yakın mikrofonlu keçe/duvar piyanosu, naylon/çelik/caz gitarları, ukulele, handpan, konser arpı, marimba, celesta, nefesli tahta üflemeliler, sıcak oda yaylıları ve seçili kozmik anlarda şefkatli synth/uzay katmanlarının modern sıcak armonide nefes alarak buluştuğu Organik Botanik-Kozmik Cozy dili"
+turetildigi_kartlar: []
+baseline_kaynagi: "v4 Grup 1 (t01-t03) insan onayı sonrası kalibrasyon; Part 1 lab ölçümleri (velocity_table_v4.json, cc_response_v4.json, vst3_params_v4.json) esas alınır"
+
+tempo_bpm: {min: 56, max: 112, guvenilirlik: sezgisel}
+olcu_tercihi: ["4/4", "3/4", "6/8"]   # Parça dizisinin tamamı 4/4'e sıkışmasın
+tonalite_tercihi: [major, natural_minor, lydian, dorian]   # Dorian artık SERBEST (modern sıcak armoni ile)
+armonik_sozluk: [maj7, maj9, add9, sus2, sus4, m9, m7, "maj7#11", dorian_warm, chromatic_mediant, "IV->iv->I", "bVI->bVII->I"]
+armonik_kota:
+  ayni_acilim_album_maks_parca: 3
+ritim_yogunlugu: {onset_per_bar_min: 1, onset_per_bar_max: 16, guvenilirlik: sezgisel}
+
+serbest_enstrumanlar_v4:
+  - "Klavye: Mikor_Piano_Felt.sfz (aktif; .nki pasif), Osiris_Piano (02-warm), Upright_Piano_KW, Rhodes_jRhodes3d, VPO3 celesta, DecentSampler keçe piyanolar (.RfxChain)"
+  - "Telli / Çekmeli: Spanish_Classical_Guitar, FSS_SteelStringGuitar (veya Ample Guitar M .RfxChain), Electric_Guitar_Jazz_FSBS, Ukulele_SFZ, SSO Concert Harp, VPO3 harp-sustain"
+  - "Vurmalı / Organik Ritim: SSO Marimba Hits & Rolls, VPO3 vibraphone, Glass_SFZ, ds_handpan (.RfxChain), Swirly_Drums (fırça trampet, yumuşak tom, djembe/bongo, hafif shaker/stir)"
+  - "Bas: Big_Little_Bass (02-big_little_soft_pluck), FingerBass_YR (veya Ample Bass P .RfxChain), AnalogBass_Warm, SubBass_Warm (seçili parçalarda)"
+  - "Üflemeli & Oda Yaylıları: VPO3 flute, alto-flute, clarinet, bass-clarinet, oboe, Ocarina_SFZ, VPO3 1st/2nd-violin-SEC, viola, cello, yumuşak pizzicato, french-horn, kısık choir-FEMALE / choir-MIXED"
+  - "Seçili Synth/Uzay: Vital, Surge XT (sadece ilgili parçalarda)"
+
+pad_ve_subbass_tekeli_yasagi:
+  synth_pad_kapali_parcalar: ["t02", "t06", "t07", "t10"]       # En az 4 parçada synth pad TAMAMEN KAPALI
+  subbass_kapali_parcalar: ["t02", "t04", "t10"]                # En az 3 parçada SubBass_Warm TAMAMEN KAPALI
+  pad_duvari_tavan_orani: 0.85                                  # Atmosphere_Pad > %85 kesintisiz aktiflik WARN (FM#17)
+  basrol_aktiflik_tavan_orani: 0.62                             # Tek başrol enstrümanı > %62–65 süre kesintisiz dönemez (FM#17)
+
+parca_bazli_velocity_ve_tavan:
+  sakin_kirilgan:
+    parcalar: ["t01", "t02", "t03", "t10"]
+    tuslu_velocity_tavani: [75, 80]
+    melodi_ust_sinir_midi: 79       # G5
+    guvenilirlik: sezgisel
+  isiltili:
+    parcalar: ["t04", "t06", "t07", "t11"]
+    tuslu_velocity_tavani: [82, 88]
+    melodi_ust_sinir_midi: 84       # C6
+    guvenilirlik: sezgisel
+  doruk:
+    parcalar: ["t08", "t09", "t12"]
+    tuslu_velocity_tavani: [92, 100]  # Mikor_Piano_Felt Forte katmanı (70-88 crossfade üstü) doğal açılır
+    melodi_ust_sinir_midi: 84       # C6
+    guvenilirlik: sezgisel
+
+part1_lab_kurallari:
+  vpo3_perf_cc: "Tüm VPO3 *-PERF.sfz yaylı/üflemeli/koro yamalarında ifade eğrisi CC1 ile yazılır (+22.97..+33.76 dB, ölçüldü); CC11 etkisizdir"
+  mikor_piano_cc: "Mikor_Piano_Felt.sfz üzerinde CC11 (+6.00 dB, ölçüldü) ve CC64 sustain pedalı kullanılır; yumuşak/forte katman onset farkı (6.3 ms vs 19.2 ms, ölçüldü) gözetilir"
+  bas_oktav_kilidi: "big_little_bass_soft MIDI 40'ta 41.0 Hz (E1, 1 oktav pes) tınlar; finger_bass_yr MIDI 40'ta 82.0 Hz (E2, konser perdesi) tınlar (ölçüldü)"
+  osiris_katman_korumasi: "osiris_piano_warm v64 geçişinde -3.1 dB basamak düşüşü gösterir (monoton=False, ölçüldü); ince kreşendolar hacim zarfıyla desteklenir"
+  swirly_stir_korumasi: "swirly_drums snare stir (MIDI 60) v127 tepe -39.3 dBFS'tir (ölçüldü); tek başına ana ritim yapılmaz, destekleyici doku olarak kullanılır"
+  vpo3_atak_telafisi_ms:
+    vpo3_2nd_violin_sec_sustain: -210   # ölçüldü medyan 212.56 ms
+    vpo3_1st_violin_sec_sustain: -125   # ölçüldü medyan 127.96 ms
+    vpo3_bass_clarinet_sustain: -90     # ölçüldü medyan 88.50 ms
+    vpo3_choir_mixed_sustain: -85       # ölçüldü medyan 87.48 ms
+    vpo3_alto_flute_sustain: -80        # ölçüldü medyan 80.52 ms
+    vpo3_choir_female_sustain: -75      # ölçüldü medyan 77.62 ms
+    sso_marimba_rolls: -55              # ölçüldü medyan 57.22 ms
+    osiris_piano_warm: -30              # ölçüldü medyan 30.93 ms
+    spanish_classical_guitar: -20       # ölçüldü medyan 21.66 ms
+    mikor_piano_felt: -15               # ölçüldü medyan 19.16 ms
+    ocarina_sfz: -15                    # ölçüldü medyan 17.10 ms
+    vpo3_cello_sec_pizzicato: -15       # ölçüldü medyan 15.22 ms
+    vpo3_celesta: -10                   # ölçüldü medyan 11.57 ms
+
+miks_ve_efekt_standardi:
+  sablon_rpp: "templates/base_project_v4.RPP"
+  stem_otobusleri_headroom_db: -9.0
+  stem_otobusleri: ["Atmosphere_Pad", "Bass_Rhythm", "Pluck_Keys", "Lead_Ensemble"]
+  reverb_mimarisi:
+    organic_room: "DragonflyRoomReverb (Dry=0%, Predelay=10ms, Decay=0.75s, 220 Hz HPF)"
+    warm_hall: "DragonflyHallReverb (Dry=0%, Predelay=35ms K37, Decay=2.20s, 240 Hz HPF + K39 ReaComp ch3-4 ducking)"
+    cosmic_space: "ValhallaSupermassive (Mix=100%, yalnızca t01 & t12)"
+    reaverbate_yasak: true
+  otobus_tonu:
+    pluck_keys: "68 Hz HPF + TDR Nova 3.2 kHz dinamik yumuşatma (Gain=0 dB); sabit 3.6 kHz kesimi ve CHOWTapeModel YOK"
+    lead_ensemble: "72 Hz HPF + TDR Nova 3.4 kHz dinamik yumuşatma (Gain=0 dB); sabit 3.6 kHz kesimi ve CHOWTapeModel YOK"
+  master_zinciri: "K38 (KanakaMSEncoder1 -> ReaEQ Side 2x180 Hz 24 dB/okt -> KanakaMS5) -> ReaEQ 26 Hz HPF -> hafif temiz CHOWTapeModel (yalnızca Master, hiss/deg/chew=0) -> TDR Kotelnikov (şeffaf glue) -> ReaLimit (-1.0 dBTP True Peak)"
+  imza_efektleri_gokyuzu_dostu:
+    Emergence: "granüler parıltı (%10-15 wet) — yalnızca t01, t04, t12 kilit anlarında"
+    Deelay: "çok hafif ters/difüzyon yankı — yalnızca t03, t10 kilit anlarında"
+    ChowMatrix: "su/damla dallanması — yalnızca t04, t05 kilit anlarında"
+    kural: "Her parçaya boca edilmez; yalnızca tanımlı kilit anlarda kullanılır"
+
+tercih_edilen_kurallar: [9, 10, 19, 20, 22, 24, 25, 26, 28, 30, 32, 37, 38, 39, 40]
+kacinilacak_kurallar: [1, 2, 7, 8, 33]
+
+kural_ozel_uyarlamalar:
+  K40_v3:
+    ad: "K40-v3 (Çekirdek Motif + Armonik Sentez)"
+    leitmotif_yasak: false
+    cekirdek_motif_dosyasi: "motifs/core_lydian.json"
+    donum_noktalari: ["t01", "t04", "t08", "t10", "t12"]
+    dairesel_bag: "t12 final akoru t01 açılışı (Eb Lydian) ile ortak sesli dairesel geçiş kurar"
+    kapsam: "lineer"
+
+miks_hedefleri:
+  hedef_profil_varsayilan: "v4_cozy_organic"
+  hedef_profil_kuru_samimi: "v4_intimate_dry"   # t02, t04, t10 için
+  true_peak_dbtp_max: -1.0
+  low140_side_to_mid_db_max: -20.0
+  mono_fold_loss_db_min: -1.5
+  mid_track_silence_v4_threshold_db: -68.0
+  mid_track_silence_v4_min_s: 3.0
+  noise_floor_hf_flatness_requires_air_gt_pct: 0.15
+
+calim_ve_armoni_yasaklari:
+  - "sanatçı, grup, dış parça veya başka oyun adı kullanımı (Sıfır Taklit)"
+  - "boş 5'li (power chord / drone) geleneksel han/orta çağ armonisi"
+  - "hızlı 16'lık halk/jig süslemeleri ve kuru mekanik staccato ritimler"
+  - "sert rock/EDM/lo-fi hip-hop kick-snare davulları"
+  - "sert brass (trompet, trombon), korku filmi yaylı tremolosu/gıcırtısı"
+  - "doğa/ortam SFX (yağmur, rüzgâr, su, kuş) ve yapay vinyl/hiss/noise"
+  - "ReaVerbate ve otobüslerde çoklu CHOWTapeModel kullanımı"
+  - "üflemeli ve arpları modern sıcak armoni (Maj7/Maj9/add9/sus2/sus4/m9/maj7#11/Dorian) dışında kuru/geleneksel çalmak"
+guvenilirlik: sezgisel

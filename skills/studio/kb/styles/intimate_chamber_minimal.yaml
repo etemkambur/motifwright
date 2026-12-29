@@ -1,0 +1,29 @@
+# Yeni stil profili 2 — Faz 3.9: sıcak, seyrek, yakın-mikrofonlu oda müziği ve kırılgan minimalizm.
+ad: intimate_chamber_minimal
+ozet: "seyrek akustik oda dokusu, nefesli kırılgan melodi, geniş negatif alan ve şeffaf doğal dinamik"
+turetildigi_kartlar:
+  - "renders/own/t01/own_reaper_t01_card.json"
+  - "renders/own/t02/own_reaper_t02_card.json"
+  - "renders/own/t09/own_reaper_t09_card.json"
+tempo_bpm: {min: 56, max: 100, guvenilirlik: ölçüldü}
+tonalite_tercihi: [dorian, minor, major, lydian]
+armonik_sozluk: [m, maj7, m7, sus2, add9, m9]
+ritim_yogunlugu: {onset_per_bar_min: 2, onset_per_bar_max: 14, guvenilirlik: sezgisel}
+tipik_kadro:
+  - "melodi: solo piyano, solo çello, solo keman veya solo flüt/obua"
+  - "armoni: viyola/çello yaylı dörtlüsü, arp veya yumuşak koro"
+  - "bas: akustik çello veya yumuşak kontrbas (ağır sentetik sub yok)"
+  - "doku: negatif alan, uzun doğal oda/salon reverb kuyruğu"
+tercih_edilen_kurallar: [9, 10, 11, 15, 16, 20, 22, 25, 26, 27, 28, 30, 31, 34, 37, 38, 40]
+kacinilacak_kurallar: [33, 5]   # Ağır paralel bant ezme ve agresif rezonanslı filtre süpürmesi bu estetiği bozar
+miks_hedefleri:
+  integrated_lufs: {min: -23.0, max: -16.0, guvenilirlik: sezgisel}
+  lra_lu: {min: 6.0, max: 14.5, guvenilirlik: sezgisel}
+  true_peak_dbtp_max: -1.0
+  low140_side_to_mid_db_max: -20.0
+  piano_bus_hf_above_4k_pct_max: 0.05
+yasaklar:
+  - "sanatçı, grup, parça veya oyun adı kullanımı"
+  - "ağır paralel distorsiyon veya 4+ katmanlı yoğun duvar miksi"
+  - "oyun içi loop modunda K22, K31 veya K40 kullanımı"
+guvenilirlik: sezgisel

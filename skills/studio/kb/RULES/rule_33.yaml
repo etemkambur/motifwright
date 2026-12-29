@@ -1,0 +1,77 @@
+# Kural kartı — Faz 2.11 (araştırıldı, reçete + crest/TP ölçümü + görsel kanıt doğrulandı)
+id: 33
+ad: "Paralel Bant Doygunluğu ve Ezme (Parallel CHOWTapeModel + New York Compression)"
+faz: 2
+cilt: 4
+kategori: miks
+etiketler: [miks, doygunluk, paralel]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: send_seviyesi, deger: "dry'ın -12…-6 dB altında (demo: -7.5 dB)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_33_seed1_report.json"}
+  - {ad: sikistirma, deger: "12:1 yoğun, 0.3 ms ultra-hızlı atak + 100 Hz HPF + CHOWTapeModel (drywet=100.0)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_33_seed1_report.json + templates/base_project.RPP"}
+  - {ad: crest_ve_lufs_etkisi, deger: "crest 18.26 -> 16.50 dB (düşüş 1.76 dB <= 4.0 dB), LUFS -19.04 -> -16.76 (+2.28 LU)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_33_seed1_report.json"}
+onkosul:
+  - "Gain staging şablonu (base_project.RPP: Return: Parallel Tape + Return: NY Compression)"
+celisir:
+  - {kural: 5, tip: soft, not: "Paralel doygunluk filtre rezonansını daha da şişirir; süpürme sırasında send seviyesini -6 dB düşür"}
+yanlis_olur_ne_zaman:
+  - "Paralel kolda faz/gecikme (PDC) kayması olup mono uyumsuzluğu ve tarak filtresi yaratıyorsa"
+  - "Sub-bas (<100 Hz) HPF'siz paralel doygunluğa/ezmeye giriyorsa (alt uç çamurlaşır)"
+  - "Dinamik uçurum (Kural 7) bölümünde açık bırakılıp sessizliği ve kontrastı yiyorsa"
+kabul_testi:
+  - {arac: measure, kriter: "crest_factor düşüşü ≤ 4 dB"}
+  - {arac: measure, kriter: "true_peak ≤ -1.0"}
+loop_modu: uygun   # Sabit durumlu paralel sıkıştırma/doygunluk 100 Hz HPF ile loop dikişinde faz veya seviye sıçraması üretmez.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut_recete: "python kb/recipes/rule_33.py --seed 1"
+  komut_lint: "python kb/tools/lint_midi.py kb/recipes/out/rule_33_seed1.mid"
+  olculen: {crest_before_db: 18.26, crest_after_db: 16.50, crest_drop_db: 1.76, lufs_before: -19.04, lufs_after: -16.76, lufs_gain_db: 2.28, true_peak_dbtp: -2.89}
+  lint_sonucu: "0 hata, 0 uyarı (56 nota, 2 iz)"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Paralel bant doygunluğu ve New York sıkıştırma, davul/perküsyon ve orkestral gövdeye hem
+    devasa bir ağırlık, sıcaklık ve algılanan yoğunluk kazandırır hem de kuru sinyalin doğal
+    geçici tepelerini (punch) dokunulmadan korur. Seri sıkıştırmada aynı yoğunluğu elde etmek için
+    yüksek oran uygulandığında atak vuruşları ezilip ses boğulurken, paralel yaklaşımda ezilmiş ve
+    bantla ısıtılmış kopya kuru katmanın altından nazikçe beslenir. Sonuç, düşük dinleme
+    seviyelerinde ve küçük hoparlörlerde bile dolgun ve enerjik kalan ama nefes almayı sürdüren
+    profesyonel bir miks gövdesidir.
+  b_teori: |
+    Paralel sıkıştırma psikoakustik olarak **yukarı yönlü sıkıştırma** (upward compression) gibi
+    davranır: insan kulağı yüksek tepelerin aniden kesilmesini yapay algılarken, sessiz gövde ve
+    kuyruk ayrıntılarının yukarı taşınmasını doğal bir dolgunluk olarak yorumlar (teorik). Paralel
+    kolda ultra-hızlı atak (~0.3–1 ms) ve yüksek oran (8:1–12:1) kuru tepelerin kopyasını bastırır,
+    ardından bant histerezisi (`CHOWTapeModel`) harmonik yoğunluk ekler; paralel kolun 100 Hz HPF
+    ile filtrelenmesi sub-basın doygunlukla çamurlaşmasını engeller (teorik). `recipes/rule_33.py`
+    ölçümünde kuru sinyalin -7.5 dB altında harmanlama sonucu Integrated LUFS `-19.04 → -16.76 LUFS`
+    (+2.28 LU) yükselirken, crest faktörü yalnızca `18.26 → 16.50 dB` (düşüş `1.76 dB ≤ 4.0 dB` PASS)
+    değişmiş ve True Peak `-2.89 dBTP` (≤ -1.0 dBTP PASS) kalmıştır (`ölçüldü`).
+  c_reaper_recete: |
+    REAPER 7.86 sabit şablon yolu (`templates/base_project.RPP` + `lab/vst3_params.json`, `ölçüldü`):
+      1. `Return: Parallel Tape`: `ReaEQ` (100 Hz 24 dB/okt HPF) → `VST3: CHOWTapeModel` (`drywet=100.0`
+         [Backlog B4: %100], `drive=0.35`, `sat=0.28`, `speed=15.0`, `os_factor=2x`).
+      2. `Return: NY Compression`: `ReaEQ` (100 Hz HPF) → `VST: ReaComp` (`Ratio=8:1..12:1`, `Attack ≤ 1 ms`,
+         `Release=80–120 ms`, `Threshold` 8–12 dB GR verecek şekilde, `Dry=0`, `Wet=1`).
+      3. `Drums/Perc` ve/veya `Strings/Orch` → post-fader send `-12 … -6 dB`; PDC (Plugin Delay Compensation)
+         REAPER'da aktif olmalı ki kuru ve paralel yollar faz uyumlu toplansın.
+      4. Referans DSP + crest/LUFS ölçüm kodu: `recipes/rule_33.py --seed 1`.
+  d_yasak: |
+    - Paralel send'i `0 dB` veya kuru sinyalden yüksek açmak: kuru geçici tepeler boğulur ve
+      `crest_factor` düşüşü >4 dB olur.
+    - Sub-bası (<100 Hz) paralel ezme/doygunluğa göndermek: alt uç şişer ve harmonik çamur oluşur.
+    - Kural 5 yüksek Q filtre süpürmesinde paralel send'i kısmamak (rezonans tepesi aşırı büyür).
+    - Kural 7 dinamik uçurumda paralel return'leri açık bırakmak (uçurum kontrastını daraltır).
+  e_kaynaklar: |
+    - https://slatedigital.com/parallel-compression-explained · New York paralel sıkıştırma (6–10 dB GR, kuru geçici koruma ve hafif harmanlama) · erişim: 2026-11-25 · teorik
+    - https://en.wikipedia.org/wiki/Parallel_compression · Yukarı yönlü sıkıştırma psikoakustiği ve geçici tepelerin korunması · erişim: 2026-11-25 · teorik
+    - https://www.armadamusic.com/university/music-production-articles/parallel-compression-explanation-use-and-tips · Paralel sıkıştırma atak/salım ayarları ve dinamik koruma · erişim: 2026-11-25 · teorik
+    - https://chowdsp.com/manuals/ChowTapeManual.pdf · CHOWTapeModel paralel bant doygunluğu Drive/Saturation ve oversampling · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar:
+      - `renders/phase2/rule_33/rule_33_seed1_after_view.png`, `renders/phase2/rule_33/rule_33_seed1_before_view.png`
+      - `renders/phase2/rule_33/rule_33_seed1_midi_view.txt` ve `recipes/out/rule_33_seed1_report.json`
+    Gözlem: `after_view.png` Mel-spektrogramında 100 Hz–8 kHz arasındaki vuruş gövdeleri ve snare
+    kuyrukları belirgin biçimde dolgunlaşırken, enerji eğrisi hâlâ `-12 dBFS` tepelerden `-53 dBFS`
+    boşluklara keskin biçimde inmektedir (`crest_drop=1.76 dB <= 4.0 dB`, `LUFS +2.28 LU`, `TP=-2.89 dBTP`, PASS).

@@ -1,0 +1,65 @@
+# Kural kartı — Faz 1.12 (araştırıldı + reçete yazıldı + kabul testi doğrulandı)
+id: 28
+ad: "Ters Yönlü Melodik Hareket (Contrary Motion)"
+faz: 1
+cilt: 7
+kategori: armoni
+etiketler: [armoni, melodi, voice_leading]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: yon_zitligi, deger: "eşzamanlı hareketlerin ≥ %60'ı zıt yönlü (demo: %100)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_28.py --seed 1"}
+  - {ad: uygulama, deger: "melodi ↔ bas dış sesleri", guvenilirlik: teorik, kaynak: "Master the Score + OERTX"}
+onkosul: []
+celisir: []
+yanlis_olur_ne_zaman:
+  - "Çok kısa (2-3 notalık) pasajlarda anlamlı yön yayı oluşmaz"
+  - "Pedal bas (Kural 20) bölümünde bas zaten hareketsizdir (eğik hareket geçerlidir)"
+kabul_testi:
+  - {arac: midi_analiz, kriter: "Melodi ve bas hareket yönleri %60+ zıt"}
+loop_modu: uygun   # Sabit armonik/metrik ızgarada dış ses bağımsızlığını güçlendirir; loop dikişini etkilemez.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut: "python recipes/rule_28.py --seed 1 && python tools/lint_midi.py recipes/out/rule_28_seed1.mid --key 'C minor'"
+  deger: "moving_steps=7, contrary_steps=7, contrary_ratio=1.00 (>=0.60), lint=0 hata / 0 uyarı"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Üst melodi yukarı doğru yükselirken bas çizgisinin aşağı inmesi (veya melodi inerken basın
+    yükselmesi), dinleyicide anında mimari genişleme, nefes alma ve asil bir denge duygusu üretir.
+    İki dış ses aynı yönde sürüklendiğinde parça tek blok gibi kayar; ters yönlü hareket ise iki
+    sesi birbirinden koparmadan karşıt ağırlık (counterweight) kurarak armoniyi üç boyutlu hâle
+    getirir. Özellikle doruk öncesi genişleme anlarında (melodi zirveye tırmanırken basın derin
+    sub bölgesine inmesi) orkestranın fiziksel ölçeğini büyütür.
+  b_teori: |
+    İki sesin ardışık perdeleri $(m_i, b_i) \to (m_{i+1}, b_{i+1})$ için $\Delta m = m_{i+1} - m_i$
+    ve $\Delta b = b_{i+1} - b_i$ olmak üzere ters yönlü hareket (contrary motion) koşulu
+    $\Delta m \cdot \Delta b < 0$ biçimindedir (`teorik` — Puget Sound *Types of Motion*).
+    Kontrapuan kuramında melodi ve bas en belirgin iki dış sestir (`teorik` — Master the Score; OERTX);
+    bas sesinde akor çevrimleri (1. ve 2. çevrim) kullanılarak ters yön sağlandığında paralel 5'li ve
+    paralel oktav riski yapısal olarak ortadan kalkar (`teorik` — `lint_midi.py:check_parallels`
+    `da * db > 0` koşulunu denetler, `ölçüldü`).
+  c_reaper_recete: |
+    REAPER 7.86 + `base_project.RPP` yönlendirmesi:
+      - Üst dış ses: `Strings/Orch -> Violin` (`VPO3 1st-violin-SOLO-PERF.sfz`, G4→E♭5 yükseliş ve geri
+        dönüş, CC1 76→108→80).
+      - Alt dış ses: `Bass -> Sub Bass` veya `Strings/Orch -> Cello/Contrabass` (C3→E♭2 iniş ve F2→G2→C2
+        çevrimli ters hareket).
+      - Python reçetesi (`recipes/rule_28.py --seed 1`): 8 yarım-ölçülük C minör dış-ses çifti üretir
+        (`contrary_ratio = 1.00`, paralel 5'li/oktav = 0).
+  d_yasak: |
+    - Kural 20 (pedal bas) bölümünde ters yön aramak: bas sabit olduğu için hareket eğiktir (oblique),
+      ters yönlü değildir.
+    - Ters yönü zorlamak uğruna bası enstrüman aralığı dışına düşürmek (`lint_midi` RANGE ERROR) veya
+      uyumsuz çevrim (ör. gelişigüzel 2. çevrim 6/4) yığmak.
+    - Aşırı geniş dış ses açılımı sırasında (bas C2, melodi G5) iç sesleri hiç doldurmayıp istenmeyen
+      boşluk bırakmak (Kural 3 bilinçli değilse).
+  e_kaynaklar: |
+    - https://www.masterthescore.com/article/counterpoint · Dış sesler (melodi-bas) arasında ters yönlü hareket, akor çevrimleri ve paralel/gizli beşli önleme · erişim: 2026-11-25 · teorik
+    - https://oertx.highered.texas.gov/courseware/lesson/2232/student-old?task=9 · Beş hareket türü içinde ters yönlü hareketin ses bağımsızlığı rolü · erişim: 2026-11-25 · teorik
+    - https://musictheory.pugetsound.edu/mt21c/TypesOfMotion.html · Ters, eğik, benzer ve paralel hareket resmi tanımları · erişim: 2026-11-25 · teorik
+    - https://en.wikipedia.org/wiki/Voice_leading · Ses yönlendirme akıcılığı ve hareket ilkeleri · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar: `recipes/out/rule_28_seed1.mid` · `recipes/out/rule_28_seed1_midi_view.txt`
+    Gözlem: `midi_view.py` çıktısında `[1] Violin` G4→E♭5'e yükselirken `[2] Sub Bass` C3→B♭2→A♭2→G2→E♭2'ye
+    inmiş, ardından melodi inerken bas F2→G2'ye çıkıp son kadansta ters yönlü oktavla (`B4→C5` / `G2→C2`)
+    kapanmıştır (`contrary_ratio=1.00`, `lint_midi`: 0 hata, 0 uyarı).

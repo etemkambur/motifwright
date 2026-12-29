@@ -1,0 +1,83 @@
+# Kural kartı — Faz 2.9 (araştırıldı, reçete + ölçüm + görsel kanıt doğrulandı)
+id: 19
+ad: "Gölge Bas Katmanlama (45-75 Hz temiz sinüs + 120-250 Hz doygun orta bas)"
+faz: 2
+cilt: 3
+kategori: ses_tasarimi
+etiketler: [bas, katman, spektrum]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: sub_bant, deger: "45-75 Hz saf mono sinüs (demo: 55.0 Hz tek tepe)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_19_seed1_report.json (sub_peaks_45_75_hz = [54.93])"}
+  - {ad: orta_bas_bandi, deger: "120-250 Hz doygun gölge (115 Hz 24 dB/okt HPF ile ayrık)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_19_seed1_report.json (mid120_250_to_sub_db = -9.98 dB)"}
+  - {ad: detune, deger: "YASAK (sub bandında 0 cent, 0 chorus; low140 S/M = -58.50 dB)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_19_seed1_report.json"}
+onkosul:
+  - "Cilt 6: örnek bankası bas aralığı ve base_project.RPP ayrı Sub Bass / Mid Bass izleri"
+celisir:
+  - {kural: 3, tip: ref, not: "3'ün frekans-spektrum uygulamasıdır; birlikte tutarlı olmalı"}
+  - {kural: 4, tip: scope, not: "Sub katmanında Kural 4 (±cent detune / wow-flutter) çalışmaz"}
+yanlis_olur_ne_zaman:
+  - "Sub'a detune, chorus veya stereo genişletme uygulanırsa (faz vurması / genlik sönmesi)"
+  - "Orta bas katmanı 100-115 Hz HPF'siz bırakılıp sub ile aynı temelde çakışırsa"
+  - "Kick ile aynı anda sub enerjisi kontrolsüz çakışıyorsa (tepe şişer)"
+kabul_testi:
+  - {arac: measure, kriter: "45-75 Hz bandı tek tepe; low140_side_to_mid_db ≤ -20"}
+loop_modu: uygun   # Faz-tutarlı mono sub + crossover'lı orta-bas katmanlaması sabit durumludur; loop dikişinde tam periyot veya 3 ms çapraz geçişle sorunsuz döner.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut_recete: "python kb/recipes/rule_19.py --seed 1"
+  komut_lint: "python kb/tools/lint_midi.py kb/recipes/out/rule_19_seed1.mid --key 'A minor'"
+  olculen_once: {sub_peaks_45_75_hz: [54.93, 57.13], low140_side_to_mid_db: -5.88, mono_fold_loss_db: -1.16}
+  olculen_sonra: {sub_peaks_45_75_hz: [54.93], low140_side_to_mid_db: -58.5, mono_fold_loss_db: 0.0, true_peak_dbtp: -3.74}
+  lint_sonucu: "0 hata, 0 uyarı (8 nota, 3 iz)"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Gölge bas katmanlama, bir parçanın hem büyük subwoofer/kulaklıklarda sarsıcı fiziksel ağırlık
+    taşımasını hem de orta boy/küçük hoparlörlerde karakterli ve okunabilir bir bas hattı sunmasını
+    sağlar. Saf sinüs sub katmanı alt ucu temiz, istikrarlı ve sarsılmaz bir temel sütunu olarak
+    tutarken; bir oktav üstte veya 120–250 Hz bandında oturan doygun orta-bas gölgesi kulağa bas
+    notalarının dokusunu, sıcaklığını ve ritmik hareketini iletir. İki katman frekans spektrumunda
+    keskin biçimde ayrıldığı için üst üste yığılmış çamurlu bas yerine şeffaf, güçlü ve modern bir
+    alt uç elde edilir.
+  b_teori: |
+    Doğrusal süperpozisyon gereği aynı 45–75 Hz bandında küçük bir frekans farkıyla (Δf ≈ 2 Hz,
+    ör. ±3.5% detune) çalan iki dalga, f_beat = |f1 − f2| hızında yıkıcı ve yapıcı girişim (faz
+    vurması / beating) oluşturur ve bas gücünü periyodik olarak sıfırlar (teorik). Çözüm **tek sahip
+    kuralı** ve **24 dB/okt crossover izolasyonu**dur (teorik):
+      - `Sub Bass` (45–75 Hz): saf mono sinüs, 0 detune, 0 chorus (80 Hz LPF + 25 Hz HPF).
+      - `Mid Bass` (120–250 Hz): 110–115 Hz 24 dB/okt HPF ile alt temelden tamamen ayrılmış doygun
+        testere/kontrbas gölgesi.
+    `recipes/rule_19.py` ölçümünde hatalı detune'lu ÖNCE sinyalinde 45–75 Hz'te iki çakışan tepe
+    ([54.93, 57.13] Hz) ve `low140_side_to_mid_db = -5.88 dB` (FAIL) oluşurken, Kural 19 SONRA
+    sinyalinde tek temiz tepe ([54.93] Hz), `low140_side_to_mid_db = -58.50 dB` (PASS) ve
+    `mono_fold_loss_db = 0.00 dB` (PASS) elde edilmiştir (ölçüldü).
+  c_reaper_recete: |
+    REAPER 7.86 sabit şablon yolu (`templates/base_project.RPP`, `Bass` klasörü altında iki ayrı iz):
+      1. `Sub Bass`: monofonik temel notalar (F1–D2, 45–75 Hz); `TAL-U-No-62` (saf düşük LPF,
+         `CHORUS1=0`, `CHORUS2=0`, `OSCLFOINTENSITY=0`) veya temiz sinüs + `ReaEQ` (25 Hz HPF, 85 Hz LPF).
+      2. `Mid Bass`: 1 oktav üstte veya aynı hatta `TAL-U-No-62` (`SAW=1.0`, `SUBOSC=0.0`, `HPCUTOFF=0.42`)
+         veya `Contrabass` + `ReaEQ` (115 Hz 24 dB/okt HPF + 300 Hz LPF) + hafif `CHOWTapeModel` (`drive=0.35`,
+         `sat=0.30`, `drywet=40.0`).
+      3. `Bass` klasör çıkışında `ReaComp` hafif yapıştırma (2:1, 15 ms atak, 1–2 dB GR) + kick varsa
+         hafif sidechain (-2…-3 dB).
+      4. Referans doğrulama kodu: `recipes/rule_19.py --seed 1`.
+  d_yasak: |
+    - `Sub Bass` izine Kural 4 (CHOWTapeModel wow/flutter, ±cent detune) veya chorus eklemek: faz
+      vurmasıyla bas gücü çöker (`RULES/CONFLICTS.md` scope kuralı).
+    - `Mid Bass` izinde 100–115 Hz HPF'yi unutmak: iki bas katmanı 50–80 Hz'te üst üste binip faz
+      iptali ve True Peak şişmesi yaratır.
+    - Sub katmanında iki notalı akor/beşli yazmak: 1. Bark kritik bandı (0–100 Hz) içinde şiddetli
+      vuruşma ve çamurlaşma oluşur.
+  e_kaynaklar: |
+    - https://3dphaseshift.com/layering-phase-cancellation-mud.html · <90 Hz tek sahip kuralı ve 24 dB/okt crossover ile faz iptalini matematiksel olarak engelleme · erişim: 2026-11-25 · teorik
+    - https://rhythmfailure.com/sound-design-gear/subbasssynthesis · Saf sinüs sub-bas sentezi, faz tutarlılığı, 20 Hz HPF / 80 Hz LPF ve detune yasağı · erişim: 2026-11-25 · teorik
+    - https://schulz.audio/blog/creative-bassline-synthesis-for-house-and-techno · Saf sinüs sub + harmonikçe zengin testere/kare orta-bas katmanlaması · erişim: 2026-11-25 · teorik
+    - https://www.waves.com/mixing-and-layering-synth-bass-step-by-step · Üst bas katmanlarında 60–80+ Hz HPF ve 125 Hz altı çiftleme yasağı · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar:
+      - `renders/phase2/rule_19/rule_19_seed1_after_view.png`, `renders/phase2/rule_19/rule_19_seed1_before_view.png`
+      - `renders/phase2/rule_19/rule_19_seed1_midi_view.txt` ve `recipes/out/rule_19_seed1_report.json`
+    Gözlem: `after_view.png` enerji eğrisi 8 saniye boyunca `-8.1 dBFS` çizgisinde jilet gibi sabit
+    (sıfır faz vurması/beating); Mel-spektrogramda 55 Hz saf sub şeridi ile 120–250 Hz doygun orta-bas
+    şeridi temiz iki paralel katman halinde ayrılmış ve Chroma temiz `A` (+ 3. harmonik `E`) göstermiştir.
+    `sub_peaks_45_75_hz = [54.93]`, `low140_side_to_mid_db = -58.50 dB` (PASS) ölçülmüştür.

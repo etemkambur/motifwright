@@ -1,0 +1,62 @@
+# Kural kartı — Faz 1.21 (araştırıldı + reçete yazıldı + kabul testi doğrulandı)
+id: 11
+ad: "Çıkarma Yöntemi & Negatif Alan (Dorukta davulu/melodiyi çekip alma)"
+faz: 1
+cilt: 2
+kategori: form
+etiketler: [form, doruk, bosluk]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: cekilen, deger: "ritim ve/veya akor eşliği (tüm katmanlar birden değil)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_11.py (5 -> 2 iz)"}
+  - {ad: sure, deger: "1-4 ölçü (demo: 2 ölçü)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_11.py --seed 1"}
+onkosul: []
+celisir:
+  - {kural: 22, tip: soft, not: "11 = DORUK anında çıkarma; 22 = OUTRO'da kademeli soyma. Birbirini ikame etmez"}
+yanlis_olur_ne_zaman:
+  - "Outro'da kapanış olarak kullanılırsa (Kural 22'nin görevidir)"
+  - "Öncesinde yoğun bir inşa/doruk kurulmadıysa (çıkarılacak gerilim yoktur)"
+kabul_testi:
+  - {arac: midi_analiz, kriter: "Doruk bölümünde aktif iz sayısı ≥ 2 azalır, enerji eğrisi çökmez"}
+loop_modu: uygun   # Loop gövdesinde yoğunluk tekrarı kırıcı 2–4 ölçülük dramatik kontrast olarak mükemmel çalışır; sonra tam kadroya döner.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut: "python recipes/rule_11.py --seed 1 && python tools/lint_midi.py recipes/out/rule_11_seed1.mid --key 'C minor'"
+  deger: "active_tracks=[5,5,5,5,2,2,5,5] (-3 iz >= 2), subtract_mean_vel=118.2 (>=100, enerji çökmedi), lint=0 hata / 0 uyarı"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Dinleyici doruk noktasında her enstrümanın daha da gürleşip üst üste yığılmasını beklerken,
+    tam zirve anında davulun ve akor katmanlarının aniden çekilip yalnızca çok yüksek yoğunluktaki
+    çıplak bir üst melodi ile ağır bir sub-bas bırakılması ("boşlukla zirve", `CONSTRAINTS #16`)
+    sarsıcı bir psikolojik şok ve duygusal yoğunluk üretir. Bu an sessizliğe düşüş değil, aksine
+    kalan sesin tüm sahneyi tek başına doldurduğu bir odak patlamasıdır. Kulak paketinde `t08`
+    (0:48–1:13) bu negatif alan şokunun portföydeki en net örneğidir.
+  b_teori: |
+    Eksiltmeli aranje (subtractive arranging) ve mekânsal negatif alan kuramına göre yoğun bir
+    dokudan `≥ 2` katman aniden kaldırıldığında, kalan sesin üzerindeki frekans ve zamansal
+    maskeleme sıfırlanır; böylece daha az izle daha yüksek algılanan keskinlik elde edilir (`teorik` —
+    Making Music by Ableton; Schulz Audio; Everything Is Noise). Enerjinin çökmesini önlemek için
+    çıkarma anında (1–4 ölçü) kalan birincil ögeler (ör. Keman + Sub Bas) bir oktav yukarı veya
+    `ff` dinamiğine (`vel ≈ 118`, `CC1 = 124`, `ölçüldü`) taşınarak yoğunluğu taşır. Kural 22'den
+    farklı olarak bu bir kapanış değil, doruk içi geçici boşluktur; ardından tam kadro geri döner.
+  c_reaper_recete: |
+    REAPER 7.86 + `base_project.RPP` yönlendirmesi:
+      - Ölçü 1–4: 5 aktif iz (`Violin`, `Flute`, `Piano`, `Drums`, `Sub Bass`, vel 84–105).
+      - Ölçü 5–6 (Doruk çıkarma): `Drums`, `Piano`, `Flute` tamamen kesilir (−3 iz); `Violin` +1 oktav
+        zirveye (`G5–C6`, `CC1=124`, vel 118) çıkar, `Sub Bass` ağırlığını artırır (vel 114).
+      - Ölçü 7–8: 5 izin tamamı geri dönerek çözüm sunar.
+      - Python reçetesi: `recipes/rule_11.py --seed 1`.
+  d_yasak: |
+    - Hem ritmi hem melodiyi hem bası aynı anda çekmek: bu Kural 11 değil Kural 2 (tam vakum) olur.
+    - Çıkarma anında kalan enstrümanın dinamiğini de `pp`'ye düşürmek (enerji çöker, doruk yerine
+      erken outro gibi duyulur).
+    - Outro'da kullanmak (`RULES/CONFLICTS.md` 11 ↔ 22 ayrımı: outro'da Kural 22 kullanılır).
+  e_kaynaklar: |
+    - https://makingmusic.ableton.com/arranging-as-a-subtractive-process · Yoğun dokudan öğe yontarak alan ve vurgu yaratma · erişim: 2026-11-25 · teorik
+    - https://schulz.audio/blog/the-role-of-silence-and-negative-space-in-music-production · Eşlik çekildiğinde kalan solo sesin netlik ve duygusal gücünün artması · erişim: 2026-11-25 · teorik
+    - https://everythingisnoise.net/features/the-use-of-negative-space-in-music · Negatif alan kontrastıyla doruk ve gerilim derinleştirme · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar: `recipes/out/rule_11_seed1.mid` · `recipes/out/rule_11_seed1_midi_view.txt`
+    Gözlem: `midi_view.py` 1–4 ve 7–8. ölçülerde 5 aktif iz (`Drums, Flute, Piano, Sub Bass, Violin`)
+    gösterirken 5–6. ölçülerde yalnızca `Sub Bass + Violin` (2 iz, −3 katman, vel μ=118.2, G5–C6
+    doruğu) kaldığını doğrulamıştır (`lint_midi`: 0 hata, 0 uyarı).

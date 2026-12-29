@@ -1,0 +1,28 @@
+# Yeni stil profili 3 — Faz 3.9: itici polimetrik nabız, senkoplu perküsyon ve hibrit bakır/sentez enerjisi.
+ad: kinetic_hybrid_pulse
+ozet: "itici ostinato, senkoplu hayalet vuruşlar, keskin atak kontrastı ve hibrit analog-orkestral enerji"
+turetildigi_kartlar:
+  - "renders/own/t05/own_reaper_t05_card.json"
+  - "renders/own/t06/own_reaper_t06_card.json"
+  - "renders/own/t07/own_reaper_t07_card.json"
+tempo_bpm: {min: 104, max: 156, guvenilirlik: ölçüldü}
+tonalite_tercihi: [minor, phrygian, dorian, mixolydian]
+armonik_sozluk: [m, "5", m7, sus4, add9, dim]
+ritim_yogunlugu: {onset_per_bar_min: 10, onset_per_bar_max: 32, guvenilirlik: sezgisel}
+tipik_kadro:
+  - "ritim: marimba ostinato, spiccato/pizzicato yaylı, timpani ve orkestral perküsyon"
+  - "bas: kilitli sub sinüs + gölge bas (tuba/kontrbas/trombon)"
+  - "armoni: bakır nefesli (korno/trombon) + analog filtreli sentez"
+  - "melodi: keskin atak trompet/keman veya sinüs lead"
+tercih_edilen_kurallar: [1, 2, 5, 6, 7, 8, 17, 18, 19, 21, 23, 29, 32, 33, 35, 36, 38, 39]
+kacinilacak_kurallar: [31, 40]   # Sürekli itici nabızda serbest rubato/uzun solo çözülme ritmi dağıtır (lineer coda hariç)
+miks_hedefleri:
+  integrated_lufs: {min: -18.5, max: -13.5, guvenilirlik: sezgisel}
+  lra_lu: {min: 4.5, max: 11.0, guvenilirlik: sezgisel}
+  true_peak_dbtp_max: -1.0
+  low140_side_to_mid_db_max: -20.0
+yasaklar:
+  - "sanatçı, grup, parça veya oyun adı kullanımı"
+  - "LRA < 4.0 LU aşırı sıkıştırma (FAILURE_MODES #5: t05'teki 3.48 LU tuzağı)"
+  - "bas/kick kilitli katmanda laid-back kayma (K30 kilidi)"
+guvenilirlik: sezgisel

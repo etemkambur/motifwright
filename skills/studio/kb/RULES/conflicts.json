@@ -1,0 +1,110 @@
+[
+  {
+    "a": 1,
+    "b": 29,
+    "tip": "soft",
+    "not": "Aynı bölümde metrik kırılma + takılma = okunamayan ritim"
+  },
+  {
+    "a": 1,
+    "b": 30,
+    "tip": "soft",
+    "not": "Ostinato yapısı kaymayla dağılabilir; bas/kick lock'ta kaymayı uygulama"
+  },
+  {
+    "a": 2,
+    "b": 7,
+    "tip": "soft",
+    "not": "7 makro form, 2 teknik uygulama: birlikte kullanılırsa 2 yalnızca 7'nin hemen öncesi"
+  },
+  {
+    "a": 3,
+    "b": 19,
+    "tip": "ref",
+    "not": "19, 3'ün frekans-spektrum uygulamasıdır; birlikte tutarlı olmalı"
+  },
+  {
+    "a": 4,
+    "b": 19,
+    "tip": "scope",
+    "not": "Sub katmanında ±cent detune yasak (faz vurması)"
+  },
+  {
+    "a": 4,
+    "b": 27,
+    "tip": "soft",
+    "not": "Detune'lu katmanlarda kanonik netlik bozulur"
+  },
+  {
+    "a": 5,
+    "b": 33,
+    "tip": "soft",
+    "not": "Paralel doygunluk rezonansı daha da şişirir; send seviyesini düşür"
+  },
+  {
+    "a": 8,
+    "b": 31,
+    "tip": "soft",
+    "not": "Aynı bölümde tempo haritası eğrisiyle birleşirse 'algılanan' ve 'gerçek' tempo karışır"
+  },
+  {
+    "a": 9,
+    "b": 16,
+    "tip": "soft",
+    "not": "Soru-cevap + kontra-melodi aynı kadroda gereksiz meşgul olur"
+  },
+  {
+    "a": 10,
+    "b": 34,
+    "tip": "soft",
+    "not": "Spektral el değiştirme ile aynı bölümde: biri seçilmeli"
+  },
+  {
+    "a": 11,
+    "b": 22,
+    "tip": "soft",
+    "not": "11 = DORUK anında çıkarma; 22 = OUTRO'da kademeli soyma. Birbirini ikame etmez"
+  },
+  {
+    "a": 14,
+    "b": 15,
+    "tip": "budget",
+    "not": "14 + 15 aynı 'beklenti aldatma' bütçesinden yer: parça başına toplam ≤ 2"
+  },
+  {
+    "a": 16,
+    "b": 26,
+    "tip": "soft",
+    "not": "26 ile aynı kadroda çok meşgul olur"
+  },
+  {
+    "a": 17,
+    "b": 38,
+    "tip": "hard",
+    "not": "17 asla 140 Hz altını genişletmez; 38 ile çelişki = 38 kazanır"
+  },
+  {
+    "a": 21,
+    "b": 36,
+    "tip": "scope",
+    "not": "Piyano bus'ında 4 kHz sertlik hedefi bu kurala uygulanmaz; sadece ilgili bus'ta"
+  },
+  {
+    "a": 23,
+    "b": 29,
+    "tip": "soft",
+    "not": "29 ile aynı bölümde ritim okunamaz hale gelir"
+  },
+  {
+    "a": 25,
+    "b": 40,
+    "tip": "soft",
+    "not": "40 ile birlikte kapanış çok 'havada' kalabilir; ikisinde de çözüm ipucu bırak"
+  },
+  {
+    "a": 37,
+    "b": 39,
+    "tip": "soft",
+    "not": "Ducking ile birlikte kullanılırsa pre-delay'i sabit tut"
+  }
+]

@@ -1,0 +1,74 @@
+# Stil profili v2 (Kanonik) — v2 Botanik Uzay / Cozy Ambient
+# Sıfır taklit: sanatçı/grup/oyun adı YOK; yalnızca ölçülebilir akustik/DSP ve teori parametreleri.
+ad: botanic_cosmic_v2
+ozet: "sıcak analog pad/pluck ile yakın mikrofonlu keçe piyano, Warm Synth Keys/Rhodes, orta oktav vibrafon ve alt-orta yaylı/korno battaniyesinin 150-600 Hz gövdede buluştuğu, tizsiz, gürültüsüz, kesintisiz akışlı kozmik-botanik huzur dili"
+turetildigi_kartlar: []   # Eski 11 psychedelic/karanlık parça baseline ALINMAZ; /reference-analysis veya Grup 1 (t01-t03) insan onayı sonrası doldurulur
+baseline_kaynagi: "v2 estetiğine uygun kullanıcı referansları (/reference-analysis) veya Grup 1 (t01-t03) insan onayı sonrası kalibrasyon"
+tempo_bpm: {min: 56, max: 82, guvenilirlik: sezgisel}
+tonalite_tercihi: [major, natural_minor, lydian]   # Dorian ve Mixolydian YASAK
+armonik_sozluk: [maj7, add9, sus2, sus4, m9, m7, "maj7#11", chromatic_mediant, "IV->iv->I", "bVI->bVII->I"]
+armonik_kota:
+  ayni_acilim_album_maks_parca: 3   # IV->iv veya bVI->bVII->I albümde en fazla 3 parçada
+ritim_yogunlugu: {onset_per_bar_min: 1, onset_per_bar_max: 12, guvenilirlik: sezgisel}
+
+tipik_kadro:
+  - "Pad_Atmosphere: TAL-U-No-62 sıcak analog pad + shimmer pad + ortak salon reverb dönüşleri (NOISEVOLUME=0, HPF >= 140 Hz)"
+  - "Bass_Pulse: derin yuvarlak mono Sub-Bass (45-75 Hz), sıcak Mid-Bass (120-250 Hz), sinüs kalp atışı nabzı (50->38 Hz, 120 Hz LPF), Kosmische analog sekanser nabzı"
+  - "Keys_Melody: yakın-mikrofonlu Felt Piano (3.6 kHz yumuşatma), Rhodes / Warm Synth Keys, orta oktav Vibrafon, filtreli yumuşak Pluck, sıcak temiz Ambient Gitar"
+  - "Strings_Brass: alt-orta çello/viyola battaniyesi (150-600 Hz, CC1/CC11 nefesli), alçak yumuşak korno pedi (150-600 Hz)"
+
+tercih_edilen_kurallar: [19, 20, 24, 25, 26, 28, 37, 38, 39]
+kacinilacak_kurallar: [1, 2, 7, 8, 33]
+
+kural_ozel_uyarlamalar:
+  K32_olcekleme:
+    kapsam: "melodi / piyano / tuşlu kanallar (Keys_Melody)"
+    velocity_tavani: [75, 80]
+    hayalet_velocity: [28, 40]
+    normal_velocity: [48, 64]
+    aksan_velocity: [70, 80]
+    akor_calimi: "micro-rolled chords (18-42 ms insan eli yuvarlaması) + laid-back (+15..+25 ms)"
+    gercek_dinamik_kurali: "75-80 tavanı yalnızca nota velocity'si içindir; gerçek dinamik ve ifade genişliği cümlelere bağlı CC11/CC1 eğrileri, sustain pedalı, mikro-zamanlama ve örnek katmanı değişimiyle kurulur"
+    guvenilirlik: sezgisel
+  K40_v2:
+    ad: "K40-v2 (Armonik/Tını İmzası)"
+    leitmotif_yasak: true
+    kural: "Ortak melodi (leitmotif) yasaktır; t12 (ana tema) önceki parçaların armonik yürüyüşlerini ve tını katmanlarını sentezler, sonda K22 ile katmanlar tek tek çekilir"
+    kapsam: "lineer"
+
+akustik_dsp_parametreleri:
+  tape_emulasyon: "CHOWTapeModel — hafif wow/flutter ve sıcak doygunluk; hiss/noise/deg_amt/chew_depth KAPALI (0)"
+  ust_frekans_yuvarlama_hz: [8000, 10000]
+  piyano_yumusatma_hz: 3600
+  alt_orta_govde_hz: [150, 600]
+  oyun_sfx_koruma_bandi_hz: [2000, 5000]   # Su ve UI sesleri için seyrek bırakılır
+  melodi_ust_sinir_midi: 79                # B4-G5 (MIDI 71-79) yalnızca '* Melody' izleri için; Chords/Pad/Bass/Pulse muaf
+  iz_adlandirma_kurali:
+    tavan_kontrolune_tabi: ["* Melody"]
+    tavan_kontrolunden_muaf: ["* Chords", "* Pad", "* Bass", "* Pulse"]
+
+miks_hedefleri:
+  # Sert teknik kapılar (FAIL)
+  true_peak_dbtp_max: -1.0
+  low140_side_to_mid_db_max: -20.0
+  mono_fold_loss_db_min: -1.5
+  intro_silence_max_s: 3.0
+  outro_tail_to_neg60dbfs_max_s: 3.0
+  mid_track_silence_below_neg50dbfs_forbidden: true
+  # Sezgisel (heuristic) hedefler — v2 baseline kalibre edilene kadar FAIL değil WARN
+  integrated_lufs: {min: -21.0, max: -14.5, guvenilirlik: sezgisel, mod: warn}
+  lra_lu_ambient_t01_t03: {min: 4.0, max: 7.5, guvenilirlik: sezgisel, mod: warn, not: "düşük LRA hata sayılmaz; evrim metriği esastır"}
+  lra_lu_standard: {min: 6.0, max: 10.0, min_cekirdek_dinamik_db: 8.0, guvenilirlik: sezgisel, mod: warn}
+  lra_lu_tempest_t09: {min: 5.5, max: 9.0, min_cekirdek_dinamik_db: 7.5, guvenilirlik: sezgisel, mod: warn}
+  band_1k_4k_pct: {min: 8.0, max: 16.0, guvenilirlik: sezgisel, mod: warn}
+  band_4k_10k_pct: {min: 0.2, max: 1.0, guvenilirlik: sezgisel, mod: warn}
+  noise_floor_hf_flatness_gt8k_max: {max: 0.35, guvenilirlik: sezgisel, mod: warn}
+
+yasaklar:
+  - "sanatçı, grup, parça veya oyun adı kullanımı"
+  - "Orta Çağ / Fantastik FRP / Folk (Dorian, Mixolydian, Celtic arp, solo flüt/klarnet/keman oda müziği, oynak pizzicato)"
+  - "doğa/ortam SFX (rüzgâr, yağmur, su, kuş) ve yapay vinyl/hiss/noise"
+  - "lo-fi hip-hop kick-snare, epik trailer, retro synthwave"
+  - "K1, K2, K7, K8, K33 kuralları ve albüm geneli ortak leitmotif"
+  - "parça içi yapay sessizlik (< -50 dBFS), >3.0 sn giriş sessizliği, >3.0 sn kapanış kuyruğu"
+guvenilirlik: sezgisel

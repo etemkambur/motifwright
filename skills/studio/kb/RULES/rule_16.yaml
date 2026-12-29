@@ -1,0 +1,66 @@
+# Kural kartı — Faz 1.7 (araştırıldı + reçete yazıldı + kabul testi doğrulandı)
+id: 16
+ad: "Polifonik Kontra-Melodi (Ana melodinin boşluklarını ören ikinci bağımsız melodi)"
+faz: 1
+cilt: 7
+kategori: melodi
+etiketler: [melodi, polifoni, doku]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: bosluk_dolumu, deger: "onset'ler ana melodi sessizliklerinde ≥ %70 (demo: %100)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_16.py --seed 1"}
+  - {ad: ritim_bagimsizligi, deger: "ana melodiyle ≤ %25 aynı onset (demo: %0)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_16.py --seed 1"}
+onkosul:
+  - "Ana melodi cümle yapısı ve nefes boşlukları belli (Cilt 7)"
+celisir:
+  - {kural: 26, tip: soft, not: "26 ile aynı kadroda çok meşgul olur"}
+  - {kural: 9, tip: soft, not: "9 ile birlikte çok meşgul olabilir"}
+yanlis_olur_ne_zaman:
+  - "Ana melodi zaten nefessiz/yoğunsa (boşluk yoksa)"
+  - "İki ses aynı timbre ve register'daysa (birbirini maskeler)"
+kabul_testi:
+  - {arac: midi_analiz, kriter: "Kontra onset'leri %70+ ana melodi boşluklarında"}
+  - {arac: lint_midi, kriter: "Paralel beşli/oktav uyarısı yok"}
+loop_modu: uygun   # İkinci tekrar / yüksek yoğunluk stem'i olarak dikey katmanlamayla mükemmel çalışır; loop sınırını bozmaz.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut: "python recipes/rule_16.py --seed 1 && python tools/lint_midi.py recipes/out/rule_16_seed1.mid --key 'C minor'"
+  deger: "counter_notes=13, in_gap_ratio=1.00 (>=0.70), same_onset_ratio=0.00 (<=0.25), lint=0 hata / 0 uyarı"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Ana melodi uzun bir notada soluklandığında veya cümle boşluğu bıraktığında, farklı tını ve
+    kayıttaki ikinci bağımsız bir melodinin bu aralıklara sızarak yanıt örmesi parçaya derinlik,
+    olgunluk ve organik çok katmanlılık kazandırır. Dinleyici ilk tekrarda ana temayı öğrenir;
+    ikinci tekrarda kontra-melodi girdiğinde yeni akorlara gerek kalmadan parça zenginleşir ve
+    tekrar dinleme değeri hızla artar. İki sesin birbirine yol vermesi (ritmik tamamlayıcılık)
+    kalabalık değil, canlı bir konuşma hissi yaratır.
+  b_teori: |
+    Kontrapuanın temel şartı **işlevsel ses bağımsızlığıdır** (`teorik` — Wikipedia *Counterpoint*;
+    The Violin Channel). İki ses aynı ritmik başlangıçlara kilitlendiğinde insan kulağı bunları
+    bağımsız melodiler yerine tek bir homofonik akor olarak birleştirir; bu nedenle kontra-melodi
+    onset'lerinin **≥ %70**'i ana melodinin boşluk/uzun nota gövdelerinde yer almalı ve eşzamanlı
+    onset oranı **≤ %25** tutulmalıdır (`sezgisel` tasarım sınırı, `recipes/rule_16.py`'de `%100 / %0`
+    `ölçüldü`). Ses kesişimi (voice crossing), ses örtüşmesi (voice overlap), eşzamanlı doruk
+    çarpışması ve paralel 5'li/oktav (`lint_midi.py:check_parallels`) engellenir (`teorik` — RWU
+    *First Species Counterpoint*).
+  c_reaper_recete: |
+    REAPER 7.86 + `base_project.RPP` yönlendirmesi:
+      - Ana melodi: `Strings/Orch -> Flute` (`VPO3 flute-SOLO-PERF.sfz`, B4–A♭5, vel μ=85, CC1 84→96).
+      - Kontra-melodi: `Strings/Orch -> Clarinet` (`VPO3 clarinet-SOLO-PERF.sfz`, B♭3–F4 koyu chalumeau
+        kayıt — flütle >1 oktav ayrı ve zıt tını, vel μ=75, CC1 72→82; stereo pan hafif zıt ±15–20%).
+      - Python reçetesi (`recipes/rule_16.py --seed 1`): Ana melodi vuruş 1–2.5'te aktifken kontra-melodiyi
+        vuruş 2.5–4.0 boşluklarına ters yönlü hareketle yerleştirir (`in_gap_ratio=1.0`, `same_onset_ratio=0.0`).
+  d_yasak: |
+    - İki melodiyi aynı enstrüman ailesi ve aynı oktavda (ör. iki keman C5–G5) üst üste bindirmek:
+      kulak hangi çizginin hangisi olduğunu kaybeder.
+    - Ana melodi hiç es vermeden sürekli 1/8–1/16 akıyorken ikinci bir aktif çizgi daha eklemek.
+    - Aynı kadroda Kural 9 (soru-cevap) veya Kural 26 (heterofoni) ile birleştirmek (`soft` çakışma).
+  e_kaynaklar: |
+    - https://theviolinchannel.com/what-is-counterpoint-the-art-of-combining-independent-melodies · Kontrapuanda ritmik bağımsızlık, ters yönlü hareket ve paralel 5'li/oktav yasağı · erişim: 2026-11-25 · teorik
+    - https://rwu.pressbooks.pub/musictheory/chapter/first-species-counterpoint · Ses kesişimi, ses örtüşmesi ve iki çizginin doruklarının çakışmaması kuralı · erişim: 2026-11-25 · teorik
+    - https://en.wikipedia.org/wiki/Counterpoint · İşlevsel ses bağımsızlığı ve paralel hareketin sesleri kaynaştırması · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar: `recipes/out/rule_16_seed1.mid` · `recipes/out/rule_16_seed1_midi_view.txt`
+    Gözlem: `midi_view.py` `[1] Flute` (14 nota, B4–A♭5) ile `[2] Clarinet` (13 nota, A♯3–F4) arasında
+    tam kayıt ve tını ayrımı göstermiştir; kontra-melodi başlangıçlarının `%100`'ü flüt boşluklarında,
+    eşzamanlı başlangıç `%0`, `lint_midi` 0 hata / 0 paralel 5'li uyarısı ile geçmiştir.

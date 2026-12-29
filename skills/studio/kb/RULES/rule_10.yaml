@@ -1,0 +1,72 @@
+# Kural kartı — Faz 1.6 (araştırıldı + reçete yazıldı + kabul testi doğrulandı)
+id: 10
+ad: "Oktav ve Tessitura Kaydırma (Aynı motifi oktav atlatarak enerji değiştirme)"
+faz: 1
+cilt: 1
+kategori: melodi
+etiketler: [melodi, enerji, register]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: kaydirma, deger: "±1 oktav (±12 yarım ses, nadiren ±24)", guvenilirlik: teorik, kaynak: "Cilt 1/7 + recipes/rule_10.py"}
+  - {ad: motif_birebir, deger: "pitch-class dizisi %100 korunur", guvenilirlik: ölçüldü, kaynak: "recipes/rule_10.py --seed 1 (pitch_class_identical=True)"}
+onkosul:
+  - "Motif DNA kaydı (Cilt 1 & Cilt 7)"
+celisir:
+  - {kural: 34, tip: soft, not: "Spektral el değiştirme ile aynı bölümde: biri seçilmeli"}
+yanlis_olur_ne_zaman:
+  - "Enstrüman aralığı dışına taşıyorsa (lint RANGE)"
+  - "Aynı bölümde Kural 34 ile birlikte kullanılırsa"
+kabul_testi:
+  - {arac: midi_analiz, kriter: "Pitch-class sırası aynı, oktav farklı"}
+  - {arac: lint_midi, kriter: "RANGE hatası yok"}
+loop_modu: uygun   # Oktav kaydırması sabit tempo ve armoni ızgarasında bölüm içi enerji kademesi kurar; loop dikişini bozmaz (dikey katmanlamayla da uyumlu).
+test_sonucu:
+  tarih: "2026-11-25"
+  komut: "python recipes/rule_10.py --seed 1 && python tools/lint_midi.py recipes/out/rule_10_seed1.mid --key 'C minor'"
+  deger: "section_a=[60,62,63,67,62], section_b=[72,74,75,79,74], pitch_class_identical=True, octave_shift=+12, lint=0 hata / 0 uyarı"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Aynı melodik motifi nota adlarını değiştirmeden bir oktav yukarı veya aşağı taşımak, dinleyicinin
+    belleğindeki tema bağını hiç koparmadan bölümün duygusal sıcaklığını ve enerji düzeyini kökten
+    dönüştürür. Orta-alt kayıtta samimi, içe dönük ve hüzünlü duyulan bir cümle, bir oktav yukarı
+    taşındığında aniden parlak, acil, parlayan ve doruğa tırmanan bir karakter kazanır. Eşlik
+    dokusu yoğunlaştığında melodinin sesini (fader) zorlamak yerine onu boş bir üst oktava çekmek,
+    miks headroom'unu harcamadan netlik ve psikoakustik projeksiyon üretir. Tersine bir doruk sonrası
+    aynı temayı bir oktav aşağı indirmek ("içine kapanma" etkisi) güçlü bir soğuma ve yakınlık hissi
+    doğurur. Kulak paketi (`t06` 0:57 ve `t10` 1:07) bu stratejinin portföydeki temel yükseltme aracı
+    olduğunu doğrulamıştır.
+  b_teori: |
+    Bir perdenin 1 oktav yukarı taşınması temel frekansı tam 2 katına ($f' = 2f$, $\Delta p = +12$
+    yarım ses) çıkarır; tüm harmonik seri aynı perde sınıfı ($p \bmod 12$) üzerinde hizalandığı için
+    işitsel gruplama (auditory grouping) aynı temanın kimliğini %100 korur (`teorik` — Edukate;
+    McAdams MTO 28.3). Üst oktava çıkıldığında akustik çalgıların (keman E teli, flüt C6+, piyano
+    C5–C6) spektral ağırlık merkezi (spectral centroid) yükselir ve eşliğin yoğunlaştığı 250–1000 Hz
+    bandındaki maskelenmeden kurtulur (`teorik` — Orchestration Analysis). Çoklu oktav katlamalarında
+    alt aralıklar geniş (oktav/5'li), üst aralıklar daha yakın tutularak orkestral denge korunur
+    (`teorik` — Open Music Theory *Core Principles of Orchestration*).
+  c_reaper_recete: |
+    REAPER 7.86 + `base_project.RPP` yönlendirmesi:
+      - `Strings/Orch -> Violin` (veya `Flute`): Bölüm A (ölçü 1–4) `VPO3\Strings\1st-violin-SOLO-PERF.sfz`
+        orta kayıt (C4–G4, CC1≈64, vel≈66); Bölüm B (ölçü 5–8) aynı motif +12 y.s. (C5–G5, CC1≈108, vel≈94).
+      - Eşlik: `Piano Bus -> Piano` (B3–A♭4 sabit orta kayıt) + `Bass -> Sub Bass` (C2–A♭2).
+      - Python reçetesi (`recipes/rule_10.py --seed 1`): `motifs/m01_arch_minor.json` DNA'sını `motif_ops.realize_pitches`
+        ile işler, `lint_midi.classify("Violin")` pratik aralığını (`[55, 103]`, `ölçüldü`) doğrular ve
+        A/B pitch-class özdeşliğini +12 y.s. kaymayla test eder.
+  d_yasak: |
+    - Enstrümanın pratik aralığı dışına taşırmak (ör. klarneti B♭6 üstüne, flütü C4 altına indirmek →
+      `lint_midi.py` RANGE ERROR, `ölçüldü`).
+    - Hızlı ve kıvrak bir melodiyi 3–4 farklı enstrümanla aynı anda 3 oktavda birden katlamak (çizgi
+      çevikliğini kaybeder ve ağır bloğa dönüşür, `teorik`).
+    - Aynı bölümde Kural 34 (Spektral El Değiştirme) ile birlikte uygulamak (`soft` çakışma: odak dağılır).
+  e_kaynaklar: |
+    - https://edukatesg.com/2026/08/29/how-music-works-orchestration-instrument-choice-register-doubling-blend-balance · Oktav katlama ve kaydırmanın perde sınıfı kimliğini koruyarak spektral enerji/parlaklık değiştirmesi · erişim: 2026-11-25 · teorik
+    - https://mtosmt.org/issues/mto.22.28.3/mto.22.28.3.mcadams.html · McAdams (MTO 28.3) orkestral gruplama taksonomisi: oktav/çoklu-oktav kaydırma ve tını kenarı parlatma · erişim: 2026-11-25 · teorik
+    - https://orchestrationanalysis.online/3-orchestration-methods-layout-instrument-distribution-and-segments · Eşlikten maskelenmeden sıyrılmak için üst oktav yerleşimi ve psikoakustik ayrışma · erişim: 2026-11-25 · teorik
+    - https://viva.pressbooks.pub/openmusictheorycopy/chapter/core-principles-of-orchestration · Kayıt dengesi ve oktav katlama ilkeleri · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar: `recipes/out/rule_10_seed1.mid` · `recipes/out/rule_10_seed1_midi_view.txt`
+    Gözlem: `midi_view.py` çıktısında `[1] Violin` 30 nota boyunca C4–G5 aralığında (vel μ=85, σ=13.2)
+    ilk 4 ölçüde C4–G4 (60–67), 5–8. ölçülerde birebir aynı pitch-class sırasıyla (`[0,2,3,7,2]`) C5–G5
+    (72–79, +12 y.s.) kaydına sıçramıştır; `Piano` B3–A♭4 bandında sabit kalarak üst oktav ayrışmasını
+    netleştirmiştir (`lint_midi`: 0 hata, 0 uyarı).

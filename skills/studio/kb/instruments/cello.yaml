@@ -1,0 +1,63 @@
+# Enstrüman kartı — Faz 3.2 (araştırıldı + Faz 0 lab/SFZ verisi + demo MIDI doğrulandı)
+id: cello
+ad: "Çello"
+aile: "yaylı"
+faz: 3
+anahtar_kelimeler: ["cello", "çello"]   # MIDI iz adında geçecek sözcükler (lint_midi eşlemesi)
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+aralik_pratik: [36, 84]   # C2 (36) - C6 (84) pratik aralık (VPO3 SFZ [36, 81], VSCO-2-CE [36, 77] ölçüldü)
+aralik_guvenilirlik: ölçüldü
+arastirma_odagi: "bas/tenor/melodi rolleri, register renkleri"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    Viyolanın tam bir oktav altında akortlu dört teli (**C2=36, G2=43, D3=50, A3=57**) olan,
+    transpoze etmeyen yaylı çalgıdır (`teorik` — Soundtrack Academy; Timbre & Orchestration
+    Resource). Pratik aralığı **C2–C6 (MIDI 36–84)** (`teorik`; VPO3 SFZ `[36, 81]`, VSCO-2-CE
+    `[36, 77]` `ölçüldü`). Bas, tenor ve üst sol anahtarında yazılır; kontrbas olmadan bile tek
+    başına güçlü ve dolgun orkestral bas temeli kurabilir (`teorik` — Timbre & Orchestration Resource).
+  b_register_renkleri: |
+    - **C teli (C2–G2, MIDI 36–43):** Görkemli, koyu, yoğun rezonanslı bas temeli; açık C2 çok
+      yüksek ağırlık ve tını derinliği sağlar (`teorik`).
+    - **G ve D telleri (G2–A3, MIDI 43–57):** Sıcak, bariton/tenor lirizm; çellonun doğal kalbi ve
+      insan sesine en yakın ifade bölgesi (`teorik`).
+    - **A teli (A3–C6, MIDI 57–84):** Parlak, tutkulu, yoğun ve orkestrayı yaran solo/tenor şarkı
+      bölgesi; viyola topluluğunu unison katlamada çok yüksek karakter taşır (`teorik` — Any Old Music).
+  c_artikulasyon_ve_nefes: |
+    Legato/sustain, détaché, spiccato/staccato, pizzicato, tremolo ve con sordino artikülasyonlarını
+    yüksek ifade genişliğiyle çalar (`teorik`). Uzun yayda `VPO3 cello-SEC-PERF.sfz` veya
+    `cello-SOLO-PERF.sfz` yamalarında `CC1` ile tını+dinamik kemer eğrisi yazılır; `VSCO-2-CE`
+    yamalarında CC tepkisi olmadığından REAPER Volume Envelope kullanılır (`ölçüldü`).
+  d_aranjedeki_roller: |
+    - Orkestral bas omurgası (kontrbasın bir oktav üstü), lirik tenor/bariton ana melodi,
+      polifonik kontra-melodi (Kural 16), soru-cevap (Kural 9), pedal bas (Kural 20), solo çözülme
+      kapanışı (Kural 40) ve gölge bas üst katmanı (Kural 19).
+  e_banka_ve_lab: |
+    - **Faz 0 lab ölçümleri (`lab/velocity_table.json`, 2026-11-25, `ölçüldü`):**
+      - `vpo3_cello_solo_sustain`: dinamik aralık **36.73 dB** (`−52.76 → −16.03 dBFS`),
+        **monoton `True`**, medyan onset **44.63 ms** (`30.59–114.65 ms` → Kural 30 telafi **−45 ms**).
+      - `vsco_cello_ens_susvib`: dinamik aralık **45.74 dB** (`−64.30 → −18.56 dBFS`),
+        **monoton `True`**, medyan onset **8.39 ms** (`v≥64`'te `1.97–15.99 ms`, ancak `v=32/48`'de
+        **332–533 ms** gecikme! `v<64` ritmik pasajlarda kullanma).
+    - **SFZ yama haritası (`ölçüldü`):**
+      - VPO3 Topluluk: `Strings\cello-SEC-PERF.sfz` (51 bölge, `[36, 81]`, 3 velocity katmanı),
+        `cello-SEC-PERF-KS-C6.sfz` (139 bölge), `cello-SEC-staccato.sfz` (40 bölge, `atk 0.001 s`),
+        `cello-SEC-pizzicato.sfz` (24 bölge, `atk 0.03 s`).
+      - VPO3 Solo: `Strings\cello-SOLO-PERF.sfz` (67 bölge, `[36, 81]`), `cello-SOLO-PERF-KS-C6.sfz` (136 bölge).
+      - VSCO-2-CE: `CelloEnsSusVib.sfz` (27 bölge, `[36, 77]`, 4 velocity katmanı), `CelloEnsSpic.sfz` (52 bölge),
+        `CelloEnsPizz.sfz` (52 bölge), `CelloEnsTrem.sfz` (25 bölge).
+  f_yazim_hatalari: |
+    - C2 (MIDI 36) altına yazmak (`lint_midi.py` RANGE ERROR) veya VPO3/VSCO'da A5 (81) / F5 (77)
+      üstüne çıkıp sessiz tuşlara düşmek (`ölçüldü`).
+    - C2–G2 alt kayıtta yakın 3'lü/2'li divisi yazmak (`LOW_MUD` doğuşkan çatışması; alt divisi
+      yalnızca 5'li veya oktav olmalıdır, `teorik` — Timbre & Orchestration Resource).
+    - `vsco_cello_ens_susvib` ile `v ≤ 48` hızlı ritmik pasaj yazmak (332–533 ms geç başlar, `ölçüldü`).
+  g_kaynaklar: |
+    - https://timbreandorchestration.org/all-instruments/cello/in-depth · Çellonun tek başına bas rolü, alt kayıtta divisi 5'li/oktav kuralı ve viyola ile harmanlama · erişim: 2026-11-25 · teorik
+    - https://soundtrack.academy/string-instruments · Çello C2–C6 aralığı, bas/tenor anahtar kullanımı ve sıcak/dolgun tını · erişim: 2026-11-25 · teorik
+    - https://motifkit.com/instrument-families · Senfonik orkestrada çello bölüm sayısı (8–12) ve bas/tenor çift görevi · erişim: 2026-11-25 · teorik
+  h_gorsel_kanit: |
+    Demo MIDI: `recipes/out/instruments/cello_demo.mid` · Görünüm: `recipes/out/instruments/cello_demo_midi_view.txt`
+    Lint (`--key "C minor"`): 0 hata, 0 uyarı (`ölçüldü`, 2026-11-25).
+    `midi_view.py` gözlemi: `[1] Cello · nota=10 · aralık C2-C4 · vel μ=85 σ=14.2 · maks.eşzamanlı=1` —
+    C2 açık tel temelinden A-teli lirik C4 doruğuna yükselip C3'te dinginleşen tek-sesli hat ve
+    `CC1 (58→114→48)` cümle eğrisi doğrulanmıştır.

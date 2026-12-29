@@ -1,0 +1,7 @@
+{
+  "name": "motifwright",
+  "owner": { "name": "Etem" },
+  "plugins": [
+    { "name": "motifwright", "source": "./", "description": "Virtual composer: brief, MIDI, checks, critique (English + Turkish)." }
+  ]
+}

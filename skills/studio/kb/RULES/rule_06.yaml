@@ -1,0 +1,65 @@
+# Kural kartı — Faz 1.17 (araştırıldı + reçete yazıldı + kabul testi doğrulandı)
+id: 6
+ad: "Senkoplu Off-Beat Groove ve Negatif Ritim (1. vuruş yerine 1.5 / 4.5 anticipation)"
+faz: 1
+cilt: 2
+kategori: ritim
+etiketler: [ritim, senkop, groove]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: anticipation, deger: "1.5 / 4.5 vuruşları (1. vuruştan sekizlik önce; demo: %61.5)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_06.py --seed 1"}
+  - {ad: downbeat_orani, deger: "kullanılan bölümde ≤ %60 (demo: %7.7)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_06.py --seed 1"}
+onkosul: []
+celisir: []
+yanlis_olur_ne_zaman:
+  - "Oyun içi loop'ta 1. ölçünün 1. vuruşu hiç duyulmazsa döngü noktası kaybolur"
+  - "Tüm parçada aralıksız uygulanırsa temel nabız (tactus) sıfırlanır (metric resetting)"
+kabul_testi:
+  - {arac: midi_analiz, kriter: "İlgili bölümde downbeat onset oranı ≤ %60"}
+  - {arac: midi_analiz, kriter: "Anticipation onset oranı ≥ %25"}
+loop_modu: dikkat   # Loop gövdesinde çok canlı groove verir; ancak 1. ölçünün 1. vuruşunda nabız çapası mutlaka duyulmalı ve son ölçünün 4.5 erken vuruşu loop dikişiyle uyumlu bağlanmalıdır.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut: "python recipes/rule_06.py --seed 1 && python tools/lint_midi.py recipes/out/rule_06_seed1.mid --key 'C minor'"
+  deger: "events=26, downbeat_ratio=0.0769 (<=0.60), anticipation_ratio=0.6154 (>=0.25), lint=0 hata / 0 uyarı"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Akor veya bas vuruşunu beklenen 1. vuruş yerine yarım vuruş erken (4.5 / 1.5 anticipation)
+    getirip asıl 1. vuruşu sessiz veya bağlı (negatif ritim) bırakmak, müziğe anında elastik bir
+    ileri çekim ve canlı "groove" kazandırır. Düz 1-2-3-4 vuruşları makine gibi ağırlaşırken,
+    negatif ritim dinleyicinin bedeninde eksik bırakılan güçlü vuruşu zihnen tamamlama dürtüsü
+    doğurur. Özellikle karanlık-sinematik parçalarda davul eklemeden bile ritmik gerilim ve hareket
+    hissi kurmanın en zarif yoludur.
+  b_teori: |
+    Longuet-Higgins & Lee'nin hesaplamalı senkop modeline göre senkop, metrik olarak zayıf bir
+    konumdaki notanın metrik olarak güçlü bir konumdaki sessizliğin (rest) veya bağın hemen önüne
+    gelmesiyle ölçülür (`teorik` — PMC3989225 *Syncopation, Body-Movement and Pleasure in Groove*).
+    Bilişsel deneylerde orta düzeyde senkop motor korteksi ve bedensel eşzamanlanmayı en üst düzeye
+    çıkarırken, aşırı senkop dinleyicinin içsel nabzını kaybetmesine (*metric resetting*, Fitch &
+    Rosenfeld 2007) yol açar (`teorik`). Bu nedenle 4 ölçülük bir döngüde 1. ve 5. ölçülerde temel
+    1. vuruş çapası korunurken, ara ölçülerde downbeat boş bırakılıp `1.5`, `2.5`, `4.5` (3.5 ofset)
+    vurgulanır (`downbeat_ratio=0.0769 ≤ 0.60`, `anticipation_ratio=0.6154 ≥ 0.25`, `ölçüldü`).
+  c_reaper_recete: |
+    REAPER 7.86 + `base_project.RPP` yönlendirmesi:
+      - `Piano Bus -> Piano` (`SSO Grand Piano.sfz`, kuru/pedalsız, onset 1.45 ms `ölçüldü`) + `Bass -> Sub Bass`:
+        1. ve 5. ölçülerde vuruş `1.0` çapası, tüm diğer ölçülerde `1.0` boş bırakılıp `3.5` (4.5
+        anticipation), `1.5` ve `2.5` konumlarına aksanlı vuruş (`vel 88–96`).
+      - İsteğe bağlı: Arka planda çok düşük seviyeli sabit bir nabız (hi-hat veya nabız pad) temel
+        metreyi koruyarak senkopun "tug" (çekme) hissini belirginleştirir (`teorik` — Master the Score).
+      - Python reçetesi: `recipes/rule_06.py --seed 1`.
+  d_yasak: |
+    - Temel nabzı (1. vuruşu) 16+ ölçü boyunca hiçbir enstrümanda duyurmamak: dinleyici `4.5`
+      vuruşunu yeni `1.0` sanmaya başlar (*metric resetting*) ve senkop algısı sıfırlanır (`teorik`).
+    - Yavaş atak süreli yaylılarla (`vpo3_violin_sec_sustain`, onset 128 ms `ölçüldü`) 1/8 senkop
+      anticipation yazmak: keskin ritmik çekim bulanır; hızlı atak (<15 ms) çalgılar seçilmelidir.
+  e_kaynaklar: |
+    - https://www.masterthescore.com/article/syncopation · Off-beat konumu ile gerçek senkop (güçlü vuruşun sessiz bırakılması / anticipation) ayrımı · erişim: 2026-11-25 · teorik
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC3989225 · Longuet-Higgins & Lee senkop modeli, motor korteks uyarımı ve groove'da ters-U haz ilişkisi · erişim: 2026-11-25 · teorik
+    - https://web.uvic.ca/~aschloss/course_mat/MUS%20511/ARTICLES%20AND%20REFS%20FOR%20320/FitchRosenfeld20071.pdf · Aşırı senkopun nabız algısını sıfırlaması (metric resetting) ve bilişsel sınırları · erişim: 2026-11-25 · teorik
+    - https://www.embs.org/pulse/articles/syncopation-and-its-perceptions · Senkoplu cümlelerin düz ritimlere göre daha yüksek keyif ve uyarılma etkisi (IEEE Pulse) · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar: `recipes/out/rule_06_seed1.mid` · `recipes/out/rule_06_seed1_midi_view.txt`
+    Gözlem: `midi_view.py` 8 ölçüde 26 ritmik olay içinde yalnızca 1. ve 5. ölçülerde 1. vuruşun
+    çaldığını (`downbeat_ratio=7.7%`), olayların `%61.5`'inin `1.5` ve `4.5` erken senkop
+    konumlarında toplandığını doğrulamıştır (`lint_midi`: 0 hata, 0 uyarı).

@@ -1,0 +1,66 @@
+# Kural kartı — Faz 1.25 (araştırıldı + reçete yazıldı + kabul testi doğrulandı)
+id: 22
+ad: "Kademeli Katman Soyma (Fade-out yerine her 4 ölçüde bir enstrüman çekme)"
+faz: 1
+cilt: 2
+kategori: form
+etiketler: [form, kapanis, outro]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: adim, deger: "her 4 ölçüde 1 katman eksilir", guvenilirlik: ölçüldü, kaynak: "recipes/rule_22.py --seed 1 ([4,3,2,1])"}
+  - {ad: sira, deger: "en yoğun → en yalın (Drums → Piano → Sub Bass → Harp)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_22.py"}
+onkosul: []
+celisir:
+  - {kural: 11, tip: soft, not: "11 = DORUK anında çıkarma; 22 = OUTRO'da kademeli soyma. Birbirini ikame etmez"}
+yanlis_olur_ne_zaman:
+  - "Oyun içi loop gövdesinde (director.py LOOP_UNSAFE={22,31,40} -> kesinlikle kapsam 'lineer')"
+  - "2 dakikadan kısa parçada 16 ölçülük uzun soyulma orantısız durur"
+kabul_testi:
+  - {arac: midi_analiz, kriter: "Outro'da aktif iz sayısı her 4 ölçüde 1 azalır"}
+loop_modu: uygun_degil   # Kademeli enerji ve katman soyulması parçayı kapanışa/sessizliğe götürür; oyun loop gövdesinde kullanılırsa başa dönerken sert enerji kopması oluşur (director.py LOOP_UNSAFE).
+test_sonucu:
+  tarih: "2026-11-25"
+  komut: "python recipes/rule_22.py --seed 1 && python tools/lint_midi.py recipes/out/rule_22_seed1.mid --key 'C minor'"
+  deger: "outro_bars=16, active_tracks_per_4bar_block=[4,3,2,1], decreases_by_1_every_4bars=True, loop_modu=uygun_degil, lint=0 hata / 0 uyarı"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Parçayı master fader'ı aşağı çekerek mekanik bir fade-out ile bitirmek yerine, her 4 ölçüde bir
+    enstrümanı en yoğundan en yalına doğru sahneden çekmek (davul → akor/eşlik → bas → tek kırılgan
+    enstrüman), dinleyiciye doğal, saygılı ve duygusal olarak tatmin edici bir veda sunar. Her
+    katman çıktığında kalan enstrümanların gizli ayrıntıları açığa çıkar; son 4 ölçüde tek başına
+    kalan arp veya piyano tüm parçanın duygusal özünü çıplak biçimde belleğe kazır. Kulak paketinde
+    `t04`, `t06`, `t07`, `t09` ve özellikle `t11` (2:49–3:45 iki aşamalı soyulma) bu tekniğin
+    portföydeki doğal kapanış imzası olduğunu göstermiştir.
+  b_teori: |
+    Eksiltmeli aranje (subtractive arranging) yaklaşımının zamansal kapanış uygulamasıdır (`teorik` —
+    Making Music by Ableton; SoundBridge; Yamaha Creator Pass). $N$ aktif katmanlı bir kapanışta
+    4 ölçülük adımlarla $N \to N-1 \to \dots \to 1$ azalışı, dinleyicinin uyarılma düzeyini (arousal)
+    kademeli indirirken armonik döngüyü ve nabzı korur (`recipes/rule_22.py`: `[4, 3, 2, 1]`,
+    `ölçüldü`). `RULES/CONFLICTS.md` uyarınca Kural 11 doruk anındaki ani negatif alan şokudur;
+    Kural 22 ise yalnızca outro'da uygulanır ve `director.py` tarafından `LOOP_UNSAFE = {22, 31, 40}`
+    sınıfında zorunlu `kapsam: lineer` denetimine tabidir (`ölçüldü`).
+  c_reaper_recete: |
+    REAPER 7.86 + `base_project.RPP` yönlendirmesi (16 ölçülük lineer outro):
+      - Ölçü 1–4 (4 iz): `Drums` + `Piano` + `Sub Bass` + `Harp`.
+      - Ölçü 5–8 (3 iz): `Drums` çıkar (son vuruşun kısa reverb kuyruğu kalır).
+      - Ölçü 9–12 (2 iz): `Piano` çıkar; `Sub Bass` + `Harp` sakinleşir (vel −10).
+      - Ölçü 13–16 (1 iz): `Sub Bass` çıkar; yalnızca `Harp` (`VPO3 harp-sustain.sfz`, vel ~45) son
+        akor/sus2 tınlaması ve `Return: Reverb B` doğal sönümüyle biter.
+      - Python reçetesi: `recipes/rule_22.py --seed 1`.
+  d_yasak: |
+    - Oyun içi sürekli döngü (`mod: oyun`, `kapsam: ikisi/loop`) içine koymak (`director.py` HATA,
+      `loop_modu: uygun_degil`, `ölçüldü`).
+    - Ters sırayla soymak (melodiyi ilk çekip son 4 ölçüde yalnız kuru davul/hi-hat bırakmak — bilinçli
+      ritmik kapanış gerekçesi yoksa duygusal bağ kopar).
+    - Kural 11'in yerine doruk ortasında 16 ölçülük soyma yapmak (enerji tamamen söner).
+  e_kaynaklar: |
+    - https://makingmusic.ableton.com/arranging-as-a-subtractive-process · Eksiltmeli aranje ile katmanları yontarak zaman çizelgesi kurma · erişim: 2026-11-25 · teorik
+    - https://soundbridge.io/en/how-to-arrange-a-song-a-guide-for-songwriters · Outro tasarımında kademeli katman soyma (gradually strip layers) ve eksiltme yöntemi · erişim: 2026-11-25 · teorik
+    - https://yamahacreators.com/resources/how-to-arrange-music · Katman çıkararak enerji indirme ve aranje dengesi · erişim: 2026-11-25 · teorik
+    - https://www.avid.com/pro-tools/learn/music-arrangement · Kapanış ve breakdown bölümlerinde birkaç öğeye soyulma stratejisi · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar: `recipes/out/rule_22_seed1.mid` · `recipes/out/rule_22_seed1_midi_view.txt`
+    Gözlem: `midi_view.py` 16 ölçülük kapanışta ölçü 1–4 arası 4 izin (`Drums, Harp, Piano, Sub Bass`),
+    ölçü 5–8 arası 3 izin (`Drums` çıktı), ölçü 9–12 arası 2 izin (`Piano` çıktı) ve ölçü 13–16 arası
+    yalnızca `[1] Harp` izinin kaldığını (`[4,3,2,1]`, vel 76→45) doğrulamıştır (`lint_midi`: 0 hata, 0 uyarı).

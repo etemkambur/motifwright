@@ -1,0 +1,40 @@
+# Stil profili v2 — Botanik Uzay / Organic Cosmic Chill
+# Sıfır taklit: tüm estetik ilkeler soyut teori, frekans/velocity matematiği ve REAPER parametreleriyle tanımlıdır.
+ad: botanical_cosmic_chill
+ozet: "derin analog uzay synth sıcaklığı ile yakın mikrofonlu sıcak organik enstrümanların birleştiği, tizsiz, gürültüsüz, kesintisiz akışlı huzurlu melez dil"
+turetildigi_kartlar: []
+tempo_bpm: {min: 56, max: 82, guvenilirlik: teorik}
+tonalite_tercihi: [major, minor, lydian]   # Dorian ve Mixolydian KESİNLİKLE YASAK
+armonik_sozluk: [maj7, add9, sus2, m9, m7, maj9, m6, chromatic_mediant, modal_interchange_iv]
+ritim_yogunlugu: {onset_per_bar_min: 1, onset_per_bar_max: 12, guvenilirlik: sezgisel}
+tipik_kadro:
+  - "pad_ve_uzay: TAL-U-No-62 sıcak analog pad (NOISEVOLUME=0, HPF >= 140 Hz, yumuşak LPF hareketi)"
+  - "klavye_yakın: yakın-mikrofonlu Felt Piano ve Warm Rhodes (velocity tavanı <= 78, micro-rolled akorlar, 3.6 kHz keçe rafı)"
+  - "bas_temel: derin yuvarlak mono Sub Bass + sıcak alt-orta bas gölgesi (140 Hz altı %100 mono)"
+  - "orta_oktav_renk: orta oktav yumuşak Vibrafon (Faz 2+), filtreli yumuşak analog pluck (Faz 2+), sıcak temiz Ambient Gitar (uygun faz)"
+  - "alt_orta_battaniye: yalnızca alt-orta (150-600 Hz) sarıp sarmalayan yumuşak çello/viyola yaylı pedi (solo keman/flüt/klarnet yok)"
+tercih_edilen_kurallar: [3, 5, 17, 19, 20, 24, 25, 28, 30, 31, 34, 36, 37, 38]
+kacinilacak_kurallar: [1, 2, 7, 15, 29, 33, 40]   # K1 mekanik ostinato, K2 vakum kesintisi, K7 aşırı uçurum, K40 leitmotif dönüşü yasak
+miks_hedefleri:
+  integrated_lufs: {min: -21.0, max: -14.5, guvenilirlik: teorik}
+  lra_lu: {min: 4.5, max: 11.0, guvenilirlik: teorik}
+  true_peak_dbtp_max: -1.0
+  low140_side_to_mid_db_max: -20.0
+  mono_fold_loss_db_min: -1.5
+  piano_bus_hf_above_4k_pct_max: 0.05
+  melody_pitch_ceiling_midi: 79   # G5 sert tavan (tercihen B4-E5 / MIDI 71-76)
+  piano_rhodes_velocity_ceiling: 78
+  high_freq_rolloff_hz: 8500
+  intro_max_leadin_s: 2.5
+  outro_max_tail_s: 3.0
+  mid_track_silence_drop_forbidden: true
+yasaklar:
+  - "sanatçı, grup, parça veya oyun adı kullanımı"
+  - "Dorian ve Mixolydian modları, arp arpejleri, solo flüt/klarnet/keman oda kombinasyonları, barok/oynak pizzicato"
+  - "doğa ses efektleri (rüzgar, yağmur, su, kuş), vinyl cızırtısı, kaset hiss/noise"
+  - "C6-E6 tiz melodiler (> G5 / MIDI 79)"
+  - "1-2 ölçülük birebir kopya motif/ostinato döngüleri (4-8 ölçülük makro cümle zorunlu)"
+  - "parça ortası yapay sessizlik (-50 dBFS duraksama), >3 sn giriş boşluğu, >3 sn ölü kapanış"
+  - "albüm genelinde ortak leitmotif kullanımı"
+  - "sert rock/EDM davulu, fuzz gitar, korku filmi yaylı gıcırtısı"
+guvenilirlik: teorik

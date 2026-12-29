@@ -1,0 +1,59 @@
+# Enstrüman kartı — Faz 2.3 (araştırıldı + Faz 0 lab verisi + demo MIDI doğrulandı)
+id: timpani
+ad: "Timpani"
+aile: "vurmalı"
+faz: 2
+anahtar_kelimeler: ["timpani", "timp", "tympani"]   # MIDI iz adında geçecek sözcükler (lint_midi eşlemesi)
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+aralik_pratik: [36, 60]   # C2 (36) - C4 (60); standart 4'lü orkestra seti D2-A3 [38, 57], 5'li +20" ile C4 [60] (ölçüldü: VSCO/VPO3)
+aralik_guvenilirlik: ölçüldü
+arastirma_odagi: "akort aralığı, glissando, roll, ritmik/gerilim rolü"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    Bakır/fiberglas parabolik gövde üzerine gerilmiş derinin pedal mekanizmasıyla akortlandığı perdeli
+    orkestra vurmalısıdır (teorik). Duyulduğu gibi (transpoze etmeden) bas anahtarında yazılır. Her kazan
+    yaklaşık tam beşli (~7 yarım ses) akort aralığına sahiptir; standart 4'lü orkestra seti (32", 29",
+    26", 23") D2–A3 [38, 57], 20" pikolo kazan eklenince F3–C4 ile toplam D2–C4 aralığını kapsar
+    (teorik; VSCO `Timpani.sfz` ve VPO3 `timpani-hit.sfz` [36, 60] C2–C4 ölçüldü). İki bagetle en fazla
+    2 kazan eşzamanlı vurulabilir (teorik).
+  b_register_renkleri: |
+    - 32" / 29" alt kazanlar (D2–C3, MIDI 38–48): Derin, gök gürültüsü benzeri, uzun sönümlü (~3–5 s)
+      gövde; çok düşük gerginlikte perde bulanıklaşır (teorik).
+    - 26" orta kazan (B♭2–F3, MIDI 46–53): En dengeli perde netliği ve darbe gücü; temel-dominant (I–V)
+      kadans vurgularının ana taşıyıcısı (teorik).
+    - 23" / 20" üst kazanlar (D3–C4, MIDI 50–60): Gergin deri, kısa ve keskin artikülasyon, belirgin
+      perde odağı; dramatik ritmik figürlerde net keser (teorik).
+  c_artikulasyon_ve_nefes: |
+    Tek vuruş (yumuşak/orta/sert keçe baget), tek-kazan roll (tremolo, ppp→fff devasa gerilim kabarması),
+    iki-kazan tremolo ve pedal glissando (~tam beşliye kadar, roll sırasında da uygulanabilir) başlıca
+    artikülasyonlardır (teorik). Doğal çınlama ~3–5 s sürdüğü için hızlı armoni değişimlerinde el ile
+    susturma (muffling / damp) gerekir; gerçekçi akort değişimi için orta tempoda 3–4 ölçü boşluk
+    bırakılır ve sessiz pasajlarda pedal değişimi yazılmaz (teorik).
+  d_aranjedeki_roller: |
+    - Makro dinamik kreşendo (roll), doruk noktası darbesi, armonik kök/beşli alt-vurgusu ve ön-patlama
+      vakumu (Kural 2) sonrası giriş darbesi.
+    - Güçlü kural eşleşmeleri: Kural 2 (vakum sonrası patlama), Kural 7 (dramatik dinamik uçurum),
+      Kural 14 (çok perdeli ark), Kural 35 (sert baget keskin atak vs. yumuşak roll kabarması),
+      Kural 38 (alt enerjisi 140 Hz altında mono tutulmalı).
+  e_banka_ve_lab: |
+    - Birincil VSCO-2-CE (5 velocity katmanlı): `C:\SoundBanks\VSCO-2-CE\VSCO-2-CE-1.1.0\Timpani.sfz`
+      (28 bölge, tuş [36, 60], **5 velocity katmanı**, `ampeg_attack=5 ms`, 0 eksik örnek) ve
+      `TimpaniRolls.sfz` (10 bölge, [36, 60], 2 vel katmanı, `atk=5 ms`, ölçüldü).
+    - Alternatif VPO3 (keyswitch destekli): `Percussion\timpani-KS-C6.sfz` (39 bölge, [36, 60]),
+      `timpani-hit.sfz` (14 bölge, [36, 60], `atk=30 ms`), `timpani-roll.sfz` (25 bölge, [36, 60], 0 eksik
+      örnek, ölçüldü).
+  f_yazim_hatalari: |
+    - 2'den fazla eşzamanlı nota yazmak (tek oyuncunun yalnızca 2 eli vardır, teorik).
+    - Aynı pasajda 4–5'ten fazla farklı perdeyi aralıksız kromatik melodi gibi yazmak (kazan sayısı ve
+      pedal akort süresi sınırı, teorik).
+    - Sub-bas sinüs (Kural 19) ile aynı `45–75 Hz` bölgesinde susturmasız yoğun timpani roll'u çarpıştırmak
+      (düşük frekans maskelemesi ve True Peak taşması, teorik).
+    - Stereo genişletme veya uzun kesimsiz reverb ile timpaniyi çamurlaştırmak (Reverb return HPF ≥220 Hz, ölçüldü).
+  g_kaynaklar: |
+    - https://rareinstrument.com/timpani · 32"/29"/26"/23"/20" kazan boyutları, tam beşli akort aralıkları ve pedal sistemleri · erişim: 2026-11-25 · teorik
+    - https://hansenmedia.net/courses/orchestration/lessons/timpani · Timpani notasyonu, ~tam beşli kazan aralığı, glissando, roll ve 3–4 ölçülük akort değişim kuralı · erişim: 2026-11-25 · teorik
+  h_gorsel_kanit: |
+    Demo MIDI: `recipes/out/instruments/timpani_demo.mid` · Görünüm: `recipes/out/instruments/timpani_demo_midi_view.txt`
+    Lint (`--key "C minor"`): 0 hata, 0 uyarı (ölçüldü, 2026-11-25).
+    `midi_view.py` gözlemi: `[1] Timpani · nota=8 · aralık G2-C3 · vel μ=88 σ=13.5 · maks.eşzamanlı=1` —
+    yalnızca iki kazan (C3 tonik + G2 dominant) üzerinde 68→112 dinamik kreşendo ile gerçekçi timpani yazımı doğrulanmıştır.

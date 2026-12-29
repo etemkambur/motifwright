@@ -1,0 +1,74 @@
+# Kural kartı — Faz 2.16 (araştırıldı, reçete + yan zincir korelasyon ölçümü + görsel kanıt doğrulandı)
+id: 39
+ad: "Dinamik Reverb Ducking (nota çalarken yankıyı kısma, cümle sonunda açma)"
+faz: 2
+cilt: 4
+kategori: miks
+etiketler: [miks, reverb, dinamik]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: duck_miktari, deger: "-3…-8 dB (demo ölçüldü: aktif cümlede -6.0 dB GR)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_39_seed1_report.json"}
+  - {ad: attack_release, deger: "atak 12 ms (hızlı) / salım 220 ms (cümle boşluğuna uyumlu)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_39_seed1_report.json"}
+  - {ad: ters_iliski_korelasyonu, deger: "kuru aktivite vs reverb kazancı r = -0.979 (<= -0.70 PASS)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_39_seed1_report.json"}
+onkosul:
+  - "base_project.RPP 4-kanal ReaComp yan zincir yönlendirmesi (ch3-4, lab/vst3_params.json)"
+celisir:
+  - {kural: 37, tip: soft, not: "Pre-delay sabit tutulmalı (demo: 50 ms sabit)"}
+yanlis_olur_ne_zaman:
+  - "Ducking miktarı >-10 dB olup belirgin nefes/pompalama duyuluyorsa"
+  - "Çok hızlı ve aralıksız 1/16 nota akışında (boşluk olmadığı için reverb sürekli kısık kalır)"
+  - "Kural 37 ile birlikte pre-delay de eşzamanlı modüle edilirse (yüzen mekan hissi)"
+kabul_testi:
+  - {arac: measure, kriter: "Reverb return enerjisi nota yoğunluğuyla ters ilişkili"}
+loop_modu: uygun   # Sabit eşikli yan zincir ducking loop dikişinde son cümlenin kuyruğu başa sarıldığında doğal biçimde çalışır.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut_recete: "python kb/recipes/rule_39.py --seed 1"
+  komut_lint: "python kb/tools/lint_midi.py kb/recipes/out/rule_39_seed1.mid --key 'C major'"
+  olculen: {key_vs_reverb_gain_corr: -0.979, active_phrase_duck_db: -6.0, peak_gr_db: -6.0, fixed_predelay_ms: 50.0, true_peak_dbtp: -4.22}
+  lint_sonucu: "0 hata, 0 uyarı (8 nota, 2 iz)"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Dinamik reverb ducking, hem son derece yakın, temiz ve anlaşılır bir ön plan melodisi hem de
+    devasa, görkemli ve sinematik bir yankı mekanını aynı anda mümkün kılar. Melodi notaları aktif
+    olarak çalarken yan zincir kompresör yankıyı nazikçe geri çektiği için notaların kenarları ve
+    armonik geçişleri çamurlaşmaz; cümle bittiği veya kısa bir nefes boşluğu açıldığı anda ise
+    yankı zarifçe yükselip boşluğu doldurur. Bu mekanizma büyük katedral/salon reverb'lerini küçük
+    hoparlörlerde bile boğulmadan kullanabilmenin anahtarıdır.
+  b_teori: |
+    Reverb return izinin kazancı $g_{\text{rev}}(t)$, kuru anahtar (key) kaynağının zarf takipçisi
+    $e_{\text{dry}}(t)$ (atak $\tau_a \approx 10\text{–}15\text{ ms}$, salım $\tau_r \approx 180\text{–}300\text{ ms}$)
+    ile ters orantılı bastırılır (teorik): nota aktifken $G_{\text{GR}} \in [-3, -8]\text{ dB}$,
+    cümle boşluğunda $G_{\text{GR}} \to 0\text{ dB}$. Böylece aktif nota sırasındaki doğrudan/yankılı
+    oranı (D/R) +6 dB iyileşerek zamansal maskeleme azaltılır, boşlukta ise tam RT60 atmosferi geri
+    kazanılır (teorik). `recipes/rule_39.py` ölçümünde 50 ms bloklarda kuru aktivite ile reverb kazancı
+    arasında Pearson ters korelasyonu `r = -0.979` ve aktif cümlede `-6.0 dB` bastırma (50 ms sabit
+    pre-delay ile) doğrulanmıştır (`ölçüldü`).
+  c_reaper_recete: |
+    REAPER 7.86 sabit şablon kurulumu (`templates/base_project.RPP` + `lab/vst3_params.json`, `ölçüldü`):
+      1. `Return: Reverb B (Long Pre-Delay)` izinin kanal sayısı `NCHAN 4` yapılır.
+      2. `Melody Bus` → `Return: Reverb B` ikinci bir send: `Audio 1/2 -> 3/4` (pre-fader veya
+         post-fader yan zincir anahtarı).
+      3. `Return: Reverb B` FX zinciri sırası: `ReaEQ` (250 Hz HPF) → `ReaVerbate` (sabit pre-delay
+         50 ms, `Dry=0`, `Wet=1.0`) → `ReaComp` (`AudIn = Auxiliary Input L+R` ch3-4, `Ratio ≈ 4:1`,
+         `Attack = 10–15 ms`, `Release = 200–250 ms`, `Threshold` aktif notada `-4…-6 dB GR` verecek
+         şekilde ayarlanır).
+      4. Referans DSP + ters korelasyon ölçüm kodu: `recipes/rule_39.py --seed 1`.
+  d_yasak: |
+    - `-12 dB` ve üzeri aşırı ducking uygulamak: cümle sonlarında yankı doğal açılmak yerine "nefes
+      çeken/pompalayan" yapay bir dalga üretir.
+    - Aralıksız hızlı 1/16 ostinato'ya uygulamak: boşluk bulunmadığı için yankı hiç açılamaz; bunun
+      yerine kısa pre-delay'siz oda veya daha düşük send seviyesi kullanılır.
+    - Kural 37 ile birlikte pre-delay'i de otomasyonla oynatmak (`RULES/CONFLICTS.md`: pre-delay sabit).
+  e_kaynaklar: |
+    - https://mastering.com/improve-reverb-with-sidechain-ducking · Yan zincir (sidechain) kompresörle reverb ducking yönlendirmesi, eşik ve salım ayarı · erişim: 2026-11-25 · teorik
+    - https://slatedigital.com/mixing-reverb · Reverb netliği için yan zincir ducking ve kuru/ıslak dengesi · erişim: 2026-11-25 · teorik
+    - https://soundbridge.io/en/reverb-and-delay-tips-for-cleaner-deeper-mixes · Temiz ve derin miksler için reverb kuyruk kontrolü ve tempo uyumlu salım · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar:
+      - `renders/phase2/rule_39/rule_39_seed1_after_view.png`, `renders/phase2/rule_39/rule_39_seed1_before_view.png`
+      - `renders/phase2/rule_39/rule_39_seed1_midi_view.txt` ve `recipes/out/rule_39_seed1_report.json`
+    Gözlem: `after_view.png` Mel-spektrogramında 0.4–2.8 s ve 5.2–7.6 s aktif melodi cümleleri
+    sırasında yankı örtüsü sıkıca geri çekilmiş (`active_duck=-6.0 dB`), cümle sonundaki 2.8–5.2 s
+    ve 7.6–10.0 s boşluklarında ise uzun yankı kuyruğu pürüzsüzce açılmıştır (`key_vs_rev_corr=-0.979`, PASS).

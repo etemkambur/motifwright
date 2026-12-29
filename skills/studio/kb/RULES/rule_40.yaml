@@ -1,0 +1,90 @@
+# Kural kartı — Faz 3.6 (araştırıldı + motif_ops.py + recipes/rule_40.py doğrulandı)
+id: 40
+ad: "Hafızada İz Bırakan Çözülme Kapanışı (Lingering Afterimage — yavaşlatılmış solo leitmotif)"
+faz: 3
+cilt: 5
+kategori: form
+etiketler: [form, kapanis, leitmotif]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: tempo_dusus, deger: "%15-30 S-eğrisi final ritardando (demo: -21.7%, 92->72 BPM)", guvenilirlik: ölçüldü}
+  - {ad: kadro, deger: "solo (son 8-16 ölçüde aktif iz sayısı = 1)", guvenilirlik: ölçüldü}
+  - {ad: motif_eslesme, deger: "≥ 0.80 aralık profili kosinüs benzerliği (demo: 1.000, augmentation 2.0x)", guvenilirlik: ölçüldü}
+onkosul:
+  - "Motif DNA kaydı (motifs/*.json + intents/*.json 'motifler' alanı, ZORUNLU, ölçüldü)"
+celisir:
+  - {kural: 25, tip: soft, not: "25 ile birlikte 'havada' kapanış; en azından kök/beşli çözüm ipucu bırak"}
+yanlis_olur_ne_zaman:
+  - "Oyun içi loop modunda (sürekli kapanış olmaz; director.py LOOP_UNSAFE — yalnızca lineer sürüm)"
+  - "Motif DNA kaydı yoksa (bağlamsız rastgele yeni melodi kapanış izi bırakmaz)"
+  - "Arka planda tam orkestra/bas devam ederken (solo kırılganlığı ve bellek odaklanması kaybolur)"
+kabul_testi:
+  - {arac: midi_analiz, kriter: "Son 8-16 ölçü solo (1 iz); motif aralık profili benzerliği ≥ 0.80; tempo düşüşü %15-30"}
+loop_modu: uygun_degil   # Sürekli kapanış loop dikişini kırar; yalnızca lineer/albüm sürümde (kapsam: lineer) kullanılır
+varyantlar:
+  - kod: "K40-v2"
+    ad: "Armonik/Tını İmzası (Leitmotif'siz Kapanış Sentezi)"
+    kapsam: "lineer"
+    loop_modu: uygun_degil
+    leitmotif_yasak: true
+    onkosul:
+      - "Önceki parçaların armonik yürüyüş ve tını katmanı haritası (ortak melodi/motif DNA zorunluluğu YOK)"
+    aciklama: |
+      Ortak melodi (leitmotif) kullanımının yasak olduğu albümlerde (ör. `botanic_cosmic_v2` stili)
+      K40'ın melodik leitmotif şartını bozmadan devreye giren varyanttır. Kapanış/ana tema
+      (ör. t12 - ana tema) önceki parçaların melodisini tekrarlamaz; bunun yerine
+      önceki parçaların armonik yürüyüş renklerini (Lydian/Maj7/add9/kromatik medyant) ve tını
+      katmanlarını (01'e dönen pad, piyano, Warm Synth Keys/Rhodes, alt-orta yaylı battaniyesi, sub)
+      sentezler ve sonda K22 ile katmanları tek tek çekerek dingin, minnetli bir veda bırakır.
+    kabul_testi:
+      - {arac: director, kriter: "varyant: 'v2' (veya '40-v2') seçildiğinde ortak leitmotif aranmaz; kapsam 'lineer' kilitlidir"}
+      - {arac: midi_analiz, kriter: "Son bölümde katmanlar kademeli çekilir (K22 uyumlu) ve kapanış kuyruğu <= 3.0 sn"}
+test_sonucu: "2026-11-25 · python recipes/rule_40.py --seed 1 · coda_tracks=['Piano'] (solo=1), motif_sim=1.000 (>=0.80), tempo_drop=-21.7% (92->72 BPM), lint_midi 0 hata/0 uyarı · PASS (ölçüldü)"
+bolumler:
+  a_etki: |
+    Büyük bir dramatik doruktan sonra parçayı ani akorla kesmek yerine tüm eşlik katmanlarını
+    çekip yalnızca ana leitmotifin yavaşlatılmış, kırılgan, tek sesli yankısını bırakmak
+    dinleyicide derin bir "hafıza art-görüntüsü" (lingering afterimage) oluşturur. Epizodik
+    müzikal bellek ve sonralık (recency) etkisi sayesinde, parça bittikten sonra zihinde kalan
+    şey gürültülü doruk değil bu yalın son cümledir. Duygusal olarak hüzün, kabulleniş ve
+    tamamlanmış bir yolculuğun sessiz yankısı hissini verir.
+  b_teori: |
+    - **Müzikal Bellek ve Sonralık Etkisi:** Müzikal kısa süreli ve epizodik bellek, bilişsel yük
+      azaldığında tekil melodik konturu daha yüksek sadakatle kodlar (`teorik` — Wikipedia
+      Music-related memory; EBSCO).
+    - **Motif DNA Sadakati:** Kapanış solosundaki ardışık yarım ses aralık vektörü $\mathbf{i}_{\text{coda}}$
+      ile parçanın ana motif DNA vektörü $\mathbf{i}_{\text{motif}}$ arasındaki kosinüs benzerliği
+      **$\ge 0.80$** olmalıdır (`teorik` / `ölçüldü`):
+      $$\text{sim}(\mathbf{i}_{\text{motif}}, \mathbf{i}_{\text{coda}}) = \frac{\mathbf{i}_{\text{motif}} \cdot \mathbf{i}_{\text{coda}}}{\|\mathbf{i}_{\text{motif}}\|_2 \, \|\mathbf{i}_{\text{coda}}\|_2} \ge 0.80$$
+      Ritmik genişletme (`augmentation(2.0x)`) ve ardından 3 notalık parçalama (`fragmentation`)
+      aralık profilini koruyarak (benzerlik `1.000`) çözülme hissi üretir (`ölçüldü`).
+    - **Final Ritardando:** KTH kinematik kapanış yasasına göre son 8–16 ölçüde temponun
+      **%15–30** oranında pürüzsüz S-eğrisiyle düşmesi yapısal kapanışı organik biçimde mühürler
+      (`teorik` — Friberg & Sundberg 1999; UvA MMM-2003).
+  c_reaper_recete: |
+    - **Zorunlu kilitler (`tools/director.py`):** `NEEDS_MOTIF = {40}` (boş `motifler` = HATA) ve
+      `LOOP_UNSAFE = {22, 31, 40}` (`mod: "oyun"` iken `kapsam: "lineer"` zorunlu, `ölçüldü`).
+    - **Düzenleme & Miks:** Son 8–16 ölçüde bas, yaylı ve perküsyon izleri tamamen susar; yalnızca
+      solo piyano (veya solo çello) `Piano Bus` üzerinden uzun reverb kuyruğuna (`ReaVerbate`
+      pre-delay 60 ms, Kural 37) açılır, velocity `58 → 42 → 26` şeklinde erir.
+    - **Çalışan reçete:** `recipes/rule_40.py --seed 1` — `motifs/m01_arch_minor.json` DNA'sını
+      okur, ölçü 1–16 tam kadro (Piano + Sub Bass + Strings, 92 BPM), ölçü 17–24 yalnızca solo
+      `Piano` (`augmentation(2.0x)` + `fragmentation(0:3)` + 92→72 BPM S-eğrisi ritardando).
+  d_yasak: |
+    - **Oyun içi loop gövdesinde kullanım:** Sonsuz döngüde her turda yavaşlayıp solo ölen bir
+      parça oyun akışını keser (`loop_modu: uygun_degil`).
+    - **Ana motifle ilgisiz yeni bir melodiyle bitirmek:** Dinleyici belleğinde kapanış bağı
+      kurmaz (`sim < 0.80`).
+    - **Kural 25 ile çözümsüzlük aşırılığı:** Hem yavaşlayıp hem tamamen belirsiz bir akorda
+      havada asılı bırakılırsa "yarım kalmış dosya" hissi doğar; kök/beşli ipucu bırakılmalıdır.
+  e_kaynaklar: |
+    - https://en.wikipedia.org/wiki/Music-related_memory · Müzikal kısa/uzun süreli bellek, epizodik/anlamsal ayrım ve sonralık (recency) etkisi · erişim: 2026-11-25 · teorik
+    - https://www.ebsco.com/research-starters/psychology/music-related-memory · Müziğin güçlü duygusal ve otobiyografik bellek izi oluşturma mekanizması · erişim: 2026-11-25 · teorik
+    - https://continuum-hypothesis.com/music/kth.pdf · KTH final ritardando kinematik yavaşlama modeli ve kapanış algısı · erişim: 2026-11-25 · teorik
+    - https://www.mcg.uva.nl/mmm-2003/papers/mmm-21/mmm-21.html · Cümle sınırlarında yapısal yavaşlama ve müzikal bağlamın rubatoya etkisi · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    MIDI: `recipes/out/rule_40_seed1.mid` · Görünüm: `recipes/out/rule_40_seed1_midi_view.txt` · Rapor: `recipes/out/rule_40_seed1_report.json`
+    `midi_view.py` gözlemi (`ölçüldü`, 2026-11-25): Ölçü 1–16 arasında `Piano, Strings, Sub Bass`
+    üçlüsü aktifken ölçü 17–24 boyunca yalnızca `Piano` solo kalıyor (`3, 2, 3, 0, 1, 1, 1, 0` nota);
+    tempo `@30720` itibarıyla `92.0 → 72.0 BPM` (`−21.7%`) S-eğrisiyle yavaşlıyor ve kapanış
+    aralık profili ana motif `m01_arch_minor` ile `1.000` benzerlik veriyor (`lint_midi` 0 hata).

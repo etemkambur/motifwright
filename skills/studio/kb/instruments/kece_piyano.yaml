@@ -1,0 +1,55 @@
+# Enstrüman kartı — v4 Part 1 (diskten tarandı + REAPER 7.86 lab ölçümleri doğrulandı)
+id: kece_piyano
+ad: "Keçe & Oda Duvar Piyanosu (Felt / Upright)"
+aile: "klavye"
+faz: 4
+anahtar_kelimeler: ["felt piano", "kece piyano", "keçe piyano", "mikor", "osiris", "upright"]
+durum: test_edildi
+aralik_pratik: [21, 108]
+aralik_guvenilirlik: ölçüldü
+arastirma_odagi: "keçe çekiç sönümlemesi, yakın mikrofon mekanik dokusu, yumuşak atak ve oda rezonansı"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    Çekiçler ile çelik teller arasına ince keçe tabakası yerleştirilerek üst armoniklerin (3–8 kHz)
+    doğal biçimde yumuşatıldığı, samimi ve yakın mikrofonlanmış piyano ailesidir (teorik).
+    Pratik aralığı 88 tuş A0–C8 (MIDI 21–108, ölçüldü — Mikor, Osiris ve Upright KW üçü de [21, 108]).
+  b_register_renkleri: |
+    - Alt kayıt (A0–C3, MIDI 21–48): Sıcak, mat ve yünlü bas gövdesi; düşük parlaklık sayesinde açık
+      oktav/beşlilerde kuyruklu piyanoya göre daha az çamurlaşma üretir (sezgisel).
+    - Orta kayıt (C3–C5, MIDI 48–72): En sıcak ve samimi armoni/ostinato çekirdeği; v4 "Organik Botanik-Kozmik"
+      tınısının ana taşıyıcısı (sezgisel).
+    - Üst kayıt (C5–C7, MIDI 72–96): Yumuşak ahşap/keçe vuruşlu, kırılgan ve kulak yormayan melodi alanı (sezgisel).
+  c_artikulasyon_ve_nefes: |
+    Sustain pedalı (CC64) armoni geçişlerinde temizlenmelidir (teorik). Mikor_Piano_Felt.sfz içinde
+    yumuşak mekanik tuş bırakma (trigger=release, -18 dB) ve CC11 expression (+6.00 dB, ölçüldü)
+    bulunur. Osiris_Piano ve Upright_Piano_KW CC1/CC11 tepkisizdir (0.00 dB, ölçüldü).
+  d_aranjedeki_roller: |
+    - Pluck_Keys stem otobüsünde ana armonik omurga, samimi solo açılış, yumuşak arpej ve K40 kapanış.
+    - Sabit 3.6 kHz sert EQ kesimi gerekmez; Pluck_Keys üzerinde temiz HPF (68 Hz) + TDR Nova dinamik
+      kontrol yeterlidir (teorik).
+  e_banka_ve_lab: |
+    - **Mikor_Piano_Felt (birincil keçe piyano):** `C:\SoundBanks\Kontakt_NKI\Mikor_Piano_Felt\Mikor_Piano_Felt.sfz`
+      (23 bölge, tuş [21, 108], 3 velocity katmanı/release, 0 eksik örnek, ölçüldü).
+      Not: Aynı klasördeki `Mikor Piano Felt.nki` dosyası pasif/göz ardı olarak işaretlenmiştir; aktif yama `.sfz`'dir.
+      Lab ölçümü (`lab/velocity_table_v4.json`, C4): dinamik aralık **21.23 dB**, monoton `True`,
+      medyan onset **19.16 ms** (yumuşak katman v48–v80 ~6.3 ms, forte katman v96–v127 ~19.2 ms, ölçüldü).
+      CC tepkisi (`lab/cc_response_v4.json`): CC1 `0.00 dB`, **CC11 `+6.00 dB`** (`gain_cc11=6`, ölçüldü).
+    - **Osiris_Piano (sıcak oda piyanosu):** `C:\SoundBanks\Osiris_Piano\Programs\02-warm.sfz`
+      (3136 bölge, [21, 108], 0 eksik örnek, ölçüldü) ve `01-natural.sfz` (3160 bölge, 0 eksik örnek).
+      Lab ölçümü (`02-warm`, C4): dinamik aralık **18.33 dB**, monoton `False` (v64 katman geçişinde -3.1 dB
+      basamak düşüşü var — ince kreşendolarda hacim zarfı kullan, ölçüldü), medyan onset **30.93 ms** (K30 ~-30 ms, ölçüldü).
+    - **Upright_Piano_KW (temiz duvar piyanosu):** `C:\SoundBanks\Upright_Piano_KW\UprightPianoKW-20220221.sfz`
+      (66 bölge, [21, 108], 2 katman, 0 eksik örnek, ölçüldü).
+      Lab ölçümü (C4): dinamik aralık **36.28 dB**, monoton `True`, medyan onset **3.13 ms** (K30 0 ms, ölçüldü).
+    - **DecentSampler keçe piyanoları (`.RfxChain` ile):** `Notes_Productions_Felt_Piano`, `SoftHammer_Felt_Piano`,
+      `Felt_and_Fog_Free.dsbundle` (`templates/fxchains/` üzerinden yüklenir).
+  f_yazim_hatalari: |
+    - Osiris_Piano'da v48→v64 geçişinde tek başına velocity ile doğrusal kreşendo beklemek (katman seviye düşüşü, ölçüldü).
+    - Mikor_Piano_Felt'te v80→v96 geçişindeki ~13 ms atak farkını ritmik ostinatolarda göz ardı etmek (ölçüldü).
+    - Sol elde MIDI 55 altında kapalı üçlü akor yığmak (`LOW_MUD`, ölçüldü).
+  g_kaynaklar: |
+    - kb/lab\sfz_v4_new.json · Diskten SFZ taraması · 2026-11-28 · ölçüldü
+    - kb/lab\velocity_table_v4.json · REAPER 7.86 + Sforzando velocity/onset ölçümü · 2026-11-28 · ölçüldü
+    - kb/lab\cc_response_v4.json · CC1/CC11 yanıt ölçümü · 2026-11-28 · ölçüldü
+  h_gorsel_kanit: |
+    v4 Part 1 lab ölçüm tablosu (`lab/velocity_table_v4.json`, `lab/cc_response_v4.json`) ve 0 eksik örnek doğrulaması tamamlandı.

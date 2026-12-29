@@ -1,0 +1,63 @@
+# Enstrüman kartı — Faz 3.2 (araştırıldı + Faz 0 lab/SFZ verisi + demo MIDI doğrulandı)
+id: trompet
+ad: "Trompet"
+aile: "bakır nefesli"
+faz: 3
+anahtar_kelimeler: ["trumpet", "trompet"]   # MIDI iz adında geçecek sözcükler (lint_midi eşlemesi)
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+aralik_pratik: [54, 82]   # F#3 (54) - Bb5 (82) güvenli orkestral aralık (VPO3 SFZ [54, 84], VSCO-2-CE [52, 84] ölçüldü)
+aralik_guvenilirlik: ölçüldü
+arastirma_odagi: "parlak register, sordino, dinamik uç"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    En yaygın orkestral biçimi B♭'de transpoze eden (yazılanın büyük 2'li altı tınlayan; MIDI daima
+    tınlayan perdede yazılır), silindirik borulu parlak bakır çalgısıdır (`teorik` — Soundtrack
+    Academy; Jools Scott). Pratik aralığı **E3/F#3–B♭5 (MIDI 52/54–82)** (`teorik`; VPO3 SFZ
+    `[54, 84]`, VSCO-2-CE `[52, 84]` `ölçüldü`). En güvenli, dengeli melodi tessiturası **C4–G5
+    (MIDI 60–79)** aralığıdır (`teorik`). Tek seslidir; dilleme (single/double/triple tonguing)
+    kornodan belirgin biçimde daha keskin ve hızlıdır (`teorik`).
+  b_register_renkleri: |
+    - **Alt kayıt (F#3–C4, MIDI 54–60):** Koyu, biraz mat ve zayıf projeksiyonlu; sessiz/gizemli
+      sordino pasajlarında etkili ama forte tüm orkestrada kaybolur (`teorik`).
+    - **Orta kayıt (C4–G5, MIDI 60–79):** Parlak, kahraman, odaklanmış ve çok yönlü; piyano
+      dinamikte bile diğer bölümleri kolayca deler (`teorik` — Soundtrack Academy).
+    - **Üst kayıt (G5–B♭5+, MIDI 79–82):** Çok parlak, yüksek gerilimli ve dudak yorgunluğu
+      yaratan doruk bölgesi; uzun süre tutulmamalıdır (`teorik`).
+  c_artikulasyon_ve_nefes: |
+    - **Sordinolar (mutes):** `Straight mute` yüksek dinamikte delici/metalik, düşük dinamikte
+      oyuk/yankılı renk verir; `Harmon mute` karanlık sinematik ve yakın-mikrofonlu kırılgan solo
+      için eşsizdir (`teorik` — Taming the Saxophone; Soundtrack Academy).
+    - **Harmanlanma:** Açık trompet diğer ailelerle zor kaynaşır (öne fırlar); sordinolu trompet
+      tahta üflemeli ve yaylılarla çok daha iyi bütünleşir (`teorik`).
+    - **Nefes & Yorgunluk:** 2–4 ölçülük cümleler arası nefes şarttır; üst kayıtta uzun `ff`
+      notalardan sonra dinlenme ölçüsü bırakılır (`teorik`).
+  d_aranjedeki_roller: |
+    - Doruk anı ana teması (Kural 7), soru-cevap keskin yanıtı (Kural 9), sordino kırılgan üst
+      melodi (Kural 3), bakır koralesinin üst sesi ve ritmik aksan darbeleri (Kural 32).
+      Denge: `1 trompet ≈ 2 korno` (`teorik`).
+  e_banka_ve_lab: |
+    - **VPO3 SFZ taraması (`ölçüldü`):**
+      - Solo ifade (önerilen): `C:\SoundBanks\VPO3\Brass\trumpet-SOLO-PERF.sfz` (108 bölge,
+        aralık `[54, 84]`, `CC1` dinamik) ve `trumpet-SOLO-PERF-KS-C2.sfz` (162 bölge).
+      - Topluluk: `Brass\trumpet-SEC-PERF.sfz` (46 bölge, `[54, 84]`), `trumpet-SEC-PERF-KS-C2.sfz` (69 bölge).
+      - Sustain/Staccato: `trumpet-SOLO-sustain.sfz` (54 bölge, 2 velocity katmanı, `atk 0.20 s`),
+        `trumpet-SEC-sustain.sfz` (`atk 0.30 s` → Kural 30 telafi `−55..−80 ms` `sezgisel`),
+        `trumpet-SOLO-staccato.sfz` (`atk 0.03 s`).
+    - **VSCO-2-CE (`ölçüldü`):** `TrumpetSus.sfz` (20 bölge, `[52, 84]`, 2 katman),
+      `TrumpetSusVib.sfz` (22 bölge), `TrumpetStac.sfz` (66 bölge, 3 katman),
+      `TrumpetStraightMuteSus.sfz` (16 bölge, `[58, 84]`), `TrumpetHarmonMuteSus.sfz` (16 bölge, `[58, 84]`).
+  f_yazim_hatalari: |
+    - B♭5 (MIDI 82) üstüne uzun melodi veya F#3 (MIDI 54) altına nota yazmak (`lint_midi.py` RANGE ERROR, `ölçüldü`).
+    - Sordinolu VSCO yamalarında (`[58, 84]`) B♭3 (MIDI 58) altına inip sessiz tuş üretmek (`ölçüldü`).
+    - Açık forte trompeti hassas keçe piyano / kırılgan flüt melodisinin üzerine eşlik diye koymak
+      (2–4 kHz bandını tamamen maskeler).
+  g_kaynaklar: |
+    - https://soundtrack.academy/brass-instruments · B♭ trompet transpozisyonu, güvenli C4–G5 melodi aralığı, keskin dilleme ve sordino harmanlanması · erişim: 2026-11-25 · teorik
+    - https://tamingthesaxophone.com/theory/arranging/composition-brass · Bakır sordinoları (straight/harmon/cup), perde bükme ve fluttertongue · erişim: 2026-11-25 · teorik
+    - https://joolsscott.co.uk/orchestration · Bakır denge oranı (1 trompet = 1 trombon = 2 korno) ve trompetin kahraman tınısı · erişim: 2026-11-25 · teorik
+  h_gorsel_kanit: |
+    Demo MIDI: `recipes/out/instruments/trompet_demo.mid` · Görünüm: `recipes/out/instruments/trompet_demo_midi_view.txt`
+    Lint (`--key "C minor"`): 0 hata, 0 uyarı (`ölçüldü`, 2026-11-25).
+    `midi_view.py` gözlemi: `[1] Trumpet · nota=10 · aralık C4-D#5 · vel μ=91 σ=12.6 · maks.eşzamanlı=1` —
+    Güvenli C4–E♭5 orta-parlak tessiturada keskin ritmik çıkış ve `CC1 (64→116→58)` doruk nefesi
+    doğrulanmıştır.

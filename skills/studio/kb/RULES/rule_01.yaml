@@ -1,0 +1,72 @@
+# Kural kartı — Faz 1.14 (araştırıldı + reçete yazıldı + kabul testi doğrulandı)
+id: 1
+ad: "Hipnotik Ostinato + Beklenmedik Zaman Takılması (Stutter / Loop-Glitch)"
+faz: 1
+cilt: 2
+kategori: ritim
+etiketler: [ritim, doku, glitch]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: ostinato_uzunlugu, deger: "1-2 ölçü (demo: 1 ölçü)", guvenilirlik: teorik, kaynak: "Motifkit + recipes/rule_01.py"}
+  - {ad: takilma_uzunlugu, deger: "1/16 - 1/8 nota (demo: 1/16)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_01.py --seed 1"}
+  - {ad: takilma_sikligi, deger: "8-16 ölçüde bir (≤ toplam_ölçü/8, parçada ≤ 3)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_01.py (16 ölçüde 1)"}
+onkosul:
+  - "Ostinato en az 8 ölçü kesintisiz oturmuş olmalı"
+celisir:
+  - {kural: 29, tip: soft, not: "Aynı bölümde metrik kırılma + takılma = okunamayan ritim"}
+  - {kural: 30, tip: soft, not: "Ostinato yapısı mikro-kaymayla dağılabilir; bas/kick lock'ta kaymayı uygulama"}
+yanlis_olur_ne_zaman:
+  - "İlk 8 ölçüde (dinleyici örüntüyü henüz kurmadı)"
+  - "Takılma oyun loop dikişine denk geliyorsa"
+  - "Parçada 3'ten fazla takılma varsa"
+kabul_testi:
+  - {arac: midi_analiz, kriter: "Takılma ölçüleri dışında ostinato nota kümesi ≥ %90 aynı"}
+  - {arac: midi_analiz, kriter: "Takılma sayısı ≤ toplam_ölçü / 8"}
+loop_modu: dikkat   # Ostinato döngü gövdesi için idealdir, ancak zaman takılması kesinlikle loop başlangıç/bitiş dikişine değil gövde içine (≥ 9. ölçü) yerleştirilmelidir.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut: "python recipes/rule_01.py --seed 1 && python tools/lint_midi.py recipes/out/rule_01_seed1.mid --key 'C minor'"
+  deger: "16 ölçü, stutter_bar=[12] (>8), stutter_count=1 (<=2), non_stutter_identity=1.00 (>=0.90), lint=0 hata / 0 uyarı"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Sabit bir 1–2 ölçülük ostinato 8 ölçü boyunca aralıksız tekrarlandığında dinleyicinin beyni
+    ritmi otomatik pilota alır ve hipnotik bir güven/trans hâli oluşur. Tam bu alışkanlık
+    yerleştiğinde 12. ölçüde aniden 1/16 notalık mikro bir takılma (stutter / plak-atlama hissi) ve
+    yarım vuruşluk boşluk girmesi, beklentiyi bir saniyeliğine kırarak güçlü bir "uyanış / dijital
+    ürperti" üretir. Hemen sonraki ölçüde ostinatonun soğukkanlılıkla kaldığı yerden devam etmesi
+    etkiyi daha da tekinsiz ve akılda kalıcı kılar.
+  b_teori: |
+    Ostinato, etrafındaki bas ve armoni değişirken kendi perde/ritim hücresini inatla sabit tutarak
+    yüksek öngörülebilirlik (düşük entropi) kurar (`teorik` — Motifkit *Ostinato*; Music Theory Academy).
+    Huron'un ITPRA kuramı uyarınca (`teorik`, Cilt 7) güçlü bir tahmin (Prediction) döngüsü ancak
+    yeterli tekrar sayısından (**≥ 8 ölçü**) sonra yerleşir; bu noktada gelen 1/16 (108 BPM'de
+    ~139 ms — `lint_midi` 60 ms `FAST_REPEAT` sınırının güvenli üzerinde, `ölçüldü`) kısa takılma,
+    temel metrik ızgarayı bozmadan anlık bir Tepki (Reaction) sürprizi oluşturur. Takılma dışındaki
+    ölçülerde nota özdeşliği `≥ %90` (`demo: %100`, `ölçüldü`) ve takılma sıklığı `≤ toplam_ölçü / 8`
+    (`demo: 1/16`, `ölçüldü`) korunur.
+  c_reaper_recete: |
+    REAPER 7.86 + `base_project.RPP` yönlendirmesi:
+      - `Strings/Orch -> Marimba` (`SSO Marimba Hits.sfz`, onset 1.46 ms `ölçüldü` — keskin 1/16 takılma
+        için ideal) veya `Piano Bus -> Piano` (`SSO Grand Piano.sfz`, onset 1.45 ms `ölçüldü`, pedalsız).
+      - İsteğe bağlı ses-düzeyi varyasyonu: 12. ölçüdeki 1/16 takılma dilimine REAPER item kesimi +
+        hafif `CHOWTapeModel` degrade/chew anlık otomasyonu eklenebilir.
+      - Python reçetesi (`recipes/rule_01.py --seed 1`): 16 ölçü boyunca C4–G4–E♭4–G4–C4–G4–F4–G4
+        (3+3+2 aksanlı) ostinato çalar, yalnızca 12. ölçünün 3. vuruşunda `1/16` stutter + yarım vuruş
+        boşluk uygular.
+  d_yasak: |
+    - İlk 4–8 ölçü içinde (örüntü oturmadan) takılma koymak: sürpriz değil, hatalı ritim gibi duyulur.
+    - Her 2–4 ölçüde bir takılma tekrarlamak (>3/parça): klişeye ve kulak yorgunluğuna dönüşür.
+    - Aynı bölümde Kural 29 (metrik kırılma) veya agresif Kural 30 (mikro-zaman kayması) ile
+      karıştırmak (`soft` çakışma: ritim ızgarası okunamaz).
+    - Takılmayı 60 ms'den kısa (<1/32 @ yüksek BPM) yazmak (`lint_midi` `FAST_REPEAT` makineli tüfek).
+  e_kaynaklar: |
+    - https://motifkit.com/ostinato · Ostinatonun sabit kalıp olarak sekansla ayrımı ve etrafındaki armonik değişime çapa işlevi · erişim: 2026-11-25 · teorik
+    - https://www.musictheoryacademy.com/understanding-music/ostinato · Ritmik, melodik ve basso ostinato türleri · erişim: 2026-11-25 · teorik
+    - https://rhythmfailure.com/music-theory-composition/ostinato-hooks · Tekrarlı ostinato örüntülerinin bilişsel tahmin ve bellek kancası oluşturması · erişim: 2026-11-25 · teorik
+    - https://mutor-2.github.io/ScienceOfMusic/units/10 · Beklenti kurulumu ve örüntü ihlalinin sürpriz tepkisi · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar: `recipes/out/rule_01_seed1.mid` · `recipes/out/rule_01_seed1_midi_view.txt`
+    Gözlem: `midi_view.py` 16 ölçü boyunca `[1] Marimba` izinin 1–11 ve 13–16. ölçülerde %100 özdeş
+    8-notalık ostinato (C4–G4, vel μ=80 σ=7.0) çaldığını, yalnızca 12. ölçüde 9 notalık 1/16 takılma
+    hücresi ürettiğini doğrulamıştır (`lint_midi`: 0 hata, 0 uyarı).

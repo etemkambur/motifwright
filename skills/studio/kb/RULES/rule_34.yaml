@@ -1,0 +1,71 @@
+# Kural kartı — Faz 2.12 (araştırıldı, reçete + çapraz bant ölçümü + görsel kanıt doğrulandı)
+id: 34
+ad: "Spektral El Değiştirme (piyano ↔ yaylı oktav takası)"
+faz: 2
+cilt: 3
+kategori: doku
+etiketler: [doku, spektrum, orkestrasyon]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: takas, deger: "frekans bandı rölesi (A: Piyano >1k %12.42 / Yaylı %1.10 -> B: Piyano %0.00 / Yaylı %36.64)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_34_seed1_report.json"}
+  - {ad: sure, deger: "2-4 ölçü (demo: 4 ölçü A + 4 ölçü B @ 120 BPM)", guvenilirlik: ölçüldü, kaynak: "recipes/out/rule_34_seed1_report.json"}
+onkosul:
+  - "İki ailenin fiziksel aralıklarına uygun yazım (Viyola/Çello alt kayıt C3–G3, Keman/Piyano üst kayıt C5–G5)"
+celisir:
+  - {kural: 10, tip: soft, not: "10 (tek enstrüman oktav kaydırma) ile aynı bölümde seçilecek tek bir tane"}
+yanlis_olur_ne_zaman:
+  - "Kural 10 ile aynı bölümde kullanılırsa (hangi ailenin lider olduğu bulanıklaşır)"
+  - "Her iki enstrüman da aynı orta bantta (300-800 Hz) kalıyorsa (gerçek spektral takas oluşmaz, maskeleme artar)"
+  - "Yaylı alt kayıtı kemanın en alt teli G3 (MIDI 55) altına düşürülürse (çello/viyola kullanılmalıdır)"
+kabul_testi:
+  - {arac: measure, kriter: "İki enstrümanın bant enerjileri çapraz değişir"}
+loop_modu: dikkat   # A (piyano üstte) -> B (yaylı üstte) iki eşit bloklu döngü kurulduğunda dikişte tekrar A'ya sorunsuz döner; tek bloklu asimetrik takas loop sonunda kopukluk yapar.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut_recete: "python kb/recipes/rule_34.py --seed 1"
+  komut_lint: "python kb/tools/lint_midi.py kb/recipes/out/rule_34_seed1.mid --key 'C minor'"
+  olculen: {piano_hi_A_pct: 12.416, piano_hi_B_pct: 0.0, strings_hi_A_pct: 1.1, strings_hi_B_pct: 36.636, true_peak_dbtp: -5.44}
+  lint_sonucu: "0 hata, 1 uyarı (24 nota, 3 iz)"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Spektral el değiştirme, toplam ses yüksekliği ve genel frekans dengesi neredeyse hiç değişmeden
+    müziğin tını rengini ve duygusal sıcaklığını tazeleyen ustaca bir orkestrasyon rölesidir. A
+    bölümünde kırılgan üst melodiyi piyano taşırken yaylılar alt-orta kayıtta sıcak bir temel kurar;
+    B bölümünde roller tam tersine çevrildiğinde yaylılar şarkı söyleyen üst kayda yükselir ve piyano
+    koyu, samimi orta-alt kayda iner. Dinleyici aynı temanın farklı bir nefesle yeniden doğduğunu
+    hissederken iki aile hiçbir zaman aynı frekans penceresinde çarpışıp maskeleme oluşturmaz.
+  b_teori: |
+    Orkestrasyonda kayıt ayrımı (register separation) ve antifonik el değiştirme, eşzamanlı
+    kritik-bant maskelemesini EQ kullanmadan kompozisyon aşamasında çözer (teorik). Piyano üst
+    kayıtta (C5–G5, 523–784 Hz + harmonikler 1–2.5 kHz) iken yaylılar C3–G3 (130–196 Hz) bölgesinde
+    oturur; takas anında dikey spektrum simetrik olarak çevrilir ve toplam spektral merkez dengede
+    kalır (teorik). `recipes/rule_34.py` izole stem bant ölçümünde `>=1 kHz` enerji payı Piyanoda
+    A=`%12.416` → B=`%0.000` düşerken, Yaylılarda A=`%1.100` → B=`%36.636` yükselerek kesin çapraz
+    değişimi doğrulamıştır (`ölçüldü`).
+  c_reaper_recete: |
+    REAPER 7.86 sabit şablon yolu (`templates/base_project.RPP`):
+      1. `Piano Bus` → `Piano`: A bölümünde (ölçü 1–4) C5–G5 melodi, B bölümünde (ölçü 5–8) C3–G3
+         sıcak eşlik akoru/arpeji.
+      2. `Strings/Orch` → `Viola`/`Cello` (A bölümü C3–G3 alt-orta yatak) ve `Violin`/`Viola` (B bölümü
+         C5–G5 üst melodi, CC1 dinamik yay ifadesiyle).
+      3. Takas sınırında (ölçü 4 sonu) 1–2 vuruş yumuşak dinamik örtüşme veya hafif nefes bırakılır.
+      4. Referans MIDI + stem bant çapraz-doğrulama kodu: `recipes/rule_34.py --seed 1`.
+  d_yasak: |
+    - Kural 10 (aynı enstrümanı bir oktav yukarı kaydırma) ile aynı geçişte kullanmak: iki teknik
+      birbirinin etkisini bulanıklaştırır (`RULES/CONFLICTS.md`).
+    - Kemana G3 (MIDI 55) altında alt-orta eşlik yazmak (fiziksel olarak çalınamaz; `lint_midi.py`
+      RANGE ERROR verir — viyola veya çello kullan).
+    - Takas sonrası her iki enstrümanı da C4–C5 orta kaydına sıkıştırmak (spektral ayrım kaybolur).
+  e_kaynaklar: |
+    - https://viva.pressbooks.pub/openmusictheorycopy/chapter/core-principles-of-orchestration · Yaylı↔nefesli/piyano antifonik el değiştirme ve kayıt/kuvvet dağılımı ilkeleri · erişim: 2026-11-25 · teorik
+    - https://mtosmt.org/issues/mto.21.27.1/mto.21.27.1.beavers.html · Piyano ve orkestra arasında kontrpuntal akış ayrımı ve tını aktarımı analizi · erişim: 2026-11-25 · teorik
+    - https://www.masterthescore.com/article/how-to-mix-orchestral-music · Aynı frekans bandında örtüşen orkestra ailelerinde maskeleme ve kayıt düzenlemesi · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar:
+      - `renders/phase2/rule_34/rule_34_seed1_after_view.png`, `renders/phase2/rule_34/rule_34_seed1_before_view.png`
+      - `renders/phase2/rule_34/rule_34_seed1_midi_view.txt` ve `recipes/out/rule_34_seed1_report.json`
+    Gözlem: `after_view.png` Mel-spektrogramında t=8.0 s sınırında net bir dikey röle görülmektedir:
+    0–8 s (A) arasında piyano 500–2500 Hz'te parlak melodi ve yaylılar 130–500 Hz'te alt yatak iken,
+    8–16 s (B) arasında yaylı harmonikleri 4500 Hz'e yükselip piyano 512 Hz altına inmektedir
+    (`Piano >1k: %12.42→%0.00`, `Strings >1k: %1.10→%36.64`, PASS).

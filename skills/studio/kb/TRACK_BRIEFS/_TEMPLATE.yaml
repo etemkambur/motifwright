@@ -1,0 +1,31 @@
+# Parça imza kartı. 12 parçanın her biri için bir dosya: t01.yaml ... t12.yaml
+# Amaç: parçalar birbirine benzemesin. director.py portföy denetimi bu kartlardan/intent'lerden çalışır.
+parca_id: t01
+ad: ""                       # soyut çalışma adı (sanatçı/parça adı DEĞİL)
+oyundaki_yeri: ""            # sahne/ekran/duygu anı
+hikaye: ""                   # parçanın duygusal/ekolojik anlatısı
+mod: album                   # oyun | album | genel (album: lineer tam eser + make_loop.py loop varyantı)
+eskiz_kapisi: kapali         # acik | kapali (kapali -> 3'lü grup onay + 60 sn ön-render ölçüm kapısı)
+stil: botanic_cosmic_v2
+imza:
+  tonik: "Eb Lydian"
+  armonik_renk: "add9"
+  tempo_bpm: 57
+  tempo_aralik_bpm: [56, 58]
+  olcu: "4/4"
+  sure_sn: 185               # 140–330 sn (2:20–5:30) arası çeşitlenir
+  form_orani_sablonu: ""     # 12 parçada benzersiz; bölüm uzunlukları 8'in katı olmaz (CONSTRAINTS #7)
+  bolum_olculeri: []         # ör. [7, 9, 11, 13, 9] (8'in katı olmayan ölçüler)
+  dinamik_hedef:
+    tur: "sezgisel_lra"      # sezgisel_lra | evrim_metrigi (t01–t03 için evrim_metrigi)
+    lra_lu_aralik: [4.0, 7.5]
+    min_cekirdek_dinamik_db: null
+    guvenilirlik: sezgisel   # v2 baseline kalibre edilene kadar WARN-only
+  kadro: []                  # roller ve iz adlandırma (* Melody / * Chords / * Pad / * Bass / * Pulse)
+  aktif_stemler: []          # Pad_Atmosphere | Bass_Pulse | Keys_Melody | Strings_Brass
+  acilis_enstrumani: ""
+birincil_kurallar: []        # 4–6 numara (K1, K2, K7, K8, K33 yasak)
+parcaya_ozel_kural: null     # yalnızca bu parçada kullanılacak 1 numara (veya "40-v2")
+kisitlama_karti: null        # CONSTRAINTS.md numarası
+benzemeyecegi_parcalar: []   # özellikle ayrışması gereken t0X'ler
+durum: taslak                # taslak | onaylandi

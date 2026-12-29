@@ -1,0 +1,70 @@
+# Enstrüman kartı — Faz 1.5 (araştırıldı + Faz 0 lab verisi + demo MIDI doğrulandı)
+id: piyano
+ad: "Piyano (kuyruklu ve duvar)"
+aile: "klavye"
+faz: 1
+anahtar_kelimeler: ["piano", "piyano"]   # MIDI iz adında geçecek sözcükler (lint_midi eşlemesi)
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+aralik_pratik: [21, 108]   # A0 (21) - C8 (108), 88 tuş (teorik + SSO Grand Piano ölçüldü)
+aralik_guvenilirlik: ölçüldü
+arastirma_odagi: "pedal, rezonans, register renkleri, el açıklığı, keçe/sert tını"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    Keçe kaplı çekiçlerin gerilmiş çelik tellere vurmasıyla ses üreten, transpoze etmeyen 88 tuşlu
+    klavyeli çalgıdır (teorik). Tam ve pratik aralığı A0 (MIDI 21, ~27.5 Hz) ile C8 (MIDI 108,
+    ~4186 Hz) arasındadır (teorik; SSO Grand Piano SFZ aralığı [21, 108] ölçüldü). İki el ile
+    teorik olarak en fazla 10 eşzamanlı nota çalınabilir; ortalama bir elin rahat açıklığı oktav
+    (12 yarım ses), zorlamalı üst sınırı onludur (15-16 yarım ses, teorik — tools/lint_midi.py:check_piano_span
+    >16 yarım ses veya >10 eşzamanlı notada ERROR verir, ölçüldü).
+  b_register_renkleri: |
+    - Alt kayıt (A0–C3, MIDI 21–48): Zengin armonik kuyruk, ağır bas ve karanlık gövde; yakın aralıklı
+      üçlü/beşli akorlar MIDI 55 altında çamurlaşır (LOW_MUD, ölçüldü), bu bölgede tek ses veya açık
+      oktav/beşli yazılır (teorik).
+    - Orta kayıt (C3–C5, MIDI 48–72): Sıcak, insan sesine yakın temel armoni ve eşlik bölgesi; melodi
+      ve arpejlerin en dengeli taşıyıcısı (teorik).
+    - Üst-orta ve parlak kayıt (C5–C6, MIDI 72–84): Net, kırılgan ve öne çıkan melodi bölgesi; Kural 3
+      (ağır sub-bas + kırılgan üst melodi) için idealdir (sezgisel).
+    - Uç tiz kayıt (C6–C8, MIDI 84–108): Kısa sönümlü, camsı ve zilsi vurmalı karakter; düşük sustain
+      nedeniyle parıltı/aksan ve üst oktav desteklemesi (Kural 10) için kullanılır (teorik).
+  c_artikulasyon_ve_nefes: |
+    Sustain (damper) pedalı (MIDI CC64 >= 64) tüm susturucuları kaldırarak tellerin sempatik rezonansla
+    titreşmesini sağlar; yalnızca ses süresini değil tını zenginliğini de büyütür (teorik). Sostenuto
+    pedalı (CC66) yalnızca basıldığı anda tutulan notaları uzatır; una corda (CC67) çekiç vuruşunu
+    yumuşatıp keçe/mat tını üretir (teorik). Nefes sınırı yoktur ancak her armoni değişiminde CC64
+    temizlenmezse (0'a çekilip yeniden basılmazsa) akorlar bulanıklaşır; ritmik ostinatolarda kuru
+    (pedalsız) veya yarım-pedal çalım gerekir (teorik).
+  d_aranjedeki_roller: |
+    - Melodi (kırılgan üst çizgi veya oktav destekli tema), armonik omurga (arpej/kırık akor),
+      ritmik ostinato ve tek enstrümanlı lo-fi açılış.
+    - Güçlü kural eşleşmeleri: Kural 1 (ostinato), Kural 3 (kırılgan üst melodi), Kural 9 (soru-cevap),
+      Kural 10 (oktav kaydırma), Kural 15 (sahte lo-fi açılış), Kural 20 (pedal üstü reharmonizasyon),
+      Kural 25 (asılı sus2/add9 kapanış), Kural 40 (leitmotif kapanışı).
+    - Miks notu: `base_project.RPP` içinde ayrı `Piano Bus` izindedir (3.6 kHz keçe rafı ve 4 kHz
+      sertlik denetimi için izole, ölçüldü).
+  e_banka_ve_lab: |
+    - Birincil kuyruklu piyano: `C:\SoundBanks\SSO\sso-master\Sonatina Symphonic Orchestra\Grand Piano\Grand Piano.sfz`
+      (358 bölge, tuş [21, 108], 6 velocity katmanı, 0 eksik örnek, ölçüldü).
+      Lab ölçümü (`lab/velocity_table.json`, C4): dinamik aralık **34.98 dB**, velocity monoton artıyor
+      (`True`), medyan onset **1.45 ms** (min 0.34 ms, maks 6.62 ms — Kural 30 telafi = 0 ms, ölçüldü).
+    - Samimi / keçe-duvar piyano alternatifi: `C:\SoundBanks\VSCO-2-CE\VSCO-2-CE-1.1.0\VSUpright1.sfz`
+      (82 bölge, tuş [24, 103], 5 velocity katmanı, ölçüldü) ve `UprightPiano.sfz` (69 bölge, [21, 108], 3 katman).
+      Lab ölçümü (`vsco_upright_piano`, C4): dinamik aralık **36.00 dB**, monoton `True`, medyan onset
+      **4.58 ms** (2.99–11.32 ms, ölçüldü). Dikkat (Backlog B7): VSCO-2-CE CC1/CC11 tepkisizdir (0.00 dB, ölçüldü).
+  f_yazim_hatalari: |
+    - Tek elde >16 yarım ses açıklık (ör. sol elde C2+F3 aynı anda) veya >10 eşzamanlı nota yazmak
+      (`lint_midi.py` PIANO_SPAN ERROR, ölçüldü).
+    - MIDI 55 (G3) altında 3+ notalı kapalı üçlü akor yığmak (`LOW_MUD` uyarısı, ölçüldü).
+    - Akor değişimlerinde CC64 sustain pedalını kaldırmamak (armonik çamurlaşma, teorik).
+    - Aynı perdeyi <60 ms aralıkla tekrarlamak (örnek bankasında makineli tüfek efekti, `FAST_REPEAT`, ölçüldü).
+    - Tüm portföydeki parçaların ≥ %40'ını piyanoyla açmak (`FAILURE_MODES #1`, `director.py portfolio` uyarısı).
+  g_kaynaklar: |
+    - https://modwheel.net/guides/orchestral-instrument-ranges · Piyano tam/pratik aralığı (A0–C8, 88 tuş, transpoze etmez) · erişim: 2026-11-25 · teorik
+    - https://docdrop.org/download_annotation_doc/Miller---2014---Contemporary-Orchestration-al4kh.pdf · Sostenuto pedalı, piyano-orkestra katmanlama ve akustik davranış · erişim: 2026-11-25 · teorik
+    - https://crosseyedpianist.com/2012/09/16/mysteries-of-the-sustain-pedal · Damper pedalı sempatik tel rezonansı ve tını değişimi mekanizması · erişim: 2026-11-25 · teorik
+    - https://www.tonebase.co/piano-blog-posts/piano-pedaling · Sustain pedalı, el açıklığı sınırı (~onlu) ve legato bağlama · erişim: 2026-11-25 · teorik
+  h_gorsel_kanit: |
+    Demo MIDI: `recipes/out/instruments/piyano_demo.mid` · Görünüm: `recipes/out/instruments/piyano_demo_midi_view.txt`
+    Lint (`--key "C minor"`): 0 hata, 0 uyarı (ölçüldü, 2026-11-25).
+    `midi_view.py` gözlemi: `[1] Piano · nota=19 · aralık C2-F5 · vel μ=79 σ=6.6 · maks.eşzamanlı=2` — sol el
+    açık tek bas notası (C2–G#2–F2–G2) ile sağ el C4–F5 arpejleri arasında tam 2 oktav temiz boşluk
+    bırakılmış, her ölçü geçişinde CC64 sustain temizlenmiş ve el açıklığı/LOW_MUD sınırları içinde kalmıştır.

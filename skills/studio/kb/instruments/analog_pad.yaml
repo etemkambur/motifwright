@@ -1,0 +1,58 @@
+# Enstrüman kartı — Faz 2.3 (araştırıldı + Faz 0 lab verisi + demo MIDI doğrulandı)
+id: analog_pad
+ad: "Analog pad / bas / karakter (TAL-U-No-62)"
+aile: "sentez"
+faz: 2
+anahtar_kelimeler: ["pad", "tal", "juno"]   # MIDI iz adında geçecek sözcükler (lint_midi eşlemesi)
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+aralik_pratik: [36, 96]   # C2 (36) - C7 (96) 5 oktav pratik polifonik sentez aralığı (teorik)
+aralik_guvenilirlik: teorik
+arastirma_odagi: "Juno tipi chorus, filtre/zarf, parametre haritası (Faz 0.7)"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    Kurulu `TAL-U-No-62` (Juno-60 emülasyonu) tek-DCO (testere + PWM kare + alt-osilatör + gürültü) →
+    HPF → 24 dB/okt öz-osilasyonlu VCF → ADSR VCA → çift modlu BBD stereo chorus sinyal akışına sahip
+    polifonik sanal analog sentezleyicidir (teorik; 50 parametre `lab/vst3_params.json`, ölçüldü).
+    Pratik pad/akor aralığı C2–C7 [36, 96]; sıcak polifonik pad yazımında 3–5 sesli açık aralıklar
+    (C3–G5 arası) en temiz sonucu verir (teorik).
+  b_register_renkleri: |
+    - Alt-orta yatak (C2–C4, MIDI 36–60): Zengin ve koyu analog gövde; ancak `HPCUTOFF` (indeks 11)
+      `0.30–0.45` açılmazsa `140–250 Hz` bandında bas/çello ile şiddetli maskeleme yapar (teorik).
+    - Çekirdek pad bölgesi (C4–C6, MIDI 60–84): Juno-tipi PWM + Chorus I'in en sıcak, geniş ve nefes
+      alan alanı; vokal/melodi çevresinde arka plan yatağı oluşturur (sezgisel).
+    - Parlak üst doku (C6–C7, MIDI 84–96): `CUTOFF` açıkken keskin/parlak harmonik perde; Kural 21
+      ve Kural 5 süpürme doruğunda güçlü enerji verir (sezgisel).
+  c_artikulasyon_ve_nefes: |
+    Sürekli tutulan sentez pad'lerinde "nefes" ADSR (`AMPATTACK`, `AMPRELEASE`) ve filtre/LFO hareketi
+    ile sağlanır (`lab/vst3_params.json` indeks 12, 13, 20–24, ölçüldü). Kural 35 için yavaş kabarma
+    `AMPATTACK=0.38–0.58` (`150–400 ms`), keskin pluck/çarpıştırma için `AMPATTACK=0.00–0.02` (`0–5 ms`)
+    ayarlanır (sezgisel). `CHORUS1` yumuşak stereo hareket, `CHORUS1+CHORUS2` derin 80'ler genişliği
+    üretir ancak mono toplama kaybını artırır (teorik).
+  d_aranjedeki_roller: |
+    - Armonik yatak, uzun filtre süpürmeleri (Kural 5), tını dönüşümü hedefi (Kural 18), dinamik stereo
+      genişleme (Kural 17), arka plan 0–10 ms pre-delay derinliği (Kural 37) ve organik-sentetik
+      çarpıştırma (Kural 21).
+    - Güçlü kural eşleşmeleri: Kural 4 (CHOWTapeModel ile bant sıcaklığı), 5, 13, 17, 18, 21, 35, 37.
+  e_banka_ve_lab: |
+    - Kurulu eklenti: `C:\Program Files\Common Files\VST3\TAL-U-No-62.dll` (VST2 x64, REAPER FX adı:
+      `VSTi: U-NO-62 - TAL (TAL - Togu Audio Line)`, 50 parametre, ölçüldü — `lab/vst3_params.json`).
+    - Doğrulanmış kritik indeksler (`ölçüldü`): `1=VOLUME`, `3=SAW`, `4=SUBOSC`, `5=SUBOSCVOLUME`,
+      `6=NOISEVOLUME`, `9=SQUAREPWINTENSITY`, `11=HPCUTOFF`, `12=CUTOFF`, `13=RESONANCE`,
+      `15=FILTERCONTOUR`, `17=KEYFOLLOW`, `20–23=AMP A/D/S/R`, `24=LFO1RATE`, `34=CHORUS1`, `35=CHORUS2`.
+    - Sabit şablon izi: `Synth/Pad` → `Analog Pad` (Piano Bus'tan ayrı, ölçüldü).
+  f_yazim_hatalari: |
+    - `CHORUS1+CHORUS2` açıkken `SUBOSC=1.0` ve `HPCUTOFF=0.0` bırakmak (`<140 Hz` faz iptali ve
+      `mono_fold_loss_db < -1.5 dB` hatası, ölçüldü).
+    - `AMPATTACK` 250–400 ms iken notayı tam vuruşta başlatıp ritmik geç kalma yaratmak (Kural 35:
+      önceden tetikle, teorik).
+    - Piyano bus'ı içine yönlendirip `hf_above_4k_pct ≤ %0.05` sınırını bozmak (Kural 21 kapsam kuralı).
+    - Hareketsiz/statik filtre ile 32 ölçü boyunca aynı akoru tutmak (dinleyici yorgunluğu, sezgisel).
+  g_kaynaklar: |
+    - https://tal-software.com/products/tal-u-no-62 · TAL-U-No-62 resmi ürün sayfası: DCO, 24 dB/okt öz-osilasyonlu VCF, HPF ve chorus yapısı · erişim: 2026-11-25 · teorik
+    - https://www.roland.com/global/products/rc_juno-60 · Juno-60 mimarisi: DCO + Sub + VCF + Chorus I / II / I+II modları · erişim: 2026-11-25 · teorik
+    - https://www.syntorial.com/highlights/tal-u-no-lx · Juno-tipi filtre karakteri ve zero-delay feedback / chorus davranışı · erişim: 2026-11-25 · teorik
+  h_gorsel_kanit: |
+    Demo MIDI: `recipes/out/instruments/analog_pad_demo.mid` · Görünüm: `recipes/out/instruments/analog_pad_demo_midi_view.txt`
+    Lint (`--key "C minor"`): 0 hata, 0 uyarı (ölçüldü, 2026-11-25).
+    `midi_view.py` gözlemi: `[1] Analog Pad · nota=16 · aralık G#3-D5 · vel μ=72 σ=3.4 · maks.eşzamanlı=4` —
+    4 sesli açık aralıklar (G#3–D5) MIDI 55 üzeri temiz bölgede kalarak `LOW_MUD` oluşturmadan geniş Juno pad yatağı kurar.

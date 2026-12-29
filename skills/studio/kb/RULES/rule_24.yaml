@@ -1,0 +1,68 @@
+# Kural kartı — Faz 1.8 (araştırıldı + reçete yazıldı + kabul testi doğrulandı)
+id: 24
+ad: "Kromatik Medyant Geçişleri (Cm→Abm, Fmaj7→Dmaj7 gibi 3'lü kaymalar)"
+faz: 1
+cilt: 1
+kategori: armoni
+etiketler: [armoni, medyant, renk]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: kok_hareketi, deger: "±3 / ±4 yarım ses (demo: -4, -4 y.s.)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_24.py --seed 1"}
+  - {ad: art_arda, deger: "en fazla 2 ardışık kromatik medyant", guvenilirlik: teorik, kaynak: "Beyond Music Theory + recipes/rule_24.py"}
+onkosul:
+  - "Ana tonalite önce en az 2-4 ölçü kurulmuş olmalı"
+celisir: []
+yanlis_olur_ne_zaman:
+  - "Ana tonalite hiç kurulmamışsa (yön kaybı)"
+  - "3+ kez art arda uygulanırsa (sürpriz değerini kaybeder ve tonalite çöker)"
+kabul_testi:
+  - {arac: midi_analiz, kriter: "Akor kökü hareketleri ±3/±4 yarım ses"}
+  - {arac: lint_midi, kriter: "Bilinçli kromatizm işaretli olmalı (OUT_OF_KEY)"}
+loop_modu: dikkat   # Bölüm içi renk kayması olarak loop gövdesinde güvenlidir; ancak loop dikişinde ana toniğe temiz dönen bir köprü akoru (ör. V veya sus2) bırakılmalıdır.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut: "python recipes/rule_24.py --seed 1 && python tools/lint_midi.py recipes/out/rule_24_seed1.mid --key 'C minor'"
+  deger: "Cm->Abm (-4 st, 1 ortak ses Eb), Abm->Em (-4 st, 1 ortak ses B), consecutive=2, lint=0 hata / 0 uyarı"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Kromatik medyant geçişi, alışılmış diyatonik akor döngüsünü tek bir hamlede bambaşka bir
+    duygusal ışığa (gizem, hayret, tehdit veya karanlık sinematik genişleme) ışınlar. Uzak bir
+    tonaliteye sıçranmasına rağmen ortak bir sesin sabit tutulması sayesinde geçiş asla "yanlış
+    nota" gibi değil, büyüleyici ve akıcı bir kamera açısı değişimi gibi algılanır. Özellikle
+    karanlık minör temalarda `Cm → A♭m` veya `Cm → Em` kayması anında gerilimi ve ölçeği derinleştirir.
+  b_teori: |
+    Kökleri birbirinden **±3 veya ±4 yarım ses** (küçük/büyük üçlü) uzakta olan ve aynı diyatonik
+    dizide yer almayan iki üçlü akor kromatik medyant ilişkisi kurar (`teorik` — Integrated Music
+    Theory; Motifkit):
+    - **Tekil kromatik medyant (1 ortak ses):** Aynı akor niteliği (`Cm → A♭m`: ortak ses `E♭`,
+      `C → B/C♭` (−1 y.s.), `G → A♭` (+1 y.s.); `A♭m → Em`: ortak ses `B`, `A♭ → G` (−1 y.s.),
+      `E♭ → E` (+1 y.s.)). Toplam ses hareketi yalnızca **2 yarım sestir** (tutumlu / parsimonious
+      voice-leading, `teorik` — Open Music Theory *Neo-Riemannian Triadic Progressions*).
+    - **Çift kromatik medyant / Hexpole (`H = PLP`, 0 ortak ses):** Zıt nitelik (`C → A♭m` veya `Cm → E`);
+      her üç ses ±1 yarım ses kayarak maksimum yabancılaşma üretir (`teorik`).
+    - İlk 4 ölçüde tonik (`Cm–Fm–Cm`) kurulduktan sonra 2 ardışık kromatik medyant uygulanıp dominant
+      (`G`) üzerinden eve dönüldüğünde genel kromatik nota oranı düşük kalır (`lint_midi` 0 uyarı, `ölçüldü`).
+  c_reaper_recete: |
+    REAPER 7.86 + `base_project.RPP` yönlendirmesi:
+      - `Piano Bus -> Piano` (`SSO Grand Piano.sfz`) veya `Synth/Pad -> Analog Pad`: Ortak sesi
+        (`E♭4=63` ardından `B3=59`) mutlaka aynı seste/oktavda tutarak pürüzsüz kayma sağla.
+      - `Strings/Orch -> Violin`: Kromatik medyant ölçülerinde (5–6) ortak sesi veya yeni renk
+        notasını (`E5`, `B4`) uzun nefesle vurgula (`CC1 74 → 108 → 72`).
+      - `intent` JSON'da bilinçli kromatizm gerekçesi açıkça işlenir (`OUT_OF_KEY` bağlamı).
+      - Python reçetesi: `recipes/rule_24.py --seed 1`.
+  d_yasak: |
+    - Parçanın 1. ölçüsünden itibaren tonik kurmadan art arda 4–5 kromatik medyant dizmek: tonal
+      referans oluşmadığı için sürpriz etkisi yok olur ve amaçsız gezinti duyulur.
+    - Ortak sesi koruyup ±1 y.s. kaydırmak yerine tüm akor seslerini paralel olarak 4 yarım ses
+      birden yukarı/aşağı zıplatmak (sert kopukluk + paralel 5'li uyarısı).
+  e_kaynaklar: |
+    - https://motifkit.com/chromatic-mediants · Kromatik medyantların uzak kök + tek ortak ses + yarım sesli pürüzsüz ses yönlendirme mekanizması · erişim: 2026-11-25 · teorik
+    - https://viva.pressbooks.pub/openmusictheory/chapter/neo-riemannian-triadic-progressions · Neo-Riemannian PLR, hekzatonik kutup (H) ve tutumlu (parsimonious) ses yönlendirme · erişim: 2026-11-25 · teorik
+    - https://intmus.github.io/inttheory19-20/20-advanced-chromatic-techniques/a1-ex-mediantharmonyandIVI.html · Diyatonik, tekil kromatik ve çift kromatik medyantların ortak ses sayıları · erişim: 2026-11-25 · teorik
+    - https://www.beyondmusictheory.org/chromatic-mediants · Kromatik medyantlarla fonksiyonel olmayan renk genişletmesi ve tonalite ilişkisi · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar: `recipes/out/rule_24_seed1.mid` · `recipes/out/rule_24_seed1_midi_view.txt`
+    Gözlem: `midi_view.py` 1–4. ölçülerde `Cm → Cm → Fm → Cm` tonik kurulumunu, 5. ölçüde `A♭m` (−4 y.s.,
+    ortak ses `E♭`), 6. ölçüde `Em` (−4 y.s., ortak ses `B`), 7–8. ölçülerde `G → Cm` dönüşünü temiz
+    biçimde göstermiştir (`lint_midi`: 0 hata, 0 uyarı).

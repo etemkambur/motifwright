@@ -1,0 +1,72 @@
+# Kural kartı — Faz 1.16 (araştırıldı + reçete yazıldı + measure.py doğrulandı)
+id: 3
+ad: "Ağır Gövdeli Sub-Bass ile Kırılgan Üst Melodi Kontrastı"
+faz: 1
+cilt: 2
+kategori: doku
+etiketler: [bas, melodi, kontrast]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: melodi_register, deger: "≥ C5 (demo: C6–G6, 1046–1568 Hz)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_03.py --seed 1"}
+  - {ad: sub_bas_register, deger: "< 80 Hz (demo: F1–C2, 43.7–65.4 Hz, tam mono)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_03.py + measure.py"}
+  - {ad: orta_bosluk, deger: "250–800 Hz (lowmid) görece seyrek (demo: %0.001)", guvenilirlik: ölçüldü, kaynak: "measure.py bands_pct"}
+onkosul:
+  - "Cilt 6 lab: sub'ın gerçek frekansı ve Kural 38 mono kilidi"
+celisir:
+  - {kural: 19, tip: ref, not: "19, 3'ün frekans-spektrum uygulamasıdır; birlikte tutarlı olmalı"}
+yanlis_olur_ne_zaman:
+  - "Küçük hoparlör/telefon hedefinde saf sub duyulmaz (Kural 19/36 ile üst harmonik destek şart)"
+  - "Üst melodi yoğun çok sesli akorlara boğulursa kırılganlık kaybolur"
+kabul_testi:
+  - {arac: measure, kriter: "bands_pct: sub+low ile üst bantlar iki ayrı yığın; orta bantta çukur"}
+  - {arac: measure, kriter: "low140_side_to_mid_db ≤ -20"}
+loop_modu: uygun   # Sabit spektral mimari oyun keşif ve atmosfer döngüleri için son derece etkilidir; düşük orta-bant yoğunluğu uzun dinlemede kulak yorgunluğunu azaltır.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut: "python recipes/rule_03.py --seed 1 && python tools/lint_midi.py recipes/out/rule_03_seed1.mid --key 'C minor'"
+  deger: "sub+low=%79.335, lowmid_250-1k=%0.001 (çukur), upper_1k-10k=%20.664, low140_S/M=-77.29 dB (<= -20), mono_fold=-0.04 dB, lint=0 hata / 0 uyarı"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Spektrumun en dibinde devasa, karanlık ve sarsıcı bir sub-bas temeli (< 80 Hz) sürerken, en
+    üstte (C5–G6) tek sesli, narin ve cam gibi kırılgan bir melodi (piyano, çelesta, flüt veya saf
+    sinüs) bırakmak, aradaki boşluğun yarattığı devasa dikey ölçek hissiyle yalnızlık, sonsuzluk ve
+    kozmik ağırlık duygusu üretir. Orta bandın (250–800 Hz) kasıtlı boş bırakılması sayesinde iki
+    uç katman birbiriyle hiç yarışmaz; en sessiz üst nota bile ağır basın üstünde kristal netliğinde
+    duyulur. Kulak paketinde `t03` (`sub %15.39`) ve `t10` (`sub %9.38`) bu kontrastın etkisini
+    doğrulamıştır.
+  b_teori: |
+    Frekans maskelenmesini (frequency masking) önlemenin en temiz yolu mikste agresif EQ değil,
+    aranje aşamasında enstrümanları ayrı oktav bölgelerine yerleştirmektir (`teorik` — Moozix;
+    Orchestration Analysis). Sub-bas `F1–C2` (MIDI 29–36, $43.65\text{–}65.41\text{ Hz}$) ile kırılgan
+    üst melodi `C6–G6` (MIDI 84–91, $1046.5\text{–}1568.0\text{ Hz}$) arasında **4 oktavlık (~16× frekans)**
+    temiz aralık kalır; bu aralık `measure.py` bant analizinde `lowmid_250-1k = %0.001` belirgin
+    spektral çukur oluşturur (`ölçüldü`). Alt uçta faz iptalini önlemek için sub-bas tam mono
+    tutulur (`low140_side_to_mid_db = -77.29 dB ≤ -20 dB`, `mono_fold_loss_db = -0.04 dB`, `ölçüldü` —
+    Kural 38 ile tam uyum).
+  c_reaper_recete: |
+    REAPER 7.86 + `base_project.RPP` yönlendirmesi:
+      - `Bass -> Sub Bass`: `TAL-U-No-62` (`SUBOSC=1.0`, `SAW=0.0`, düşük `CUTOFF` veya saf sinüs,
+        `CHORUS1/2=0.0` kesinlikle kapalı — tam mono), MIDI 29–36 (< 80 Hz).
+      - `Piano Bus -> Piano` (`SSO Grand Piano.sfz`, `vel 60–72`, C6–G6) veya `Strings/Orch -> Celesta`
+        / `Flute` (C5–G6, tek sesli kırılgan melodi; hafif `Return: Reverb B` geniş stereo hale).
+      - Master: `base_project.RPP` Kural 38 M/S 180 Hz yan HPF kilidi aktif.
+      - Referans kuralı (`RULES/CONFLICTS.md`): Kural 19 (Gölge Bas) ve Kural 36 (Harmonik Overton)
+        bu kuralın küçük hoparlör çevirisi için birlikte planlanır.
+      - Python reçetesi: `recipes/rule_03.py --seed 1`.
+  d_yasak: |
+    - Mobil/küçük hoparlör hedefinde 50 Hz saf sinüs sub'ı 100–250 Hz ikinci/üçüncü harmoniksiz
+      (Kural 19/36 olmadan) tek başına bırakmak: telefonda bas tamamen yok olur ve parça sadece
+      ince üst notadan ibaret kalır.
+    - Orta bandı (250–800 Hz) kalın pad veya 4 sesli piyano akorlarıyla doldurmak (kontrast çukuru
+      kapanır ve kural anlamını yitirir).
+    - Sub-bas'a chorus/stereo genişletici açmak (`low140_side_to_mid_db` ihlali, Kural 38 ile çelişir).
+  e_kaynaklar: |
+    - https://moozix.com/blog/frequency-masking-in-dense-beats-how-to-keep-every-element-clear-6a728b8c662ba · Aranje aşamasında oktav ayrımı ve ayrı frekans bölgeleriyle maskelenmeyi önleme · erişim: 2026-11-25 · teorik
+    - https://orchestrationanalysis.online/3-orchestration-methods-layout-instrument-distribution-and-segments · Geniş oktav ayrımı ve psikoakustik katman ayrışması · erişim: 2026-11-25 · teorik
+    - https://www.izotope.com/community/blog/what-is-midside-processing · Alt frekansların (<140 Hz) mono tutulması ve üst bölgede stereo ayrım · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar: `recipes/out/rule_03_seed1.mid` · `recipes/out/rule_03_seed1.wav` · `recipes/out/rule_03_seed1_midi_view.txt`
+    Gözlem: `midi_view.py` `[2] Sub Bass` (F1–C2, vel μ=100) ile `[1] Piano` (C6–G6, vel μ=67) arasında
+    4 oktav temiz boşluk göstermiş; `measure.py` ise `sub+low=%79.34`, `lowmid=%0.001`, `upper=%20.66`
+    iki uç yığın + `low140_S/M=-77.29 dB` sonucunu ölçmüştür (`lint_midi`: 0 hata, 0 uyarı).

@@ -1,0 +1,68 @@
+# Kural kartı — Faz 1.10 (araştırıldı + reçete yazıldı + kabul testi doğrulandı)
+id: 26
+ad: "Heterofonik Melodi Katmanlama (Sade melodi + 16'lık süsleme katmanı)"
+faz: 1
+cilt: 7
+kategori: melodi
+etiketler: [melodi, doku, sus]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: susleme_yogunlugu, deger: "ana melodinin ≥ 2× onset (demo: 3.2×)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_26.py --seed 1"}
+  - {ad: susleme_dinamigi, deger: "ana melodi altında -6…-12 dB (demo: -6.93 dB)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_26.py çevrimdışı stem RMS + lab/velocity_table.json"}
+onkosul: []
+celisir:
+  - {kural: 16, tip: soft, not: "16 ile aynı kadroda çok meşgul olur"}
+yanlis_olur_ne_zaman:
+  - "Aynı bölümde Kural 16 (kontra-melodi) aktifse"
+  - "Süsleme katmanı ana melodiden daha yüksek sesliyse veya aynı sert tınıdaysa (maskeleme)"
+kabul_testi:
+  - {arac: midi_analiz, kriter: "Süsleme onset yoğunluğu ≥ 2× ana melodi"}
+  - {arac: measure, kriter: "Süsleme stem'i ana melodiden ≥ 6 dB aşağıda"}
+loop_modu: uygun   # Aynı melodik iskelet üzerinde çalıştığı için loop sınırına doğal oturur; dikey katmanlamada yoğunluk artırma stem'i olarak çok etkilidir.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut: "python recipes/rule_26.py --seed 1 && python tools/lint_midi.py recipes/out/rule_26_seed1.mid --key 'C minor'"
+  deger: "main=10 nota, ornament=32 nota (3.2x >= 2.0x), ornament_minus_main_db=-6.93 dB (-6..-12 dB), lint=0 hata / 0 uyarı"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    Aynı melodiyi bir enstrüman sade, uzun ve net biçimde söylerken ikinci bir enstrümanın bu çizginin
+    etrafında 2–4 kat daha hızlı komşu/geçici notalarla ince bir süsleme bulutu örmesi, parçaya hem
+    organik el yapımı derinlik hem de büyüleyici bir parıltı katar. Dinleyici yeni bir ikinci melodi
+    takip etmek zorunda kalmadığı (bilişsel yük düşük) hâlde dokunun zenginleştiğini ve melodinin
+    "canlı bir hare" kazandığını hisseder. Özellikle uzun lirik temaların 2. tekrarında gerilimi
+    tırmandırmadan renk ve hareket eklemek için idealdir.
+  b_teori: |
+    Heterofoni, monofoni (tek çizgi) ile polifoni (bağımsız çizgiler) arasında yer alan; aynı çekirdek
+    melodinin eşzamanlı olarak sade ve süslenmiş çeşitlemelerinin birlikte duyulmasıyla oluşan müzik
+    dokusudur (`teorik` — Open Music Theory *Texture*; Ithaca College *IC Theory*). Süsleme notaları
+    her ana nota başlangıcında aynı hedef perdeyi vurup arada diyatonik üst/alt komşu (`±1` dizi
+    derecesi) veya mordent dolaşımı yapar; bu kısa süreli ikili sürtünmeler armonik hata değil, tınısal
+    süsleme olarak algılanır (`teorik`). Ana melodinin maskelenmemesi için süsleme katmanı **−6 ile −12 dB**
+    aşağıda tutulur (`lab/velocity_table.json` SSO Grand Piano: `v96 = -26.19 dBFS` vs `v64 = -33.52 dBFS`
+    = `−7.33 dB`, `ölçüldü`; `recipes/rule_26.py` çevrimdışı stem ölçümü `−6.93 dB`, `ölçüldü`).
+  c_reaper_recete: |
+    REAPER 7.86 + `base_project.RPP` yönlendirmesi:
+      - Ana melodi: `Strings/Orch -> Oboe` (`VPO3 oboe-SOLO-PERF.sfz`, vel μ≈93, CC1 96→104, fader `0.0 dB`).
+      - Süsleme katmanı: `Strings/Orch -> Harp` (`VPO3 harp-sustain.sfz` veya `SSO Concert Harp.sfz`,
+        vel μ≈54, fader **−3 ile −6 dB**; hafif stereo pan ±20–30% ile ana melodiden uzamsal ayrışma).
+      - Python reçetesi (`recipes/rule_26.py --seed 1`): Her ana nota süresini 2–4 alt birime bölerek
+        diyatonik `[0, +1, 0, -1]` heterofonik süsleme üretir, yoğunluk oranını (`3.2×`) ve çevrimdışı
+        stem RMS farkını (`−6.93 dB`) otomatik doğrular.
+  d_yasak: |
+    - Süsleme katmanını ana melodiyle eşit veya daha yüksek ses düzeyine (`> -6 dB`) açmak: ana çizgi
+      bulanıklaşır ve dinleyici hangi notanın asıl melodi olduğunu seçemez.
+    - Aynı bölümde Kural 16 (bağımsız kontra-melodi) ile birlikte kullanmak (`soft` çakışma: kadro aşırı
+      kalabalıklaşır).
+    - Süslemeyi 1/32 hızında çok yoğun kromatik notalarla doldurmak (örnek bankasında `FAST_REPEAT` ve
+      çamurlaşma).
+  e_kaynaklar: |
+    - https://viva.pressbooks.pub/openmusictheory/chapter/texture · Heterofoni tanımı: tek melodinin eşzamanlı süslenmiş çeşitlemeleri ve diğer 3 dokuyla ayrımı · erişim: 2026-11-25 · teorik
+    - https://musictech.ithaca.edu/MusicTech/ICTheory/OnlineText/TheoryI/Unit%20I/Texture/Texture.html · Heterofonik dokuda aynı melodik materyalin eşzamanlı modifikasyonu · erişim: 2026-11-25 · teorik
+    - https://www.perennialmusicandarts.com/post/four-types-of-texture-in-music · Heterofoninin monofoniden türeyen süslemeli yapısı ve geleneksel müziklerdeki kullanımı · erişim: 2026-11-25 · teorik
+    - https://sites.google.com/egrps.org/ibmusicinteractive/sound/harmony/texture · Orkestral/vokal heterofoni süsleme katmanlama prensibi · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar: `recipes/out/rule_26_seed1.mid` · `recipes/out/rule_26_seed1_midi_view.txt`
+    Gözlem: `midi_view.py` çıktısında `[1] Oboe` 10 uzun nota (C5–G5, vel μ=93) çalarken `[2] Harp`
+    aynı perde omurgası etrafında 32 hızlı süsleme notası (`3.2×` yoğunluk, A♯4–A♭5, vel μ=54) örmüş;
+    çevrimdışı stem RMS farkı `−6.93 dB` ölçülmüş ve `lint_midi` 0 hata / 0 uyarı ile geçmiştir.

@@ -1,0 +1,7 @@
+# Python 3.10+
+numpy
+scipy
+pyyaml       # director.py portfolio --briefs, lint_midi.py instrument cards
+librosa      # analyze_reference.py, visualize.py
+matplotlib   # visualize.py
+soundfile    # measure.py --ogg without ffmpeg (can crash on Windows; prefer ffmpeg)

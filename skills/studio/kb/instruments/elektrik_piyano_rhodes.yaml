@@ -1,0 +1,40 @@
+# Enstrüman kartı — v4 Part 1 (diskten tarandı + REAPER 7.86 lab ölçümleri doğrulandı)
+id: elektrik_piyano_rhodes
+ad: "Elektrik Piyano (Rhodes / Tine)"
+aile: "klavye"
+faz: 4
+anahtar_kelimeler: ["rhodes", "electric piano", "elektrik piyano", "epiano", "tine"]
+durum: test_edildi
+aralik_pratik: [28, 103]
+aralik_guvenilirlik: ölçüldü
+arastirma_odagi: "çan/tine parlaklığı, sıcak gövde, yüksek velocity bark karakteri ve stereo tremolo"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    Keçe/kauçuk çekiçlerin metal çubuklara (tine) vurması ve manyetik alıcılarla sesin elektrik
+    sinyaline çevrilmesiyle çalışan elektro-mekanik klavyedir (teorik). Klasik 73/88 tuş pratik
+    aralığı E1–G7 (MIDI 28–103; jRhodes3d-st SFZ aralığı [21, 108], ölçüldü).
+  b_register_renkleri: |
+    - Alt kayıt (E1–C3, MIDI 28–48): Derin, yuvarlak ve çan benzeri temel; bas enstrümanıyla çakışmaması
+      için 90–120 Hz HPF önerilir (teorik).
+    - Orta kayıt (C3–C5, MIDI 48–72): Sıcak, dolgun ve yumuşak akor yatağı (teorik).
+    - Üst kayıt (C5–C6, MIDI 72–84): Kristal tine atağı, kırılgan ve zarif üst süsleme (teorik).
+  c_artikulasyon_ve_nefes: |
+    Düşük-orta velocity (40–85) temiz ve yuvarlak çan tınısı; yüksek velocity (>105) karakteristik
+    harmonik hırıltı ("bark") üretir (teorik). Akor geçişlerinde CC64 sustain temizlenmelidir.
+  d_aranjedeki_roller: |
+    - Pluck_Keys otobüsünde sıcak armonik yastık, lo-fi/cozy akor yürüyüşü ve keçe piyano alternatifi.
+  e_banka_ve_lab: |
+    - **Birincil SFZ:** `C:\SoundBanks\Rhodes_jRhodes3d\jlearman.jRhodes3d-master\jRhodes3d-st.sfz`
+      (75 bölge, tuş [21, 108], 5 velocity katmanı, 0 eksik örnek, ölçüldü).
+      Mono alternatif: `jRhodes3d-mono.sfz` (0 eksik örnek, ölçüldü).
+    - Lab ölçümü (`lab/velocity_table_v4.json`, C4): dinamik aralık **33.03 dB**, monoton `False`
+      (v112→v127 geçişinde -0.74 dB hafif katman tepkisi, ölçüldü), medyan onset **0.09 ms**
+      (Kural 30 telafi = 0 ms, ölçüldü).
+  f_yazim_hatalari: |
+    - Sakin cozy parçalarda velocity 110+ ile aşırı sert "bark" katmanını sürekli tetiklemek (teorik).
+    - Bas ile aynı anda MIDI 48 altında yoğun sol el akorları tutmak (çamurlaşma, teorik).
+  g_kaynaklar: |
+    - kb/lab\sfz_v4_new.json · Diskten SFZ taraması · 2026-11-28 · ölçüldü
+    - kb/lab\velocity_table_v4.json · REAPER 7.86 + Sforzando ölçümü · 2026-11-28 · ölçüldü
+  h_gorsel_kanit: |
+    v4 Part 1 lab ölçümü tamamlandı (0 eksik örnek, f0=262.0 Hz C4 doğrulandı).

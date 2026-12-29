@@ -1,0 +1,17 @@
+# Stil profili = palet. Kurallar (RULES/) araçtır; stil hangi kuralların öncelikli olduğunu ve paleti belirler.
+# Yeni stil referans kartlarından (reference_cards/*.json) SAYILARLA türetilir; isim kullanılmaz.
+ad: yeni_stil_adi            # soyut ad (sanatçı/tür markası değil)
+ozet: "tek cümle: duygu ve doku"
+turetildigi_kartlar: []      # reference_cards/ref_001.json ...
+tempo_bpm: {min: 70, max: 110, guvenilirlik: sezgisel}
+tonalite_tercihi: [minor, dorian]
+armonik_sozluk: [m, maj7, sus2, add9]      # tercih edilen akor sınıfları
+ritim_yogunlugu: {onset_per_bar_min: 4, onset_per_bar_max: 24}
+tipik_kadro: []              # enstrüman rolleri (isim değil rol: "bas", "melodi", "doku")
+tercih_edilen_kurallar: []   # RULES/INDEX.md numaraları
+kacinilacak_kurallar: []
+miks_hedefleri:
+  integrated_lufs: null      # baseline/onay sonrası
+  low140_side_to_mid_db_max: -20
+yasaklar: []
+guvenilirlik: sezgisel

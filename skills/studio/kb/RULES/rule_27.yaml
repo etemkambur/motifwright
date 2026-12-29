@@ -1,0 +1,63 @@
+# Kural kartı — Faz 1.11 (araştırıldı + reçete yazıldı + kabul testi doğrulandı)
+id: 27
+ad: "Kanonik Gecikmeli Takip (Stretto Entry — 1-2 ölçü geriden giren ikinci ses)"
+faz: 1
+cilt: 7
+kategori: melodi
+etiketler: [melodi, kanon, polifoni]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: gecikme, deger: "1 veya 2 ölçü (demo: 1 ölçü = 1920 tick)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_27.py --seed 1"}
+  - {ad: aralik_profili, deger: "birebir ya da diyatonik aktarım (demo: -12 y.s. alt oktav)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_27.py (interval_profile_identical=True)"}
+onkosul:
+  - "Ana melodi cümle yapısı ve kanon uyumlu armonik zemin belli"
+celisir:
+  - {kural: 4, tip: soft, not: "Detune'lu katmanlarda kanonik netlik bozulur"}
+yanlis_olur_ne_zaman:
+  - "Ritim aşırı yoğun ve iki ses aynı register/tınıdaysa çamurlaşır"
+  - "Hızlı değişen karmaşık armoni gecikmeli girişle sürekli sert disonans yaratıyorsa"
+kabul_testi:
+  - {arac: midi_analiz, kriter: "İkinci ses = birinci sesin 1/2 ölçü gecikmeli aralık kopyası"}
+loop_modu: dikkat   # Dairesel kanon olarak loop gövdesinde çalışabilir ancak son ölçünün gecikmeli kuyruğu (comes) loop başına temiz bağlanmalıdır.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut: "python recipes/rule_27.py --seed 1 && python tools/lint_midi.py recipes/out/rule_27_seed1.mid --key 'C minor'"
+  deger: "delay_bars=1 (1920 tick), transposition=-12 st, interval_profile_identical=True, delay_exact=True, lint=0 hata / 0 uyarı"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    İlk enstrüman (*dux*) bir temayı başlattıktan tam 1 veya 2 ölçü sonra ikinci bir enstrümanın
+    (*comes*) aynı melodik çizgiyi geriden kovalayarak içeri girmesi, parçada anında gerilimli bir
+    takip, mimari görkem ve duygusal yoğunlaşma (stretto) yaratır. Dinleyici aynı motifi iki kez
+    dinlerken seslerin birbirine dolandığını hisseder; yeni bir akor veya perküsyon eklemeden
+    dokunun enerjisi ve dramatik ağırlığı katlanır.
+  b_teori: |
+    Kanon, bir önder sesin (*dux*) aralık ve ritim profilini sabit zaman gecikmesi $\Delta t \in \{1, 2\}$
+    ölçü ve sabit aktarım $T$ (genellikle unison $0$, alt/üst oktav $\pm 12$ veya 5'li $-5/+7$
+    yarım ses) ile takipçi sese (*comes*) kopyalayan en sıkı taklitçi kontrapuan biçimidir (`teorik` —
+    Motifkit *Canon*; Open Music Theory *16th-Century Contrapuntal Style*). Örtüşen pencerelerde
+    sesler arasındaki dikey aralıklar çoğunlukla 3'lü, 6'lı, 4'lü ve ters/eğik yaklaşımlı tam
+    konsonanslardan kurulur; paralel 5'li/oktav ve eşzamanlı zirve çakışması engellenir (`teorik` —
+    Open Music Theory *Species Counterpoint*; `lint_midi`: 0 uyarı `ölçüldü`).
+  c_reaper_recete: |
+    REAPER 7.86 + `base_project.RPP` yönlendirmesi:
+      - `dux`: `Strings/Orch -> Flute` (`VPO3 flute-SOLO-PERF.sfz`, C5–A♭5, CC1 88→102, pan −20%).
+      - `comes`: `Strings/Orch -> Clarinet` (`VPO3 clarinet-SOLO-PERF.sfz`, C4–A♭4, tam 1 ölçü = `1920 tick`
+        gecikme, −12 y.s. alt oktav, CC1 82→96, pan +20%). Farklı tını + zıt pan + 1 oktav kayıt ayrımı
+        iki çizgiyi kristal netliğinde ayrıştırır.
+      - Python reçetesi: `recipes/rule_27.py --seed 1 --delay-bars 1`.
+  d_yasak: |
+    - Kural 4 (bant pitch-drift / detune) ile yoğun biçimde birleştirmek (`soft` çakışma: kanonik
+      aralık saflığı ve entonasyon netliği bozulur).
+    - Her ölçüde uzak akor değiştiren karmaşık bir armoni üzerinde uzun kanon yazmak (gecikmeli ses
+      sürekli bir önceki ölçünün akor notalarıyla sert çarpışma üretir).
+    - İki sesi aynı enstrümanla aynı oktavda tam ortada (pan=0) çarpıştırmak.
+  e_kaynaklar: |
+    - https://motifkit.com/canon · Kanon tanımı (dux ve comes), sabit zaman gecikmeli birebir taklit · erişim: 2026-11-25 · teorik
+    - https://pressbooks.nebraska.edu/openmusictheory/chapter/16th-century-contrapuntal-style · Taklitçi girişlerde anlamlı örtüşme, giriş aralığı (tam konsonans) ve serbest devam · erişim: 2026-11-25 · teorik
+    - https://viva.pressbooks.pub/openmusictheory/chapter/species-counterpoint · Ses açıklığı sınırı (≤12'li), örtüşme yasağı ve doruk ayrımı · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar: `recipes/out/rule_27_seed1.mid` · `recipes/out/rule_27_seed1_midi_view.txt`
+    Gözlem: `midi_view.py` `[1] Flute` (17 nota, C5–A♭5) 1. ölçüde başlarken `[2] Clarinet` (16 nota,
+    C4–A♭4) izinin tam 1 ölçü (`1920 tick`) geriden birebir aynı aralık profiliyle (`-12 y.s.`)
+    takip ettiğini ve `lint_midi`'nin 0 hata / 0 paralel 5'li uyarısı verdiğini doğrulamıştır.

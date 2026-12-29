@@ -1,0 +1,68 @@
+# Enstrüman kartı — Faz 3.2 (araştırıldı + Faz 0 lab/SFZ verisi + demo MIDI doğrulandı)
+id: koro
+ad: "Koro (SATB / pad)"
+aile: "ses"
+faz: 3
+anahtar_kelimeler: ["choir", "koro", "vox"]   # MIDI iz adında geçecek sözcükler (lint_midi eşlemesi)
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+aralik_pratik: [43, 84]   # G2 (43) - C6 (84) karma SATB koro pratik/banka aralığı (VPO3 Mixed [43, 84] ölçüldü)
+aralik_guvenilirlik: ölçüldü
+arastirma_odagi: "vokal register, ünlü renkleri, nefes"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    Dört standart vokal bölümünden (Soprano, Alto, Tenor, Bas — SATB) oluşan insan sesi topluluğudur
+    (`teorik` — Songscription; Perennial Music & Arts):
+    - **Soprano:** Rahat aralık `C4–A5` (MIDI 60–81; deneyimli koro `C6=84`’e çıkabilir).
+    - **Alto:** Rahat aralık `G3–D5` (MIDI 55–74).
+    - **Tenor:** Rahat aralık `C3–A4` (MIDI 48–69; sol-8 anahtarında 1 oktav tiz yazılır, MIDI tınlayan).
+    - **Bas:** Rahat aralık `E2–C4` (MIDI 40–60; VPO3 Male/Mixed alt sınırı `G2=43` `ölçüldü`).
+    Toplam karma koro pratik/banka aralığı **`[43, 84]`** (`ölçüldü`).
+  b_register_renkleri: |
+    - **Ünlü (vowel) formant renkleri:** Koro entonasyonu ve kaynaşması (blend) 1. ve özellikle 2.
+      formantın (F1/F2) hizalanmasına bağlıdır (`teorik` — Oberton Choral Phonetics):
+      - `/u/` ("oo") ve `/o/`: Koyu, sıcak, düşük üst-harmonikli atmosferik pad rengi.
+      - `/a/` ("ah"): Açık, güçlü, parlak doruk ve epik kreşendo rengi.
+    - **Şarkıcı formantı (~3 kHz):** Koro şarkıcıları topluluğa kaynaşmak için solo operaya kıyasla
+      3 kHz bandını yumuşatır (konuşmaya göre ortalama yalnızca **+1.4 dB** görece artış, `teorik` —
+      KTH Speech Lab 1987).
+    - **Dinamik-tessitura bağı:** En güçlü koro kreşendoları **tüm seslerin aynı anda kendi üst
+      tessituralarına doğru yükselmesiyle** elde edilir (`teorik` — New Music USA).
+  c_artikulasyon_ve_nefes: |
+    - **Nefes ve tessitura yorgunluğu:** Şarkıcılar uzun süre dar veya uç bir tessiturada (ör.
+      tenorlar aralıksız D4–G4 bandında) tutulursa entonasyon düşer ve ses yorulur (`teorik` — New
+      Music USA). 2–4 ölçülük cümlelerde nefes aralığı veya kademeli nefes (staggered breathing)
+      için `CC1` eğrisi dalgalandırılmalıdır (`sezgisel`).
+    - **Yumuşak giriş:** Koro örnek bankaları doğal olarak yavaş atak (`0.625–1.50 s`, `ölçüldü`)
+      taşıdığı için ritmik pasajlarda değil armonik yayılım ve atmosferik katmanlarda parlar.
+  d_aranjedeki_roller: |
+    - Ruhani/karanlık armoni pedalı (Kural 20), kromatik medyant renk değişimi (Kural 24),
+      dinamik uçurum zirvesi (Kural 7), organik-sentetik pad çarpıştırma (Kural 21), pre-delay
+      derinlik arka planı (Kural 37) ve asılı kapanış yankısı (Kural 25).
+  e_banka_ve_lab: |
+    - **VPO3 SFZ taraması (`ölçüldü`):**
+      - Karma SATB (önerilen): `C:\SoundBanks\VPO3\Vocals\choir-MIXED-PERF.sfz` (37 bölge,
+        aralık `[43, 84]`, `ampeg_attack: 1.50 s`, `CC1` dinamik) ve `choir-MIXED-sustain.sfz`
+        (37 bölge, `[43, 84]`, `ampeg_attack: 0.625 s`).
+      - Erkek korosu: `Vocals\choir-MALE-PERF.sfz` / `choir-MALE-sustain.sfz` (19 bölge, `[43, 66]`).
+      - Kadın korosu: `Vocals\choir-FEMALE-PERF.sfz` / `choir-FEMALE-sustain.sfz` (18 bölge, `[67, 84]`).
+    - **Atak telafisi (Kural 30):** `choir-MIXED-sustain` (`0.625 s`) ve `PERF` (`1.50 s`) çok
+      yavaş yükselişli olduğundan akor değişimlerinde **−120..−180 ms** ön telafi (`sezgisel`)
+      uygulanır.
+  f_yazim_hatalari: |
+    - VPO3 koro yamalarında G2 (MIDI 43) altına veya C6 (MIDI 84) üstüne yazmak (`lint_midi.py`
+      RANGE ERROR ve sessiz tuşlar, `ölçüldü`).
+    - Ses partilerini büyük, şarkı söylenemez atlamalarla (> 7–9 yarım ses) zıplatmak; koro yazımı
+      küçük basamaklı ses yönlendirmesi (smooth voice leading) ister (`teorik` — Songscription).
+    - Bas ve tenor seslerini G3 (MIDI 55) altında yakın 3'lü aralıkta sıkıştırmak (`LOW_MUD`
+      çamurlaşma, `ölçüldü`).
+  g_kaynaklar: |
+    - https://www.songscription.ai/blog/arrange-a-song-for-choir · SATB rahat aralıkları (S: C4–A5, A: G3–D5, T: C3–A4, B: E2–C4) ve pürüzsüz ses yönlendirmesi · erişim: 2026-11-25 · teorik
+    - https://newmusicusa.org/nmbx/writing-for-the-chorus-text-dynamics-and-other-occupational-hazards · Koro tessitura yorgunluğu, nefes ve forte kreşendo için üst kayıt akor seslendirmesi · erişim: 2026-11-25 · teorik
+    - https://www.speech.kth.se/qpsr/1987/1987_28_4_043-055.pdf · Koro şarkıcılarında F3/F4 formant konumu ve 3 kHz bandının +1.4 dB dengelenmesi · erişim: 2026-11-25 · teorik
+    - https://www.oberton.org/en/choralphonetics · F1/F2 ünlü formant hizalamasının koro entonasyonu ve kaynaşması üzerindeki etkisi · erişim: 2026-11-25 · teorik
+  h_gorsel_kanit: |
+    Demo MIDI: `recipes/out/instruments/koro_demo.mid` · Görünüm: `recipes/out/instruments/koro_demo_midi_view.txt`
+    Lint (`--key "C minor"`): 0 hata, 0 uyarı (`ölçüldü`, 2026-11-25).
+    `midi_view.py` gözlemi: `[1] Choir SATB · nota=24 · aralık G2-F5 · vel μ=73 σ=9.8 · maks.eşzamanlı=4` —
+    4 sesli SATB korale (`Cm–A♭maj7–Fm7–Gsus4–G–Cm`) alt kayıtta tek bas sesiyle `LOW_MUD` olmadan,
+    pürüzsüz adım yönlendirmesi ve `CC1 (44→102→46)` nefes eğrisiyle doğrulanmıştır.

@@ -1,0 +1,62 @@
+# Enstrüman kartı — Faz 1.5 (araştırıldı + Faz 0 lab verisi + demo MIDI doğrulandı)
+id: obua
+ad: "Obua"
+aile: "tahta nefesli"
+faz: 1
+anahtar_kelimeler: ["oboe", "obua"]   # MIDI iz adında geçecek sözcükler (lint_midi eşlemesi)
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+aralik_pratik: [58, 91]   # Tam aralık Bb3 (58) - G6 (91); en rahat/dengeli pratik bölge C4 (60) - Eb6 (87) (teorik)
+aralik_guvenilirlik: teorik
+arastirma_odagi: "çift kamış tını, nefes kapasitesi, melodik rol"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    Konik borulu, birbirine bağlı iki ince kamışın (çift kamış / double reed) dudaklar arasında
+    titreşmesiyle ses üreten, transpoze etmeyen monofonik tahta nefeslidir (teorik). Tam aralığı
+    B♭3–G6 (MIDI 58–91), orkestrada güvenle ve ince nüansla çalınan pratik aralığı C4–E♭6
+    (MIDI 60–87) bölgesidir (teorik — Modwheel). Konik boru tüm harmonikleri (çift + tek) güçlü
+    biçimde ürettiği için sesi yüksek odaklanma ve nüfuz (penetration) taşır; orkestra akordu
+    obuadan (A4 = 440/442 Hz) verilir (teorik).
+  b_register_renkleri: |
+    - Alt kayıt (B♭3–E4, MIDI 58–64): Kalın, genizsi, dramatik ve gür; `pp` (çok sessiz) başlamak
+      fiziksel olarak çok zordur, ani atakları sert/kaba çıkabilir (teorik — Modwheel).
+    - Orta kayıt (F4–C6, MIDI 65–84): Obuanın altın bölgesi; pastoral, hüzünlü, insan sesine en yakın
+      ("lirik soprano") ve yoğun orkestra dokusu içinden bile tek başına sıyrılan keskin tını (teorik).
+    - Üst kayıt (C♯6–G6, MIDI 85–91): İnce, gergin ve sıkışık; yalnızca yüksek gerilim veya doruk
+      renklendirmesi için kısa süreli kullanılır, üst sınırda entonasyon hassastır (teorik).
+  c_artikulasyon_ve_nefes: |
+    Flütün tam tersine obua çok dar kamış aralığı nedeniyle **çok az hava** harcar; bu sayede çok uzun
+    ve kesintisiz lirik cümleler kurabilir (teorik — Timbre and Orchestration Resource). Ancak çalıcının
+    ciğerlerde biriken bayat havayı (CO₂) dışarı verip yeniden nefes alabilmesi için uzun cümleler
+    arasında mutlaka **1–2 vuruşluk temiz nefes boşluğu** bırakılmalıdır (teorik). Çift/üçlü dil
+    kullanımı nadir ve zordur; net tek dil staccato, legato ve kontrollü vibrato esastır.
+  d_aranjedeki_roller: |
+    - Hüzünlü/pastoral solo melodi, kırılgan üst tema (Kural 3), flüt/klarnet/keman ile soru-cevap
+      (Kural 9), iç ses kontra-melodisi (Kural 16), karanlık modal renk taşıyıcısı (Dorian/Phrygian).
+    - Tek bir obua, kalın yaylı ve pad dokusu içinden EQ zorlamasına gerek kalmadan ~1–3 kHz formant
+      enerjisiyle kolayca geçer (`teorik` / `sezgisel`).
+  e_banka_ve_lab: |
+    - Birincil ifade/nefes yaması: `C:\SoundBanks\VPO3\Woodwinds\oboe-SOLO-PERF.sfz` (16 bölge, tuş
+      [58, 93], CC1 dinamik kontrol, 0 eksik örnek, ölçüldü).
+    - Sustain & Staccato: `VPO3\Woodwinds\oboe-SOLO-sustain.sfz` (`lab/velocity_table.json`, C5:
+      dinamik aralık **35.36 dB**, velocity monoton artıyor `True`, medyan onset **70.14 ms**, min
+      31.29–maks 215.42 ms; Kural 30 ön-kaydırma telafisi **−70 ms**, ölçüldü) ve `oboe-SOLO-staccato.sfz`
+      (`ampeg_attack=0.03 s`).
+    - VSCO-2-CE alternatifleri: `VSCO-2-CE\OboeSusVib.sfz` (18 bölge, [58, 89], 2 katman),
+      `OboeSusNV.sfz` (vibratosuz), `OboeStac.sfz` (52 bölge, 5 katman, ölçüldü). Dikkat (Backlog B7):
+      VSCO-2-CE yamaları CC1/CC11 tepkisizdir (0.00 dB, ölçüldü); nefes eğrisi için VPO3 `PERF` veya
+      REAPER Volume Envelope kullan.
+  f_yazim_hatalari: |
+    - B♭3–D4 (MIDI 58–62) aralığında `ppp` (çok düşük velocity) yumuşak giriş istemek (fiziksel olarak
+      kaba ve geç tınlar; `vpo3_oboe_solo_sustain` v32'de onset 215.42 ms'ye çıkar, ölçüldü).
+    - Hiç nefes/boşaltma boşluğu vermeden 16–24 ölçülük kesintisiz melodi yazmak (çalıcı yorgunluğu, teorik).
+    - Tek izde çok sesli obua akoru yazmak veya E6 (MIDI 88) üzerinde uzun hızlı pasajlar kurmak.
+  g_kaynaklar: |
+    - https://modwheel.net/guides/orchestral-instrument-ranges · Obua tam (B♭3–G6) ve pratik (C4–E♭6) aralığı ile alt kayıtta kısık çalım zorluğu · erişim: 2026-11-25 · teorik
+    - https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/oboe-family · Çift kamış akustiği, düşük hava akışı ve bayat hava boşaltma (exhale+inhale) nefes fizyolojisi · erişim: 2026-11-25 · teorik
+    - https://asgarzademusicschool.com/blog/oboe-in-orchestration · Obua odaklanmış delici tınısı ve orkestrasyon rolleri · erişim: 2026-11-25 · teorik
+  h_gorsel_kanit: |
+    Demo MIDI: `recipes/out/instruments/obua_demo.mid` · Görünüm: `recipes/out/instruments/obua_demo_midi_view.txt`
+    Lint (`--key "C minor"`): 0 hata, 0 uyarı (ölçüldü, 2026-11-25).
+    `midi_view.py` gözlemi: `[1] Oboe · nota=12 · aralık G4-D#5 · vel μ=85 σ=7.0 · maks.eşzamanlı=1` —
+    obuanın en lirik orta kaydında (G4–E♭5) monofonik kemer cümle ve 2. ölçü sonunda temiz nefes
+    boşluğu ile CC1 (66→98→74→104→60) nefes yayı doğrulanmıştır.

@@ -1,0 +1,69 @@
+# Kural kartı — Faz 1.26 (araştırıldı + reçete yazıldı + kabul testi doğrulandı)
+id: 23
+ad: "Poliritmik & Polimetrik Döngü Çarpışması (3+3+2, 5'e 4, 7'ye 4, hemiola 3'e 2)"
+faz: 1
+cilt: 2
+kategori: ritim
+etiketler: [ritim, poliritim, metre]
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+parametreler:   # güvenilirlik: sezgisel -> (lab/render) ölçüldü | teorik
+  - {ad: kalipler, deger: "3+3+2 | 5:4 | 7:4 | 3:2 (demo: 5:4 polimetre)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_23.py --seed 1"}
+  - {ad: yeniden_hizalanma, deger: "EKOK(a,b) sonunda tam ölçüde buluşma (demo: EKOK(5,4)=20 vuruş = 5 ölçü)", guvenilirlik: ölçüldü, kaynak: "recipes/rule_23.py (ticks [0, 9600])"}
+onkosul:
+  - "Tempo ve temel ızgara dinleyici için açık olmalı"
+celisir:
+  - {kural: 29, tip: soft, not: "29 ile aynı bölümde ritim okunamaz hale gelir"}
+yanlis_olur_ne_zaman:
+  - "Aynı bölümde Kural 29 (metrik kırılma) kullanılıyorsa"
+  - "EKOK hizalanma periyodu bölüm uzunluğundan büyükse (çözülme hiç duyulmaz)"
+  - "Melodi zaten aşırı rubato/serbest ise"
+kabul_testi:
+  - {arac: midi_analiz, kriter: "Onset otokorelasyonunda hedef periyot zirve verir"}
+  - {arac: midi_analiz, kriter: "Döngüler ortak noktada hizalanır"}
+loop_modu: dikkat   # Loop uzunluğu kesinlikle EKOK(a,b) katı (ör. 5:4 için 5 veya 10 ölçü; 3:2/3+3+2 için 2/4/8 ölçü) seçilirse kusursuz döner; aksi hâlde dikişte faz kayar.
+test_sonucu:
+  tarih: "2026-11-25"
+  komut: "python recipes/rule_23.py --seed 1 && python tools/lint_midi.py recipes/out/rule_23_seed1.mid --key 'C minor'"
+  deger: "5:4 LCM=20 vuruş, marimba_ac(lag5)=1.00 > lag4=0.65, bass_ac(lag4)=1.00 > lag5=0.48, aligned_ticks=[0,9600], lint=0 hata / 0 uyarı"
+  sonuc: PASS
+bolumler:
+  a_etki: |
+    İki ayrı enstrümanın farklı uzunluktaki ritmik döngülerle (ör. 4/4 temel nabız üzerinde 5 vuruşluk
+    bir marimba hücresi) birbirinin yanından kayıp gitmesi, mekanik bir 4/4 döngüsüne anında organik,
+    hipnotik ve matematiksel bir gerilim katar. Katmanlar ölçüler boyunca birbirinden uzaklaşırken
+    gerilim birikir; en küçük ortak kat (5 ölçü = 20 vuruş) dolup iki katmanın aksanları tekrar aynı
+    1. vuruşta kilitlendiğinde dinleyicide son derece tatmin edici bir ritmik çözülme ve rahatlama
+    doğar.
+  b_teori: |
+    Harald Krebs'in gruplama disonansı ($G_{a/b}$) kuramına göre $a$ ve $b$ alt-bölümlük iki periyodik
+    katmanın yeniden hizalanma periyodu en küçük ortak kattır (`teorik` — Open Music Theory *Metrical
+    Dissonance*; AFG Music):
+    $$P = \text{EKOK}(a, b) = \frac{a \cdot b}{\text{EBOB}(a, b)}$$
+    - `3:2` (Hemiola): $P = 6$ (en hızlı, kadans öncesi güçlü çekiş).
+    - `3+3+2` (Tresillo): 8 alt-bölümde `{0, 3, 6}` vurgu (`teorik` — Open Music Theory *Rhythm and Meter*).
+    - `5:4` (Polimetre): $P = 20$ vuruş = tam 5 adet `4/4` ölçüsü (`recipes/rule_23.py` ölçümü:
+      Marimba otokorelasyonu `lag 5 = 1.00` > `lag 4 = 0.65`, Bas/Davul `lag 4 = 1.00` > `lag 5 = 0.48`,
+      ortak aksan hizalanması `tick 0` ve `tick 9600`, `ölçüldü`).
+    - `7:4`: $P = 28$ vuruş = 7 ölçü (`4/4`).
+  c_reaper_recete: |
+    REAPER 7.86 + `base_project.RPP` yönlendirmesi:
+      - Sabit 4/4 çapa: `Drums/Perc -> Drums` + `Bass -> Sub Bass` (4 vuruşluk kararlı döngü × 5 ölçü).
+      - Karşıt 5-vuruşluk katman: `Strings/Orch -> Marimba` (`SSO Marimba Hits.sfz`, onset 1.46 ms `ölçüldü`,
+        5 vuruşluk hücre `[C4, E♭4, G4, C5, G4]` × 4 tekrar; 1. notaya +20 vel aksan).
+      - 6. ölçünün 1. vuruşunda (`tick 9600`) tüm katmanlar aynı kök notada kilitlenerek çözülür.
+      - Python reçetesi: `recipes/rule_23.py --seed 1`.
+  d_yasak: |
+    - Aynı bölümde Kural 29 (tek ölçülük metrik kırılma) ile karıştırmak (`soft` çakışma: temel 4/4
+      referansı da bozulduğu için ritim kaosa döner).
+    - 8 ölçülük bir bölümde `11:7` (EKOK 77 vuruş) gibi bölüm içinde asla hizalanmayacak karmaşık
+      oranlar yazmak (`teorik` — AFG Music).
+    - İki polimetrik katmanı aynı enstrüman ve aynı oktavda çalmak (ayrışmaz; tını/kayıt ayrımı şart).
+  e_kaynaklar: |
+    - https://viva.pressbooks.pub/openmusictheory/chapter/metrical-dissonance · Krebs gruplama disonansı, hemiola ve EKOK (LCM) yeniden hizalanma matematiği · erişim: 2026-11-25 · teorik
+    - https://afgmusic.allfrontierglobal.com/rhythm/polymeter-and-polyrhythm · Polimetre vs poliritim ayrımı ve EKOK hizalanma süresi sınırları · erişim: 2026-11-25 · teorik
+    - https://viva.pressbooks.pub/openmusictheory/chapter/rhythm-and-meter-in-pop-music · Tresillo (3+3+2) ve çift tresillo gruplama disonansı · erişim: 2026-11-25 · teorik
+  f_gorsel_kanit: |
+    Çıktılar: `recipes/out/rule_23_seed1.mid` · `recipes/out/rule_23_seed1_midi_view.txt`
+    Gözlem: `midi_view.py` 6 ölçü boyunca `[1] Marimba` (21 nota, 5 vuruşluk aksanlı hücre × 4) ile
+    `[2] Sub Bass` + `[3] Drums` (4 vuruşluk döngü × 5) katmanlarının `tick 0` ve tam `tick 9600`
+    (6. ölçü 1. vuruş, `EKOK(5,4)=20`) noktasında hizalandığını doğrulamıştır (`lint_midi`: 0 hata, 0 uyarı).

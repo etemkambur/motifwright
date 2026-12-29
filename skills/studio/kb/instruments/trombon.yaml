@@ -1,0 +1,65 @@
+# Enstrüman kartı — Faz 3.2 (araştırıldı + Faz 0 lab/SFZ verisi + demo MIDI doğrulandı)
+id: trombon
+ad: "Trombon"
+aile: "bakır nefesli"
+faz: 3
+anahtar_kelimeler: ["trombone", "trombon"]   # MIDI iz adında geçecek sözcükler (lint_midi eşlemesi)
+durum: test_edildi   # iskelet -> taslak -> test_edildi -> onaylandi
+aralik_pratik: [40, 72]   # E2 (40) - C5 (72) tenor trombon pratik aralığı (VPO3 SFZ [40, 77], VSCO-2-CE [34, 70] ölçüldü)
+aralik_guvenilirlik: ölçüldü
+arastirma_odagi: "glissando, korale yazımı"
+bolumler:
+  a_fiziksel_ve_aralik: |
+    Tınlayan perdede (concert pitch, transpoze etmeyen) bas/tenor anahtarında yazılan, 7 pozisyonlu
+    teleskopik sürgülü (slide) silindirik bakır çalgısıdır (`teorik` — Timbre & Orchestration
+    Resource; Jools Scott). Tenor trombon pratik aralığı **E2–C5 (MIDI 40–72)** (`teorik`; VPO3 SFZ
+    `[40, 77]`, VSCO-2-CE `TromboneStac` `[34, 70]` `ölçüldü`). F-eklentisi veya bas trombon ile
+    B♭1'e (MIDI 34; VPO3 `bass-trombone-SOLO` `[22, 77]` `ölçüldü`) inilebilir ancak alt pedal
+    bölgesi hızlı çalım için uygun değildir (`teorik` — Music-Comp).
+  b_register_renkleri: |
+    - **Alt kayıt (E2–B♭2, MIDI 40–46):** Koyu, kalın, tehditkâr ve korno alt kaydından çok daha
+      güçlü projeksiyonlu temel (`teorik` — Timbre & Orchestration Resource).
+    - **Orta kayıt (B♭2–F4, MIDI 46–65):** Soylu, ağırbaşlı, dolgun korale ve armoni gövdesi;
+      pp'de bile organ gibi berrak tınlar (`teorik`).
+    - **Üst kayıt (F4–C5, MIDI 65–72):** Parlak, yoğun, çelloyu andıran kahraman solo bölgesi;
+      yüksek dinamikte gerginleşir (`teorik`).
+  c_artikulasyon_ve_nefes: |
+    - **Sürgü Glissando Kuralı:** Sürgünün 7 pozisyonu aynı doğuşkan serisi içinde en fazla **artık
+      4'lü (tritone = 6 yarım ses)** kesintisiz glissando sağlar; F-eklentisiyle tam 4'lü (5 yarım
+      ses) ile sınırlıdır (`teorik` — Timbre & Orchestration Resource; Soundtrack Academy).
+    - **Legato / Bağlı çalım:** Sürgü pozisyonu değişirken istenmeyen glissandoyu gizlemek için
+      yumuşak dilleme (legato tonguing) gerekir; sürgü mesafesi büyük (ör. 1.↔7. pozisyon) hızlı
+      geçişlerden kaçınılır (`teorik`).
+    - **Sordino:** Trompet kadar delici değildir; alt kayıtta sordinolu trombon karanlık, tekinsiz
+      (sinister) bir doku üretir (`teorik` — Soundtrack Academy).
+  d_aranjedeki_roller: |
+    - 3 trombon (veya 2 tenor + 1 bas trombon + tuba) bakır koralesi, dramatik dinamik uçurum
+      tabanı (Kural 7), kromatik medyant ağırlık geçişi (Kural 24), pedal bas desteği (Kural 20)
+      ve gölge bas orkestral katmanı (Kural 19). Denge: `1 trombon ≈ 1 trompet ≈ 2 korno` (`teorik`).
+  e_banka_ve_lab: |
+    - **VPO3 SFZ taraması (`ölçüldü`):**
+      - Topluluk (önerilen): `C:\SoundBanks\VPO3\Brass\trombone-SEC-PERF.sfz` (36 bölge,
+        aralık `[40, 77]`, `CC1` dinamik) ve `trombone-SEC-PERF-KS-C6.sfz` (54 bölge).
+      - Solo: `Brass\trombone-SOLO-PERF.sfz` (40 bölge, `[40, 77]`).
+      - Bas Trombon: `Brass\bass-trombone-SOLO-PERF.sfz` (21 bölge, `[22, 77]`).
+      - Sustain/Staccato: `trombone-SEC-sustain.sfz` (`ampeg_attack: 0.30 s` → Kural 30 telafi
+        `−55..−80 ms` `sezgisel`), `trombone-SEC-staccato.sfz` (`atk 0.03 s`).
+    - **VSCO-2-CE (`ölçüldü`):** `TromboneSus.sfz` (31 bölge, `[34, 65]`,
+      5 velocity katmanı), `TromboneStac.sfz` (55 bölge, `[34, 70]`, 7 katman), `TromboneVib.sfz`
+      (12 bölge, `[41, 67]`, 3 katman).
+  f_yazim_hatalari: |
+    - E2 (MIDI 40) altı tenor trombona yazmak (`lint_midi.py` RANGE ERROR; bas trombon ayrıdır, `ölçüldü`).
+    - 6 yarım sesten geniş (ör. tam 5'li veya oktav) sürgü glissandosu istemek (fiziksel olarak
+      imkânsızdır, `teorik`).
+    - E2–C3 bölgesinde üç trombonu yakın 3'lü akorla yığmak (`LOW_MUD` çamurlaşma; alt korale
+      açık 5'li/oktav aralıklı kurulmalıdır).
+  g_kaynaklar: |
+    - https://timbreandorchestration.org/isfee/extreme-orchestration/brass/trombone · 7 sürgü pozisyonu, artık 4'lü (tritone) glissando sınırı, legato dilleme ve sordino davranışı · erişim: 2026-11-25 · teorik
+    - https://music-comp.org/sites/default/files/resources/1/Instrument%20Range%20and%20Score%20Layout.pdf · Tenor ve bas trombon standart aralıkları ve alt kayıtta hız kısıtı · erişim: 2026-11-25 · teorik
+    - https://soundtrack.academy/brass-instruments · Trombon glissando sınırı ve alt kayıtta tekinsiz sordino rengi · erişim: 2026-11-25 · teorik
+  h_gorsel_kanit: |
+    Demo MIDI: `recipes/out/instruments/trombon_demo.mid` · Görünüm: `recipes/out/instruments/trombon_demo_midi_view.txt`
+    Lint (`--key "C minor"`): 0 hata, 0 uyarı (`ölçüldü`, 2026-11-25).
+    `midi_view.py` gözlemi: `[1] Trombone · nota=7 · aralık G2-A#3 · vel μ=88 σ=14.1 · maks.eşzamanlı=1` —
+    Ağırbaşlı korale basamakları (G2→C3→E♭3→G3→B♭3→C3) ve `CC1 (56→112→52)` dolgun nefes eğrisi
+    doğrulanmıştır.
